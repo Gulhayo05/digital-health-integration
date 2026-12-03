@@ -15,7 +15,7 @@ Description: "Encounter profile for an emergency medical service (ambulance) cal
 * identifier.system = "https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card"
 * identifier.value 1..1 MS
 
-* subject 1..1
+* subject MS
 
 * basedOn only Reference(UZCoreMedicationRequest or UZCoreServiceRequest)
 
@@ -32,13 +32,13 @@ Description: "Encounter profile for an emergency medical service (ambulance) cal
 * reason.use ^short = "Reason for the ambulance call"
 * reason.value only CodeableReference(UZCoreCondition or UZCoreDiagnosticReport or UZCoreProcedure or UZCoreObservation)
 
-* actualPeriod 1..1
+* actualPeriod MS
 
 * admission.destination only Reference(UZCoreLocation or UZCoreOrganization)
 * admission.destination ^short = "Location or organization the patient is taken to after emergency care"
-* admission.dischargeDisposition 1..1
+* admission.dischargeDisposition MS
 
-* location 1..1
+* location MS
 * location.period MS
 
 Instance: example-ambulance-call-location
