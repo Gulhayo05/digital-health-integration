@@ -23,11 +23,13 @@ graph LR
     OBS["Observation<br/>результат показателя"]
     DR["DiagnosticReport<br/>протокол"]
     LOC["Location<br/>объект отбора проб"]
+    SUB["Substance<br/>исследуемое вещество"]
 
     SR -->|specimen| SP
     SP -->|request| SR
     OBS -->|basedOn| SR
     OBS -->|specimen| SP
+    OBS -->|focus| SUB
     DR -->|basedOn| SR
     DR -->|specimen| SP
     DR -->|result| OBS
@@ -67,6 +69,8 @@ graph LR
 Каждый показатель, измеренный в пробе, - это [Sanitary Laboratory Result Observation](StructureDefinition-sanitary-lab-result-observation.html). Показатель в `code` берётся из кодовой системы [Sanitary laboratory indicator](CodeSystem-sanitary-lab-indicator-cs.html) с 3 027 показателями ЛИС СЭС на узбекском, русском и английском языках. Вторая категория задаёт вид исследования из [Sanitary research types](ValueSet-sanitary-research-type-vs.html): пищевые продукты, воздух, почва или вода. Результат - это Quantity или строка для органолептических результатов, например запаха или цвета; если результат отсутствует или недействителен, `dataAbsentReason` равен `not-performed`. Норма передаётся в `referenceRange` с нормативным документом в `referenceRange.text`, стандарт метода - в `method.text`.
 
 Статус соответствия ЛИС СЭС передаётся в `interpretation` по [ConceptMap статуса соответствия](ConceptMap-sanitary-lab-compliance-status-to-interpretation.html): `COMPLIANT` → `N`, `BELOW` → `L`, `ABOVE` → `H`, `NON_COMPLIANT` → `A`, `UNCERTAIN` → `IND`; для `UNKNOWN` и `NOT_APPLICABLE` интерпретация не передаётся.
+
+Каждый результат ссылается в `focus` на исследуемое вещество - [UZ Core Substance](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-substance.html) с номером пробы, например [питьевую воду](Substance-example-sanitary-substance-drinking-water.html).
 
 Примеры: [остаточный хлор ниже нормы](Observation-example-sanitary-lab-result-residual-chlorine.html), [нитраты в пределах нормы](Observation-example-sanitary-lab-result-nitrates.html).
 

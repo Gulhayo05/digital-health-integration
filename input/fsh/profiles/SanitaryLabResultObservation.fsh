@@ -27,6 +27,10 @@ Description: "Result of one indicator measured in a sample in a sanitary laborat
 * basedOn only Reference(SanitaryLabServiceRequest)
 * specimen 1..1 MS
 * specimen only Reference(SanitaryLabSpecimen)
+// comment will be deleted after Substance is implemented in the FHIR core
+// * focus MS
+// * focus only Reference(UZCoreSubstance)
+// * focus ^short = "Substance or product examined in the sample, such as drinking water or a food product"
 * effective[x] only dateTime
 * effective[x] MS
 * effective[x] ^short = "When the sample was taken"

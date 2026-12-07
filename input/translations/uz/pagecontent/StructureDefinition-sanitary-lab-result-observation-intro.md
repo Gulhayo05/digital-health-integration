@@ -14,6 +14,7 @@ Har bir natijada SEX LIS dagi natija ID si (`identifier`), `status`, `laboratory
 
 - holat: sanitariya vrachi tasdiqlagandan keyin `final`, tuzatishdan keyin `amended`, bekor qilinganda `entered-in-error`;
 - [Sanitary laboratory indicator](ValueSet-sanitary-lab-indicator-vs.html) to'plamidan ko'rsatkich, SEX LIS dagi nomi `code.text` da;
+- namunada tekshirilayotgan modda yoki mahsulot (`focus`), namuna raqami bilan [UZ Core Substance](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-substance.html);
 - namuna olingan vaqt (`effectiveDateTime`) va laborant, ikkinchi `performer` sifatida;
 - natija: Quantity yoki organoleptik natijalar uchun satr (`value[x]`), yoki natija yo'q yoki yaroqsiz bo'lsa `dataAbsentReason` `not-performed`;
 - me'yorga moslik (`interpretation`);
@@ -89,6 +90,7 @@ Laborant, me'yor, usul va interpretatsiyani qo'shing. 0,3-0,5 mg/l me'yorda 0,2 
   "subject": { "reference": "Location/example-sanitary-sampling-point" },
   "basedOn": [ { "reference": "ServiceRequest/example-sanitary-lab-servicerequest" } ],
   "specimen": { "reference": "Specimen/example-sanitary-lab-specimen" },
+  "focus": [ { "reference": "Substance/example-sanitary-substance-drinking-water" } ],
   "effectiveDateTime": "2026-12-01T09:30:00+05:00",
   "issued": "2026-12-02T16:00:00+05:00",
   "performer": [
@@ -107,6 +109,8 @@ Laborant, me'yor, usul va interpretatsiyani qo'shing. 0,3-0,5 mg/l me'yorda 0,2 
   } ]
 }
 ```
+
+`focus` tekshirilayotgan moddaga ishora qiladi: Specimen bilan bir xil namuna raqamiga ega [UZ Core Substance](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-substance.html). Oziq-ovqat mahsuloti uchun unda ishlab chiqaruvchi va partiya ham uzatiladi.
 
 Hid yoki rang kabi organoleptik natijani `valueString` da matn sifatida yuboring. Natija yo'q yoki yaroqsiz bo'lsa, `value[x]` ni yubormang va `dataAbsentReason` `not-performed` ni yuboring.
 

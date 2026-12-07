@@ -14,6 +14,7 @@ Sanitary Laboratory Result Observation - это результат одного 
 
 - статус: `final` после подтверждения санитарным врачом, `amended` после исправления, `entered-in-error` при аннулировании;
 - показатель из набора [Sanitary laboratory indicator](ValueSet-sanitary-lab-indicator-vs.html) с наименованием в ЛИС СЭС в `code.text`;
+- вещество или продукт, исследуемый в пробе (`focus`), - [UZ Core Substance](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-substance.html) с номером пробы;
 - время отбора пробы (`effectiveDateTime`) и лаборанта вторым элементом `performer`;
 - результат: Quantity или строку для органолептических результатов (`value[x]`), либо `dataAbsentReason` `not-performed`, если результат отсутствует или недействителен;
 - соответствие норме (`interpretation`);
@@ -89,6 +90,7 @@ ID результата передаётся в фиксированной си�
   "subject": { "reference": "Location/example-sanitary-sampling-point" },
   "basedOn": [ { "reference": "ServiceRequest/example-sanitary-lab-servicerequest" } ],
   "specimen": { "reference": "Specimen/example-sanitary-lab-specimen" },
+  "focus": [ { "reference": "Substance/example-sanitary-substance-drinking-water" } ],
   "effectiveDateTime": "2026-12-01T09:30:00+05:00",
   "issued": "2026-12-02T16:00:00+05:00",
   "performer": [
@@ -107,6 +109,8 @@ ID результата передаётся в фиксированной си�
   } ]
 }
 ```
+
+`focus` ссылается на исследуемое вещество - [UZ Core Substance](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-substance.html) с тем же номером пробы, что и у Specimen. Для пищевого продукта в нём также передаются производитель и партия.
 
 Органолептический результат, например запах или цвет, передайте текстом в `valueString`. Если результат отсутствует или недействителен, не передавайте `value[x]` и укажите `dataAbsentReason` `not-performed`.
 

@@ -12,6 +12,7 @@ Each result has the LIS SES result ID (`identifier`), a `status`, the category `
 
 - the status: `final` once the sanitary doctor confirms, `amended` after a correction, `entered-in-error` when cancelled;
 - the indicator from the [Sanitary laboratory indicator](ValueSet-sanitary-lab-indicator-vs.html) value set, with its LIS SES name in `code.text`;
+- the substance or product examined in the sample (`focus`), a [UZ Core Substance](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-substance.html) with the sample number;
 - when the sample was taken (`effectiveDateTime`) and the laboratory technician, as a second `performer`;
 - the result: a Quantity, or a string for organoleptic results (`value[x]`), or `dataAbsentReason` `not-performed` when the result is missing or invalid;
 - compliance with the norm (`interpretation`);
@@ -87,6 +88,7 @@ Add the technician, the norm, the method and the interpretation. Residual chlori
   "subject": { "reference": "Location/example-sanitary-sampling-point" },
   "basedOn": [ { "reference": "ServiceRequest/example-sanitary-lab-servicerequest" } ],
   "specimen": { "reference": "Specimen/example-sanitary-lab-specimen" },
+  "focus": [ { "reference": "Substance/example-sanitary-substance-drinking-water" } ],
   "effectiveDateTime": "2026-12-01T09:30:00+05:00",
   "issued": "2026-12-02T16:00:00+05:00",
   "performer": [
@@ -105,6 +107,8 @@ Add the technician, the norm, the method and the interpretation. Residual chlori
   } ]
 }
 ```
+
+`focus` points to the examined substance, a [UZ Core Substance](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-substance.html) with the same sample number as the Specimen. For a food product it also carries the manufacturer and batch.
 
 For an organoleptic result such as smell or colour, send the text in `valueString`. When the result is missing or invalid, leave out `value[x]` and send `dataAbsentReason` `not-performed`.
 

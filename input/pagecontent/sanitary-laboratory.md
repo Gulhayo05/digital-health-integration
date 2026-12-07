@@ -21,11 +21,13 @@ graph LR
     OBS["Observation<br/>indicator result"]
     DR["DiagnosticReport<br/>report"]
     LOC["Location<br/>sampling object"]
+    SUB["Substance<br/>examined substance"]
 
     SR -->|specimen| SP
     SP -->|request| SR
     OBS -->|basedOn| SR
     OBS -->|specimen| SP
+    OBS -->|focus| SUB
     DR -->|basedOn| SR
     DR -->|specimen| SP
     DR -->|result| OBS
@@ -65,6 +67,8 @@ Example: [drinking water sample](Specimen-example-sanitary-lab-specimen.html).
 Each indicator measured in a sample is a [Sanitary Laboratory Result Observation](StructureDefinition-sanitary-lab-result-observation.html). The indicator in `code` comes from the [Sanitary laboratory indicator](CodeSystem-sanitary-lab-indicator-cs.html) code system, with 3,027 LIS SES indicators in Uzbek, Russian and English. A second category gives the research type from [Sanitary research types](ValueSet-sanitary-research-type-vs.html): food, air, soil or water. The result is a Quantity, or a string for organoleptic results such as smell or colour; when it is missing or invalid, `dataAbsentReason` is `not-performed`. The norm goes in `referenceRange`, with the normative document in `referenceRange.text`, and the method standard in `method.text`.
 
 The LIS SES compliance status is sent as `interpretation`, mapped with the [compliance status ConceptMap](ConceptMap-sanitary-lab-compliance-status-to-interpretation.html): `COMPLIANT` → `N`, `BELOW` → `L`, `ABOVE` → `H`, `NON_COMPLIANT` → `A`, `UNCERTAIN` → `IND`, and no interpretation for `UNKNOWN` or `NOT_APPLICABLE`.
+
+Each result points to the examined substance in `focus`, a [UZ Core Substance](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-substance.html) with the sample number, such as [drinking water](Substance-example-sanitary-substance-drinking-water.html).
 
 Examples: [residual chlorine below the norm](Observation-example-sanitary-lab-result-residual-chlorine.html), [nitrates within the norm](Observation-example-sanitary-lab-result-nitrates.html).
 

@@ -147,6 +147,22 @@ Usage: #example
 * collection.quantity = 1 'L' "litre"
 * note.text = "Steril shisha idishda, +4 °C da saqlangan holda yetkazildi."
 
+// ---------------- Examined substance
+// comment will be deleted after Substance is implemented in the FHIR core
+// Instance: example-sanitary-substance-drinking-water
+// InstanceOf: UZCoreSubstance
+// Title: "Example UZ Core Substance - Drinking Water"
+// Description: "Drinking water from the consumer tap examined in sample 247-1."
+// Usage: #example
+// * language = #uz
+// * identifier[sanitarySample].system = $sanitary-sample-number
+// * identifier[sanitarySample].value = "247-1"
+// * instance = true
+// * status = #active
+// * category[substanceCategory] = http://terminology.hl7.org/CodeSystem/substance-category#food "Dietary Substance"
+// * code.concept = $sct#11713004 "Water"
+// * code.concept.text = "Ichimlik suvi"
+
 // ---------------- Indicator results
 
 Instance: example-sanitary-lab-result-residual-chlorine
@@ -165,6 +181,7 @@ Usage: #example
 * subject = Reference(Location/example-sanitary-sampling-point)
 * basedOn = Reference(ServiceRequest/example-sanitary-lab-servicerequest)
 * specimen = Reference(Specimen/example-sanitary-lab-specimen)
+// * focus = Reference(Substance/example-sanitary-substance-drinking-water)
 * effectiveDateTime = "2026-12-01T09:30:00+05:00"
 * issued = "2026-12-02T16:00:00+05:00"
 * performer[0] = Reference(Organization/example-sanitary-ses-laboratory)
@@ -192,6 +209,7 @@ Usage: #example
 * subject = Reference(Location/example-sanitary-sampling-point)
 * basedOn = Reference(ServiceRequest/example-sanitary-lab-servicerequest)
 * specimen = Reference(Specimen/example-sanitary-lab-specimen)
+* focus = Reference(Substance/example-sanitary-substance-drinking-water)
 * effectiveDateTime = "2026-12-01T09:30:00+05:00"
 * issued = "2026-12-02T16:00:00+05:00"
 * performer[0] = Reference(Organization/example-sanitary-ses-laboratory)
