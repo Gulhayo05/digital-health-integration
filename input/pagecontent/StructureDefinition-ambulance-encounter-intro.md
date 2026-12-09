@@ -51,7 +51,7 @@ Seven elements carry the whole record: the call card number in `identifier`, the
     }
   ],
   "subject": { "reference": "Patient/example-salim" },
-  "serviceProvider": { "reference": "Organization/xonobod-medical-association" },
+  "serviceProvider": { "reference": "Organization/example-ambulance-station" },
   "actualPeriod": { "start": "2026-03-01T09:30:00+05:00", "end": "2026-03-01T10:15:00+05:00" },
   "location": [ { "location": { "reference": "Location/example-ambulance-call-location" } } ]
 }
@@ -75,10 +75,10 @@ The full record adds the class and priority, the patient's status, the ambulance
   ],
   "status": "completed",
   "class": [
-    { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "EMER" } ] }
+    { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "EMER", "display": "Tez yordam (03)" } ] }
   ],
   "priority": {
-    "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ActPriority", "code": "EM" } ]
+    "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ActPriority", "code": "EM", "display": "Favqulodda vaziyat" } ]
   },
   "type": [
     {
@@ -101,13 +101,13 @@ The full record adds the class and priority, the patient's status, the ambulance
       }
     ]
   },
-  "serviceProvider": { "reference": "Organization/xonobod-medical-association" },
+  "serviceProvider": { "reference": "Organization/example-ambulance-station" },
   "participant": [
     {
       "type": [
-        { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "code": "ATND" } ] }
+        { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "code": "ATND", "display": "kuzatib boruvchi shifokor" } ] }
       ],
-      "actor": { "reference": "PractitionerRole/example-practitionerrole" }
+      "actor": { "reference": "PractitionerRole/example-ambulance-physician-role" }
     }
   ],
   "reason": [
@@ -124,7 +124,7 @@ The full record adds the class and priority, the patient's status, the ambulance
         }
       ],
       "value": [
-        { "concept": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10", "code": "I10" } ] } }
+        { "concept": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10", "code": "I10", "display": "Essential (primary) hypertension" } ] } }
       ]
     }
   ],
@@ -132,7 +132,7 @@ The full record adds the class and priority, the patient's status, the ambulance
   "diagnosis": [
     {
       "condition": [
-        { "concept": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10", "code": "I10" } ] } }
+        { "concept": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10", "code": "I10", "display": "Essential (primary) hypertension" } ] } }
       ]
     }
   ],
@@ -172,7 +172,7 @@ When the team takes the patient somewhere, add `admission`. `admitSource` says w
     }
   ],
   "subject": { "reference": "Patient/example-salim" },
-  "serviceProvider": { "reference": "Organization/xonobod-medical-association" },
+  "serviceProvider": { "reference": "Organization/example-ambulance-station" },
   "actualPeriod": { "start": "2026-03-01T09:30:00+05:00", "end": "2026-03-01T10:15:00+05:00" },
   "location": [ { "location": { "reference": "Location/example-ambulance-call-location" } } ],
   "admission": {

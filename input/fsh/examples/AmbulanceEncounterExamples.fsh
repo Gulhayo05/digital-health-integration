@@ -17,23 +17,23 @@ Description: "Ambulance call to a patient at home with a significant change in b
 * language = #uz
 * identifier.value = "01.CM5742/26"
 * status = #completed
-* class[dhpClass] = $v3-ActCode#EMER
-* priority = $v3ActPriority#EM
+* class[dhpClass] = $v3-ActCode#EMER "Tez yordam (03)"
+* priority = $v3ActPriority#EM "Favqulodda vaziyat"
 * type[nationalType] = $encounter-type-ambulance-cs#emer5-0006-1 "Birlamchi"
 * subject = Reference(Patient/example-salim)
 * subjectStatus = $encounter-subject-status-cs#gencl-0003-00002 "Hushsiz"
-* serviceProvider = Reference(Organization/xonobod-medical-association)
+* serviceProvider = Reference(Organization/example-ambulance-station)
 
-* participant[0].type = $v3-ParticipationType#ATND
-* participant[=].actor = Reference(PractitionerRole/example-practitionerrole)
+* participant[0].type = $v3-ParticipationType#ATND "kuzatib boruvchi shifokor"
+* participant[=].actor = Reference(PractitionerRole/example-ambulance-physician-role)
 
 * reason[0].use = $encounter-reason-use-ambulance-cs#emer103054 "Qon bosimining sezilarli darajada o'zgarishi"
-* reason[=].value[0].concept = $icd-10#I10
+* reason[=].value[0].concept = $icd-10#I10 "Essential (primary) hypertension"
 
 * actualPeriod.start = "2026-03-01T09:30:00+05:00"
 * actualPeriod.end = "2026-03-01T10:15:00+05:00"
 
-* diagnosis[0].condition[0].concept = $icd-10#I10
+* diagnosis[0].condition[0].concept = $icd-10#I10 "Essential (primary) hypertension"
 
 * admission.admitSource = $sct#257630004 "House"
 * admission.destination = Reference(Location/example-location)
@@ -42,3 +42,37 @@ Description: "Ambulance call to a patient at home with a significant change in b
 * location[0].location = Reference(Location/example-ambulance-call-location)
 * location[=].period.start = "2026-03-01T09:42:00+05:00"
 * location[=].period.end = "2026-03-01T10:05:00+05:00"
+
+Instance: example-ambulance-station
+InstanceOf: UZCoreOrganization
+Usage: #example
+Title: "Example Organization - Ambulance Station"
+Description: "Emergency medical service station whose team answered the call"
+* language = #uz
+* identifier[taxId].value = "201103103"
+* active = true
+* type.coding[organizationalStructure] = $organizational-structure-cs#211 "Tez tibbiy yordam stansiyasi"
+* name = "Toshkent shahar tez tibbiy yordam stansiyasi"
+
+Instance: example-ambulance-physician
+InstanceOf: UZCorePractitioner
+Usage: #example
+Title: "Example Practitioner - Ambulance Physician"
+Description: "Physician of the ambulance team that answered the call"
+* language = #uz
+* active = true
+* name.use = #official
+* name.text = "Rustamov Jasur Akmalovich"
+* name.family = "Rustamov"
+* name.given = "Jasur"
+
+Instance: example-ambulance-physician-role
+InstanceOf: UZCorePractitionerRole
+Usage: #example
+Title: "Example PractitionerRole - Ambulance Physician"
+Description: "Emergency physician role at the ambulance station"
+* language = #uz
+* active = true
+* practitioner = Reference(Practitioner/example-ambulance-physician)
+* organization = Reference(Organization/example-ambulance-station)
+* code.coding[role] = $position-and-profession-cs#2212.105 "Tez tibbiy yordam vrachi"

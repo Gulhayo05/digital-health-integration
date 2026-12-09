@@ -8,7 +8,7 @@ Ambulance Encounter фиксирует один вызов скорой меди
 
 #### Каждый Ambulance Encounter должен иметь
 
-Каждый Ambulance Encounter должен содержать ровно один идентификатор - номер карты вызова с его системой, - а также status, национальный тип встречи, subject - [Patient](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-patient.html), к которому была вызвана бригада, serviceProvider - организацию СМП, ответственную за вызов, фактический период от начала до окончания вызова и ровно одно location - место, куда была вызвана бригада. Если передаются сведения admission, они должны включать исход (dischargeDisposition). Для каждого участника должен быть указан actor.
+Каждый Ambulance Encounter должен содержать ровно один идентификатор - номер карты вызова с его системой, - а также status, национальный тип вызова, subject - [Patient](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-patient.html), к которому была вызвана бригада, serviceProvider - организацию СМП, ответственную за вызов, фактический период от начала до окончания вызова и ровно одно location - место, куда была вызвана бригада. Если передаются сведения admission, они должны включать исход (dischargeDisposition). Для каждого участника должен быть указан actor.
 
 #### Каждый Ambulance Encounter должен поддерживать
 
@@ -18,17 +18,17 @@ Ambulance Encounter фиксирует один вызов скорой меди
 - повод вызова и медицинскую причину в виде кода МКБ-10 или ссылки на Condition, Observation, Procedure или DiagnosticReport;
 - диагнозы, установленные во время вызова;
 - сведения admission: откуда был взят пациент, повторный вызов, куда пациент был доставлен и исход (например, госпитализирован / отказ от госпитализации);
-- запрос, на основании которого выполнен вызов, и встречу, частью которой он является;
+- запрос, на основании которого выполнен вызов, и визит, частью которого он является;
 - период пребывания бригады на месте вызова;
 - остальные элементы Must Support, унаследованные от UZ Core Encounter.
 
 ### Пошаговое построение JSON
 
-Приведённые ниже примеры идут от минимальной встречи, которую примет сервер, до полного вызова, а затем вызова, завершившегося госпитализацией. Скопируйте пример и адаптируйте его - каждое показанное значение проходит валидацию по этому профилю. Полный эталонный экземпляр - [вызов по поводу гипертонического криза](Encounter-example-ambulance-call-encounter.html).
+Приведённые ниже примеры идут от минимального вызова, который примет сервер, до полного вызова, а затем вызова, завершившегося госпитализацией. Скопируйте пример и адаптируйте его - каждое показанное значение проходит валидацию по этому профилю. Полный эталонный экземпляр - [вызов по поводу гипертонического криза](Encounter-example-ambulance-call-encounter.html).
 
-#### Минимальная встреча, которую следует отправлять
+#### Минимальный вызов, который следует отправлять
 
-Вся запись держится на семи элементах: номер карты вызова в `identifier`, `status`, национальный `type` встречи, `subject`, `serviceProvider`, `actualPeriod` и `location`. Тип встречи берётся из локальной кодовой системы, поэтому его `display` указан на узбекском языке в соответствии с `language` ресурса:
+Вся запись держится на семи элементах: номер карты вызова в `identifier`, `status`, национальный `type` вызова, `subject`, `serviceProvider`, `actualPeriod` и `location`. Тип вызова берётся из локальной кодовой системы, поэтому его `display` указан на узбекском языке в соответствии с `language` ресурса:
 
 ```json
 {
@@ -53,7 +53,7 @@ Ambulance Encounter фиксирует один вызов скорой меди
     }
   ],
   "subject": { "reference": "Patient/example-salim" },
-  "serviceProvider": { "reference": "Organization/xonobod-medical-association" },
+  "serviceProvider": { "reference": "Organization/example-ambulance-station" },
   "actualPeriod": { "start": "2026-03-01T09:30:00+05:00", "end": "2026-03-01T10:15:00+05:00" },
   "location": [ { "location": { "reference": "Location/example-ambulance-call-location" } } ]
 }
@@ -77,10 +77,10 @@ Ambulance Encounter фиксирует один вызов скорой меди
   ],
   "status": "completed",
   "class": [
-    { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "EMER" } ] }
+    { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "EMER", "display": "Tez yordam (03)" } ] }
   ],
   "priority": {
-    "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ActPriority", "code": "EM" } ]
+    "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ActPriority", "code": "EM", "display": "Favqulodda vaziyat" } ]
   },
   "type": [
     {
@@ -103,13 +103,13 @@ Ambulance Encounter фиксирует один вызов скорой меди
       }
     ]
   },
-  "serviceProvider": { "reference": "Organization/xonobod-medical-association" },
+  "serviceProvider": { "reference": "Organization/example-ambulance-station" },
   "participant": [
     {
       "type": [
-        { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "code": "ATND" } ] }
+        { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "code": "ATND", "display": "kuzatib boruvchi shifokor" } ] }
       ],
-      "actor": { "reference": "PractitionerRole/example-practitionerrole" }
+      "actor": { "reference": "PractitionerRole/example-ambulance-physician-role" }
     }
   ],
   "reason": [
@@ -126,7 +126,7 @@ Ambulance Encounter фиксирует один вызов скорой меди
         }
       ],
       "value": [
-        { "concept": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10", "code": "I10" } ] } }
+        { "concept": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10", "code": "I10", "display": "Essential (primary) hypertension" } ] } }
       ]
     }
   ],
@@ -134,7 +134,7 @@ Ambulance Encounter фиксирует один вызов скорой меди
   "diagnosis": [
     {
       "condition": [
-        { "concept": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10", "code": "I10" } ] } }
+        { "concept": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10", "code": "I10", "display": "Essential (primary) hypertension" } ] } }
       ]
     }
   ],
@@ -174,7 +174,7 @@ Ambulance Encounter фиксирует один вызов скорой меди
     }
   ],
   "subject": { "reference": "Patient/example-salim" },
-  "serviceProvider": { "reference": "Organization/xonobod-medical-association" },
+  "serviceProvider": { "reference": "Organization/example-ambulance-station" },
   "actualPeriod": { "start": "2026-03-01T09:30:00+05:00", "end": "2026-03-01T10:15:00+05:00" },
   "location": [ { "location": { "reference": "Location/example-ambulance-call-location" } } ],
   "admission": {

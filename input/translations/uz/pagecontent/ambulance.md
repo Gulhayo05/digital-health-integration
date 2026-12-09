@@ -12,7 +12,7 @@ Ushbu sahifada tez tibbiy yordam (TTY) chaqiruvi (TTY chaqiruv kartasi) FHIR res
 
 TTY chaqiruv kartasi tez yordam brigadasining bemorga bitta chiqishini qayd etadi: chaqiruv kartasi raqami, chaqiruvni qabul qilgan TTY xizmati, chaqiruv sababi, brigada bemor bilan bo'lgan vaqt, bemor holati va tashxis, shuningdek yordamdan so'ng bemor qayerga yo'naltirilgani. Ma'lumotlar TTY MAT dan keladi va DHP ga alohida, atomar FHIR resurslari sifatida qo'shiladi. Resurslar har bir bo'limda ko'rsatilgan TTY profiliga, boshqa hollarda esa [UZ Core](https://dhp.uz/fhir/core/uz/artifacts.html) yoki standart FHIR profillariga mos keladi.
 
-Standart tushuncha mavjud bo'lsa, u to'g'ridan-to'g'ri ishlatiladi: uchrashuv klassi uchun HL7 `v3-ActCode`, ustuvorlik uchun HL7 `v3-ActPriority`, brigada a'zosi roli uchun HL7 `v3-ParticipationType`, tibbiy sabab va tashxis uchun XKT-10 hamda bemor olingan joy uchun SNOMED CT joy kodlari. O'zbekiston TTY xizmatiga xos tushunchalar - uchrashuv turi, chaqiruv sababi, bemor holati va chaqiruv natijasi - o'zbek, rus va ingliz tillaridagi nomlari bilan UZ Core mahalliy kod tizimlaridan foydalanadi. Ularning har biri tegishli maydonga bog'langan UZ Core qiymatlar to'plami orqali taqdim etiladi. Quyidagi har bir bo'limda amaldagi profil, aniq resurs misoli va har bir maydon uchun qiymatlar to'plami hamda kod misoli keltirilgan jadval berilgan.
+Standart tushuncha mavjud bo'lsa, u to'g'ridan-to'g'ri ishlatiladi: chaqiruv klassi uchun HL7 [`v3-ActCode`](https://terminology.hl7.org/CodeSystem-v3-ActCode.html), ustuvorlik uchun HL7 [`v3-ActPriority`](https://terminology.hl7.org/CodeSystem-v3-ActPriority.html), brigada a'zosi roli uchun HL7 [`v3-ParticipationType`](https://terminology.hl7.org/CodeSystem-v3-ParticipationType.html), tibbiy sabab va tashxis uchun XKT-10 hamda bemor olingan joy uchun SNOMED CT joy kodlari. O'zbekiston TTY xizmatiga xos tushunchalar - chaqiruv turi, chaqiruv sababi, bemor holati va chaqiruv natijasi - o'zbek, rus va ingliz tillaridagi nomlari bilan UZ Core mahalliy kod tizimlaridan foydalanadi. Ularning har biri tegishli maydonga bog'langan UZ Core qiymatlar to'plami orqali taqdim etiladi. Quyidagi har bir bo'limda amaldagi profil, aniq resurs misoli va har bir maydon uchun qiymatlar to'plami hamda kod misoli keltirilgan jadval berilgan.
 
 Odatiy yozuv quyidagilarni bog'laydi: chaqiruv kartasining o'zi bo'lgan [TTY chaqiruvi](#recording-an-ambulance-call-encounter), [brigada chaqirilgan joy](#recording-the-call-address-location) va brigada chaqirilgan [bemor](#supporting-resources). Chaqiruv, shuningdek, u bajarilgan so'rovga, chaqiruvga sabab bo'lgan Condition ga va bemor olib borilgan kasalxonaga havola qilishi mumkin.
 
@@ -37,7 +37,7 @@ Misol: [example-ambulance-call-encounter](Encounter-example-ambulance-call-encou
 | Bemor | - | [Patient](#supporting-resources) ga havola | `subject` |
 | Bemor holati | [EncounterSubjectStatusVS](https://dhp.uz/fhir/core/ValueSet-encounter-subject-status-vs.html) | `encounter-subject-status-cs#gencl-0003-00002` (hushsiz) | `subjectStatus` |
 | Chaqiruv bajarilgan so'rov | - | ServiceRequest yoki MedicationRequest ga havola | `basedOn` |
-| Chaqiruv qismi bo'lgan uchrashuv | - | Encounter ga havola | `partOf` |
+| Chaqiruv qismi bo'lgan tashrif | - | Encounter ga havola | `partOf` |
 | TTY tashkiloti | - | [Organization](#supporting-resources) ga havola | `serviceProvider` |
 | Brigada a'zosining roli | [EncounterParticipantTypeVS](https://dhp.uz/fhir/core/ValueSet-encounter-participant-type-vs.html) | `v3-ParticipationType#ATND` (davolovchi) | `participant.type` |
 | Brigada a'zosi | - | [PractitionerRole](#supporting-resources) ga havola | `participant.actor` |
@@ -76,6 +76,6 @@ Yuqoridagi yozuvlar ushbu resurslarga havola qiladi. Har bir havola tegishli UZ 
 | Resurs | Havola turi | Misol | Roli |
 | :--- | :--- | :--- | :--- |
 | Patient | [UZCorePatient](https://dhp.uz/fhir/core/StructureDefinition-uz-core-patient.html) | [example-salim](Patient-example-salim.html) | Brigada chaqirilgan shaxs (`subject`) |
-| Organization | [UZCoreOrganization](https://dhp.uz/fhir/core/StructureDefinition-uz-core-organization.html) | [xonobod-medical-association](Organization-xonobod-medical-association.html) | Chaqiruv uchun mas'ul TTY xizmati (`serviceProvider`) |
-| PractitionerRole | [UZCorePractitionerRole](https://dhp.uz/fhir/core/StructureDefinition-uz-core-practitioner-role.html) | [example-practitionerrole](PractitionerRole-example-practitionerrole.html) | TTY brigadasi a'zosi (`participant.actor`) |
+| Organization | [UZCoreOrganization](https://dhp.uz/fhir/core/StructureDefinition-uz-core-organization.html) | [example-ambulance-station](Organization-example-ambulance-station.html) | Chaqiruv uchun mas'ul TTY xizmati (`serviceProvider`) |
+| PractitionerRole | [UZCorePractitionerRole](https://dhp.uz/fhir/core/StructureDefinition-uz-core-practitioner-role.html) | [example-ambulance-physician-role](PractitionerRole-example-ambulance-physician-role.html) | TTY brigadasi a'zosi (`participant.actor`) |
 | Location | [UZCoreLocation](https://dhp.uz/fhir/core/StructureDefinition-uz-core-location.html) | [example-location](Location-example-location.html) | Bemor olib borilgan kasalxona (`admission.destination`) |

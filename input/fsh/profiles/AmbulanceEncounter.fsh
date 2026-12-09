@@ -7,15 +7,12 @@ Description: "Encounter profile for an emergency medical service (ambulance) cal
 * ^experimental = true
 * ^status = #draft
 * ^date = "2026-11-25"
-* ^publisher = "Uzinfocom"
 
 * identifier 1..1
 * identifier ^short = "Call card number in the ambulance MIS"
 * identifier.system 1..1 MS
 * identifier.system = $ambulance-call-card-number
 * identifier.value 1..1 MS
-
-* subject MS
 
 * basedOn only Reference(UZCoreMedicationRequest or UZCoreServiceRequest)
 
@@ -32,11 +29,7 @@ Description: "Encounter profile for an emergency medical service (ambulance) cal
 * reason.use ^short = "Reason for the ambulance call"
 * reason.value only CodeableReference(UZCoreCondition or UZCoreDiagnosticReport or UZCoreProcedure or UZCoreObservation)
 
-* actualPeriod MS
-
 * admission.destination only Reference(UZCoreLocation or UZCoreOrganization)
 * admission.destination ^short = "Location or organization the patient is taken to after emergency care"
-* admission.dischargeDisposition MS
 
-* location MS
 * location.period MS

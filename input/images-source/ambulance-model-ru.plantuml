@@ -15,6 +15,6 @@ AmbulanceEncounter "0..*" --> "0..1" Location : « admission.destination »
 AmbulanceEncounter "0..*" --> "0..*" Condition : « reason.value, diagnosis.condition »
 AmbulanceEncounter "0..*" --> "0..*" ServiceRequest : « basedOn »
 
-caption Клинический граф: ссылки на организации, медработников и других участников не показаны, чтобы схема оставалась читаемой.
+caption \nКлинический граф: ссылки на организации, медработников и других участников\nне показаны, чтобы схема оставалась читаемой.
 
 @enduml

@@ -12,7 +12,7 @@
 
 Карта вызова СМП фиксирует один выезд бригады скорой помощи к пациенту: номер карты вызова, служба СМП, принявшая вызов, повод вызова, время, когда бригада находилась с пациентом, состояние пациента и диагноз, а также то, куда пациент был направлен после оказания помощи. Данные поступают из МИС СМП и добавляются в DHP в виде отдельных, атомарных ресурсов FHIR. Ресурсы соответствуют профилю СМП, указанному в каждом разделе, а в остальных случаях - профилям [UZ Core](https://dhp.uz/fhir/core/ru/artifacts.html) или стандартным профилям FHIR.
 
-Там, где существует стандартное понятие, оно используется напрямую: HL7 `v3-ActCode` для класса встречи, HL7 `v3-ActPriority` для приоритета, HL7 `v3-ParticipationType` для роли члена бригады, МКБ-10 для медицинской причины и диагноза и коды мест SNOMED CT для места, откуда был взят пациент. Понятия, специфичные для службы СМП Узбекистана - тип встречи, повод вызова, состояние пациента и исход вызова, - используют локальные кодовые системы UZ Core с обозначениями на узбекском, русском и английском языках. Каждое из них доступно через набор значений UZ Core, связанный с соответствующим полем. В каждом разделе ниже указаны применяемый профиль, конкретный пример ресурса и таблица с набором значений и примером кода для каждого поля.
+Там, где существует стандартное понятие, оно используется напрямую: HL7 [`v3-ActCode`](https://terminology.hl7.org/CodeSystem-v3-ActCode.html) для класса вызова, HL7 [`v3-ActPriority`](https://terminology.hl7.org/CodeSystem-v3-ActPriority.html) для приоритета, HL7 [`v3-ParticipationType`](https://terminology.hl7.org/CodeSystem-v3-ParticipationType.html) для роли члена бригады, МКБ-10 для медицинской причины и диагноза и коды мест SNOMED CT для места, откуда был взят пациент. Понятия, специфичные для службы СМП Узбекистана - тип вызова, повод вызова, состояние пациента и исход вызова, - используют локальные кодовые системы UZ Core с обозначениями на узбекском, русском и английском языках. Каждое из них доступно через набор значений UZ Core, связанный с соответствующим полем. В каждом разделе ниже указаны применяемый профиль, конкретный пример ресурса и таблица с набором значений и примером кода для каждого поля.
 
 Типичная запись связывает: [вызов СМП](#recording-an-ambulance-call-encounter), который и является картой вызова, [место, куда была вызвана бригада](#recording-the-call-address-location), и [пациента](#supporting-resources), к которому была вызвана бригада. Вызов также может ссылаться на запрос, по которому он выполнен, на Condition, ставшее причиной вызова, и на больницу, куда был доставлен пациент.
 
@@ -37,7 +37,7 @@
 | Пациент | - | ссылка на [Patient](#supporting-resources) | `subject` |
 | Состояние пациента | [EncounterSubjectStatusVS](https://dhp.uz/fhir/core/ValueSet-encounter-subject-status-vs.html) | `encounter-subject-status-cs#gencl-0003-00002` (без сознания) | `subjectStatus` |
 | Запрос, по которому выполнен вызов | - | ссылка на ServiceRequest или MedicationRequest | `basedOn` |
-| Встреча, частью которой является вызов | - | ссылка на Encounter | `partOf` |
+| Визит, частью которого является вызов | - | ссылка на Encounter | `partOf` |
 | Организация СМП | - | ссылка на [Organization](#supporting-resources) | `serviceProvider` |
 | Роль члена бригады | [EncounterParticipantTypeVS](https://dhp.uz/fhir/core/ValueSet-encounter-participant-type-vs.html) | `v3-ParticipationType#ATND` (лечащий) | `participant.type` |
 | Член бригады | - | ссылка на [PractitionerRole](#supporting-resources) | `participant.actor` |
@@ -76,6 +76,6 @@
 | Ресурс | Тип ссылки | Пример | Роль |
 | :--- | :--- | :--- | :--- |
 | Patient | [UZCorePatient](https://dhp.uz/fhir/core/StructureDefinition-uz-core-patient.html) | [example-salim](Patient-example-salim.html) | Человек, к которому была вызвана бригада (`subject`) |
-| Organization | [UZCoreOrganization](https://dhp.uz/fhir/core/StructureDefinition-uz-core-organization.html) | [xonobod-medical-association](Organization-xonobod-medical-association.html) | Служба СМП, ответственная за вызов (`serviceProvider`) |
-| PractitionerRole | [UZCorePractitionerRole](https://dhp.uz/fhir/core/StructureDefinition-uz-core-practitioner-role.html) | [example-practitionerrole](PractitionerRole-example-practitionerrole.html) | Член бригады СМП (`participant.actor`) |
+| Organization | [UZCoreOrganization](https://dhp.uz/fhir/core/StructureDefinition-uz-core-organization.html) | [example-ambulance-station](Organization-example-ambulance-station.html) | Служба СМП, ответственная за вызов (`serviceProvider`) |
+| PractitionerRole | [UZCorePractitionerRole](https://dhp.uz/fhir/core/StructureDefinition-uz-core-practitioner-role.html) | [example-ambulance-physician-role](PractitionerRole-example-ambulance-physician-role.html) | Член бригады СМП (`participant.actor`) |
 | Location | [UZCoreLocation](https://dhp.uz/fhir/core/StructureDefinition-uz-core-location.html) | [example-location](Location-example-location.html) | Больница, куда был доставлен пациент (`admission.destination`) |

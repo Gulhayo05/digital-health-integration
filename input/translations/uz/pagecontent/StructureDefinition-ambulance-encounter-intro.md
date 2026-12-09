@@ -8,7 +8,7 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir Ambulance Encounter quyidagilarga ega bo'lishi shart
 
-Har bir Ambulance Encounter aynan bitta identifikator - tizimi bilan chaqiruv kartasi raqami, - shuningdek status, milliy uchrashuv turi, subject - brigada chaqirilgan [Patient](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-patient.html), serviceProvider - chaqiruv uchun mas'ul TTY tashkiloti, chaqiruv boshlanishidan tugashigacha bo'lgan haqiqiy davr va aynan bitta location - brigada chaqirilgan joyni olib yurishi kerak. admission ma'lumotlari yuborilsa, ular natijani (dischargeDisposition) o'z ichiga olishi shart. Har bir ishtirokchi uchun actor ko'rsatilishi shart.
+Har bir Ambulance Encounter aynan bitta identifikator - tizimi bilan chaqiruv kartasi raqami, - shuningdek status, milliy chaqiruv turi, subject - brigada chaqirilgan [Patient](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-patient.html), serviceProvider - chaqiruv uchun mas'ul TTY tashkiloti, chaqiruv boshlanishidan tugashigacha bo'lgan haqiqiy davr va aynan bitta location - brigada chaqirilgan joyni olib yurishi kerak. admission ma'lumotlari yuborilsa, ular natijani (dischargeDisposition) o'z ichiga olishi shart. Har bir ishtirokchi uchun actor ko'rsatilishi shart.
 
 #### Har bir Ambulance Encounter quyidagilarni qo'llab-quvvatlashi shart
 
@@ -18,17 +18,17 @@ Har bir Ambulance Encounter aynan bitta identifikator - tizimi bilan chaqiruv ka
 - chaqiruv sababi va tibbiy sabab - XKT-10 kodi yoki Condition, Observation, Procedure yoki DiagnosticReport ga havola sifatida;
 - chaqiruv vaqtida qo'yilgan tashxislar;
 - admission ma'lumotlari: bemor qayerdan olingani, takroriy chaqiruv, bemor qayerga olib borilgani va natija (masalan, kasalxonaga yotqizildi / kasalxonaga yotqizishni rad etdi);
-- chaqiruv asoslangan so'rov va u qismi bo'lgan uchrashuv;
+- chaqiruv asoslangan so'rov va u qismi bo'lgan tashrif;
 - brigadaning chaqiruv joyida bo'lgan davri;
 - UZ Core Encounter dan meros qolgan boshqa Must Support elementlari.
 
 ### JSON ni bosqichma-bosqich qurish
 
-Quyidagi misollar server qabul qiladigan eng kichik uchrashuvdan to'liq chaqiruvgacha, so'ngra kasalxonaga yotqizish bilan tugagan chaqiruvgacha boradi. Birini nusxalab, moslashtiring - ko'rsatilgan har bir qiymat ushbu profil bo'yicha validatsiyadan o'tadi. To'liq namunaviy nusxa - [gipertonik kriz bo'yicha chaqiruv](Encounter-example-ambulance-call-encounter.html).
+Quyidagi misollar server qabul qiladigan eng kichik chaqiruvdan to'liq chaqiruvgacha, so'ngra kasalxonaga yotqizish bilan tugagan chaqiruvgacha boradi. Birini nusxalab, moslashtiring - ko'rsatilgan har bir qiymat ushbu profil bo'yicha validatsiyadan o'tadi. To'liq namunaviy nusxa - [gipertonik kriz bo'yicha chaqiruv](Encounter-example-ambulance-call-encounter.html).
 
-#### Yuborish kerak bo'lgan eng kichik uchrashuv
+#### Yuborish kerak bo'lgan eng kichik chaqiruv
 
-Butun yozuv yettita elementga tayanadi: `identifier` dagi chaqiruv kartasi raqami, `status`, milliy uchrashuv `type`i, `subject`, `serviceProvider`, `actualPeriod` va `location`. Uchrashuv turi mahalliy kod tizimidan olinadi, shuning uchun uning `display` qiymati resurs `language`iga mos ravishda o'zbek tilida:
+Butun yozuv yettita elementga tayanadi: `identifier` dagi chaqiruv kartasi raqami, `status`, milliy chaqiruv `type`i, `subject`, `serviceProvider`, `actualPeriod` va `location`. Chaqiruv turi mahalliy kod tizimidan olinadi, shuning uchun uning `display` qiymati resurs `language`iga mos ravishda o'zbek tilida:
 
 ```json
 {
@@ -53,7 +53,7 @@ Butun yozuv yettita elementga tayanadi: `identifier` dagi chaqiruv kartasi raqam
     }
   ],
   "subject": { "reference": "Patient/example-salim" },
-  "serviceProvider": { "reference": "Organization/xonobod-medical-association" },
+  "serviceProvider": { "reference": "Organization/example-ambulance-station" },
   "actualPeriod": { "start": "2026-03-01T09:30:00+05:00", "end": "2026-03-01T10:15:00+05:00" },
   "location": [ { "location": { "reference": "Location/example-ambulance-call-location" } } ]
 }
@@ -77,10 +77,10 @@ To'liq yozuv klass va ustuvorlik, bemor holati, `participant` dagi TTY brigadasi
   ],
   "status": "completed",
   "class": [
-    { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "EMER" } ] }
+    { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode", "code": "EMER", "display": "Tez yordam (03)" } ] }
   ],
   "priority": {
-    "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ActPriority", "code": "EM" } ]
+    "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ActPriority", "code": "EM", "display": "Favqulodda vaziyat" } ]
   },
   "type": [
     {
@@ -103,13 +103,13 @@ To'liq yozuv klass va ustuvorlik, bemor holati, `participant` dagi TTY brigadasi
       }
     ]
   },
-  "serviceProvider": { "reference": "Organization/xonobod-medical-association" },
+  "serviceProvider": { "reference": "Organization/example-ambulance-station" },
   "participant": [
     {
       "type": [
-        { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "code": "ATND" } ] }
+        { "coding": [ { "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType", "code": "ATND", "display": "kuzatib boruvchi shifokor" } ] }
       ],
-      "actor": { "reference": "PractitionerRole/example-practitionerrole" }
+      "actor": { "reference": "PractitionerRole/example-ambulance-physician-role" }
     }
   ],
   "reason": [
@@ -126,7 +126,7 @@ To'liq yozuv klass va ustuvorlik, bemor holati, `participant` dagi TTY brigadasi
         }
       ],
       "value": [
-        { "concept": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10", "code": "I10" } ] } }
+        { "concept": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10", "code": "I10", "display": "Essential (primary) hypertension" } ] } }
       ]
     }
   ],
@@ -134,7 +134,7 @@ To'liq yozuv klass va ustuvorlik, bemor holati, `participant` dagi TTY brigadasi
   "diagnosis": [
     {
       "condition": [
-        { "concept": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10", "code": "I10" } ] } }
+        { "concept": { "coding": [ { "system": "http://hl7.org/fhir/sid/icd-10", "code": "I10", "display": "Essential (primary) hypertension" } ] } }
       ]
     }
   ],
@@ -174,7 +174,7 @@ Brigada bemorni olib borganda `admission` ni qo'shing. `admitSource` bemor qayer
     }
   ],
   "subject": { "reference": "Patient/example-salim" },
-  "serviceProvider": { "reference": "Organization/xonobod-medical-association" },
+  "serviceProvider": { "reference": "Organization/example-ambulance-station" },
   "actualPeriod": { "start": "2026-03-01T09:30:00+05:00", "end": "2026-03-01T10:15:00+05:00" },
   "location": [ { "location": { "reference": "Location/example-ambulance-call-location" } } ],
   "admission": {
