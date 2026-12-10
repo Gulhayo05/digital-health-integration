@@ -1,5 +1,11 @@
 ### In development
 
+#### Added
+
+<!-- CORE-RELEASE #200 -->
+
+DMED source code systems and [ConceptMaps](form-066-mapping.html) for Form 066 map medical care form, delay to admission, bed type, health state at discharge, payment type, social status, benefit category and tuberculosis drug resistance to the codes the document sends. Treatment result and diagnosis type reuse the Form 003 and Form 027 maps. DMED `insurance_17_decree` maps to the single general PF-17 coverage code `covtp-0001-00015`; no specific fund is inferred.
+
 #### Changed
 
 [Blood Service Operations](CodeSystem-blood-component-processing-cs.html) adds a code for referral of plasma for fractionation.
