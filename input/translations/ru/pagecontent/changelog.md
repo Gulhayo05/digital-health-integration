@@ -8,6 +8,8 @@
 
 [ServiceRequest treatment bases](CodeSystem-orders-service-request-basis-cs.html) обновлены по предоставленному списку DHP, а 48 кодов, которых в нём нет, выведены из употребления, поэтому в новых данных их использовать нельзя. Новые [исходные коды DMED](CodeSystem-dmed-orders-service-request-basis-cs.html), их [набор значений](ValueSet-dmed-orders-service-request-basis-vs.html) и [ConceptMap](ConceptMap-dmed-orders-service-request-basis-to-dhp.html) сопоставляют основания лечения DMED с кодами DHP.
 
+[Причины отвода доноров](CodeSystem-donor-deferral-reason-cs.html) пополнены кодом `donrsn-0001-00042` «Отказ в приёмке пробирки».
+
 #### Документация
 
 Интеграции в меню Integrations перечислены в алфавитном порядке.
