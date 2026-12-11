@@ -4,17 +4,25 @@
 
 [Ambulance Encounter](StructureDefinition-ambulance-encounter.html), based on [UZ Core Encounter](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-encounter.html), records an emergency medical service (ambulance) call: the call card number, patient, responsible ambulance organization, participants, reason for the call, actual period, diagnoses, discharge disposition and destination, and the call location, with an [example](Encounter-example-ambulance-call-encounter.html). The [Ambulance](ambulance.html) page maps the call card fields onto it. The call card number uses the new [ambulance call card number](NamingSystem-ambulance-call-card-number-system.html) identifier system `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`.
 
+<!-- CORE-RELEASE #200 -->
+
+DMED source code systems and [ConceptMaps](form-066-mapping.html) for Form 066 map medical care form, delay to admission, bed type, health state at discharge, payment type, social status, benefit category and tuberculosis drug resistance to the codes the document sends. Treatment result and diagnosis type reuse the Form 003 and Form 027 maps. DMED `insurance_17_decree` maps to the single general PF-17 coverage code `covtp-0001-00015`; no specific fund is inferred.
+
 #### Changed
 
 [Blood Service Operations](CodeSystem-blood-component-processing-cs.html) adds a code for referral of plasma for fractionation.
 
 [Blood ServiceRequest](StructureDefinition-blood-servicerequest.html) adds a [plasma fractionation example](ServiceRequest-example-blood-plasma-fractionation-order.html) with a fresh frozen plasma unit and the fractionation plant as performer.
 
+[Donor deferral reasons](CodeSystem-donor-deferral-reason-cs.html) include code `donrsn-0001-00042` for a sample tube rejected at reception.
+
 [ServiceRequest treatment bases](CodeSystem-orders-service-request-basis-cs.html) are updated from the supplied DHP list, and the 48 codes absent from it are retired, so new data can no longer use them. The new [DMED source codes](CodeSystem-dmed-orders-service-request-basis-cs.html), their [value set](ValueSet-dmed-orders-service-request-basis-vs.html) and [ConceptMap](ConceptMap-dmed-orders-service-request-basis-to-dhp.html) map DMED treatment bases to DHP codes.
 
 #### Documentation
 
 [Orders](orders.html) is rewritten in the same layout as the other integration pages: a resource diagram and one mapping table per resource, covering the referral, each approval step, the benefit and the discharge summary. The benefit example is now a UZ Core Socioeconomic Observation, as the page describes, the specialist role is held by a urologist with the urologist code, and the national commission step is owned by a national commission organization.
+
+The Integrations menu lists the integrations in alphabetical order.
 
 ### Version 0.14.0
 

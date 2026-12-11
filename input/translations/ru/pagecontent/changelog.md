@@ -4,6 +4,10 @@
 
 [Ambulance Encounter](StructureDefinition-ambulance-encounter.html) на основе [UZ Core Encounter](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-encounter.html) фиксирует вызов скорой медицинской помощи: номер карты вызова, пациента, ответственную организацию СМП, участников, повод вызова, фактический период, диагнозы, исход и место направления пациента, а также место вызова, с [примером](Encounter-example-ambulance-call-encounter.html). Страница [Ambulance](ambulance.html) сопоставляет с ним поля карты вызова. Номер карты вызова использует новую систему идентификаторов [номеров карт вызова СМП](NamingSystem-ambulance-call-card-number-system.html) `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`.
 
+<!-- CORE-RELEASE #200 -->
+
+Кодовые системы токенов DMED и [ConceptMap](form-066-mapping.html) для Формы 066 сопоставляют форму медицинской помощи, срок доставки, тип койки, состояние при выписке, тип оплаты, социальный статус, категорию льготы и устойчивость к противотуберкулёзным препаратам с кодами, которые передаёт документ. Результат лечения и тип диагноза используют карты Форм 003 и 027. DMED `insurance_17_decree` сопоставляется с одним общим кодом финансирования по УП-17 `covtp-0001-00015`; конкретный фонд не выводится из этого значения.
+
 #### Изменено
 
 [Blood Service Operations](CodeSystem-blood-component-processing-cs.html): добавлен код направления плазмы на фракционирование.
@@ -12,7 +16,11 @@
 
 [ServiceRequest treatment bases](CodeSystem-orders-service-request-basis-cs.html) обновлены по предоставленному списку DHP, а 48 кодов, которых в нём нет, выведены из употребления, поэтому в новых данных их использовать нельзя. Новые [исходные коды DMED](CodeSystem-dmed-orders-service-request-basis-cs.html), их [набор значений](ValueSet-dmed-orders-service-request-basis-vs.html) и [ConceptMap](ConceptMap-dmed-orders-service-request-basis-to-dhp.html) сопоставляют основания лечения DMED с кодами DHP.
 
+[Причины отвода доноров](CodeSystem-donor-deferral-reason-cs.html) пополнены кодом `donrsn-0001-00042` «Отказ в приёмке пробирки».
+
 #### Документация
+
+Интеграции в меню Integrations перечислены в алфавитном порядке.
 
 Страница [Orders](orders.html) переписана в формате остальных страниц интеграций: схема ресурсов и по одной таблице соответствия на каждый ресурс - направление, каждый этап согласования, льготу и выписной эпикриз. Пример льготы теперь является социально-экономическим наблюдением UZ Core, как и описано на странице, роль специалиста занимает уролог с кодом уролога, а этап республиканской комиссии принадлежит организации республиканской комиссии.
 
