@@ -32,4 +32,6 @@ Description: "Encounter profile for an emergency medical service (ambulance) cal
 * admission.destination only Reference(UZCoreLocation or UZCoreOrganization)
 * admission.destination ^short = "Location or organization the patient is taken to after emergency care"
 
+* location 1..1
+* location ^short = "Place the team was called to"
 * location.period MS
