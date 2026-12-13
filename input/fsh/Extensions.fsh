@@ -110,14 +110,9 @@ Extension: FundingSourceExtension
 Id: funding-source
 Title: "Funding Source Extension"
 Description: "Financial source category for inventory stocks, supply requisitions and devices."
+Context: InventoryItem, SupplyRequest, Device
 * ^status = #draft
 * ^experimental = true
-* ^context[0].type = #element
-* ^context[0].expression = "InventoryItem"
-* ^context[1].type = #element
-* ^context[1].expression = "SupplyRequest"
-* ^context[2].type = #element
-* ^context[2].expression = "Device"
 * value[x] 1..1 MS
 * value[x] only CodeableConcept
 * valueCodeableConcept from FundingSourceVS (required)
