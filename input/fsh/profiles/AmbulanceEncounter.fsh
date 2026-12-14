@@ -14,6 +14,8 @@ Description: "Encounter profile for an emergency medical service (ambulance) cal
 * identifier.system = $ambulance-call-card-number
 * identifier.value 1..1 MS
 
+* subject 1..1
+
 * basedOn only Reference(UZCoreMedicationRequest or UZCoreServiceRequest)
 
 * partOf only Reference(UZCoreEncounter)
@@ -29,8 +31,11 @@ Description: "Encounter profile for an emergency medical service (ambulance) cal
 * reason.use ^short = "Reason for the ambulance call"
 * reason.value only CodeableReference(UZCoreCondition or UZCoreDiagnosticReport or UZCoreProcedure or UZCoreObservation)
 
+* actualPeriod 1..1
+
 * admission.destination only Reference(UZCoreLocation or UZCoreOrganization)
 * admission.destination ^short = "Location or organization the patient is taken to after emergency care"
+* admission.dischargeDisposition 1..1
 
 * location 1..1
 * location ^short = "Place the team was called to"
