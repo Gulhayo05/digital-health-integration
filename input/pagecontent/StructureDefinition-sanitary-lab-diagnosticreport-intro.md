@@ -1,4 +1,4 @@
-Sanitary Laboratory DiagnosticReport is the examination report (protocol) of one sample in the LIS SES: it lists the indicator results and carries the conclusion of the sanitary doctor who confirmed them. It builds on [UZ Core DiagnosticReport](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-diagnostic-report.html). The report belongs to the sampling object, a [UZ Core Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html), and links the [sampling act](StructureDefinition-sanitary-lab-servicerequest.html), the [sample](StructureDefinition-sanitary-lab-specimen.html) and its [indicator results](StructureDefinition-sanitary-lab-result-observation.html). [Sanitary Laboratory](sanitary-laboratory.html) shows how the four profiles fit together.
+Sanitary Laboratory DiagnosticReport is the examination report (protocol) of one sample in the LIS SES: it lists the sample result, with each indicator as a component, and carries the conclusion of the sanitary doctor who confirmed them. It builds on [UZ Core DiagnosticReport](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-diagnostic-report.html). The report belongs to the sampling object, a [UZ Core Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html), and links the [sampling act](StructureDefinition-sanitary-lab-servicerequest.html), the [sample](StructureDefinition-sanitary-lab-specimen.html) and its [indicator results](StructureDefinition-sanitary-lab-result-observation.html). [Sanitary Laboratory](sanitary-laboratory.html) shows how the four profiles fit together.
 
 ### Mandatory and Must Support data elements
 
@@ -6,11 +6,11 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each Sanitary Laboratory DiagnosticReport Must Have
 
-Each report has the report number (`identifier`), the sampling act (`basedOn`), a `status`, the category `LAB` and a research type category from [Sanitary research types](ValueSet-sanitary-research-type-vs.html), the report type (`code`), the sampling object (`subject`), the time the sanitary doctor confirmed it (`issued`), the SES laboratory (`performer`), the sanitary doctor (`resultsInterpreter`), the sample (`specimen`) and at least one indicator result (`result`).
+Each report has the report number (`identifier`), the sampling act (`basedOn`), a `status`, the category `LAB` and a research type category from [Sanitary research types](ValueSet-sanitary-research-type-vs.html), the report type (`code`), the sampling object (`subject`), the time the sanitary doctor confirmed it (`issued`), the SES laboratory (`performer`), the sanitary doctor (`resultsInterpreter`), the sample (`specimen`) and the sample result (`result`).
 
 #### Each Sanitary Laboratory DiagnosticReport Must Support
 
-- the status: `final` once the sanitary doctor confirms, `amended` after a correction, `entered-in-error` when cancelled;
+- the status: `final` once the sanitary doctor confirms; a confirmed result is not corrected in the LIS SES;
 - the report type from [Sanitary laboratory report types](ValueSet-sanitary-lab-report-type-vs.html), with the LIS SES journal template name in `code.text`;
 - when the sample was taken (`effectiveDateTime`);
 - the conclusion of the sanitary doctor (`conclusion`).
@@ -38,7 +38,7 @@ The report number uses the fixed [sanitary laboratory report number](NamingSyste
     "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/lab-report-types-cs",
     "code": "lab-rep-132"
   } ] },
-  "subject": { "reference": "Location/[id]" },
+  "subject": { "display": "[object address]" },
   "issued": "2026-12-02T17:30:00+05:00",
   "performer": [ { "reference": "Organization/[id]" } ],
   "resultsInterpreter": [ { "reference": "PractitionerRole/[id]" } ],
@@ -71,15 +71,14 @@ Water, soil and food reports use the UZ Core report types; the air report uses t
     } ],
     "text": "Ichimlik suvini tekshirish bo'yicha sonli bayonnoma"
   },
-  "subject": { "reference": "Location/example-sanitary-sampling-point" },
+  "subject": { "display": "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" },
   "effectiveDateTime": "2026-12-01T09:30:00+05:00",
   "issued": "2026-12-02T17:30:00+05:00",
   "performer": [ { "reference": "Organization/example-sanitary-ses-laboratory" } ],
   "resultsInterpreter": [ { "reference": "PractitionerRole/example-sanitary-doctor-role" } ],
   "specimen": [ { "reference": "Specimen/example-sanitary-lab-specimen" } ],
   "result": [
-    { "reference": "Observation/example-sanitary-lab-result-residual-chlorine" },
-    { "reference": "Observation/example-sanitary-lab-result-nitrates" }
+    { "reference": "Observation/example-sanitary-lab-result-drinking-water" }
   ],
   "conclusion": "Namuna qoldiq xlor bo'yicha O'z DSt 950:2011 talablariga mos emas: qoldiq xlor me'yordan past. Nitratlar me'yor doirasida."
 }

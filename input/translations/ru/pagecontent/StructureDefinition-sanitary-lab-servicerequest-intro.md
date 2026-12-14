@@ -8,14 +8,13 @@ Sanitary Laboratory ServiceRequest - это акт отбора проб ЛИС 
 
 #### Каждый Sanitary Laboratory ServiceRequest должен содержать
 
-Каждый акт отбора проб содержит номер акта (`identifier`), `status`, намерение `order`, категорию «Laboratory procedure» (SNOMED CT `108252007`), шаблон акта (`code`), объект отбора проб (`subject`), дату составления акта (`authoredOn`), сотрудника СЭС, отобравшего пробы (`requester`), лабораторию СЭС (`performer`) и хотя бы одну пробу (`specimen`).
+Каждый акт отбора проб содержит номер акта (`identifier`), `status`, намерение `order`, категорию «Laboratory procedure» (SNOMED CT `108252007`), вид проверки (`category[inspectionType]`) из набора [Sanitary inspection types](ValueSet-sanitary-inspection-type-vs.html), шаблон акта (`code`), объект отбора проб (`subject`), дату составления акта (`authoredOn`), сотрудника СЭС, отобравшего пробы (`requester`), лабораторию СЭС (`performer`) и хотя бы одну пробу (`specimen`).
 
 #### Каждый Sanitary Laboratory ServiceRequest должен поддерживать
 
-- статус: `active`, пока пробы находятся в лаборатории, `completed` после подтверждения результатов санитарным врачом, `revoked`, если лаборатория или врач отклонили пробы;
-- вид проверки ЛИС СЭС текстом во втором элементе `category`;
+- статус: `active`, пока пробы находятся в лаборатории, `completed` после подтверждения результатов санитарным врачом, `revoked`, если лаборатория отклонила пробы при приёме;
 - расширение вида оплаты и срочность (`priority`);
-- название шаблона акта в `code.concept.text`;
+- шаблон акта, закодированный из набора [Sanitary sampling act templates](ValueSet-sanitary-sampling-act-template-vs.html), с названием в `code.concept.text`;
 - время отбора проб (`occurrenceDateTime`);
 - отдел лаборатории (`performerType`) из набора [Sanitary laboratory departments](ValueSet-sanitary-lab-department-vs.html) и лаборанта, назначенного при приёме пробы, вторым элементом `performer`;
 - причину отбора проб (`reason`) и документ-основание (`supportingInfo`), оба текстом;
@@ -36,9 +35,15 @@ Sanitary Laboratory ServiceRequest - это акт отбора проб ЛИС 
   "identifier": [ { "system": "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sampling-act", "value": "SA-2026-000247" } ],
   "status": "active",
   "intent": "order",
-  "category": [ { "coding": [ { "system": "http://snomed.info/sct", "code": "108252007" } ] } ],
-  "code": { "concept": { "text": "Ichimlik suvidan namuna olish dalolatnomasi" } },
-  "subject": { "reference": "Location/[id]" },
+  "category": [
+    { "coding": [ { "system": "http://snomed.info/sct", "code": "108252007" } ] },
+    { "coding": [ { "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-inspection-type-cs", "code": "sanins-0001-00001", "display": "Suvni tekshirish" } ] }
+  ],
+  "code": { "concept": {
+    "coding": [ { "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-sampling-act-template-cs", "code": "sanact-0001-00001", "display": "Suvdan namuna olish dalolatnomasi" } ],
+    "text": "Suvdan namuna olish dalolatnomasi"
+  } },
+  "subject": { "display": "[адрес объекта]" },
   "authoredOn": "2026-12-01T09:45:00+05:00",
   "requester": { "reference": "PractitionerRole/[id]" },
   "performer": [ { "reference": "Organization/[id]" } ],
@@ -46,11 +51,11 @@ Sanitary Laboratory ServiceRequest - это акт отбора проб ЛИС 
 }
 ```
 
-Шаблоны актов ЛИС СЭС пока не закодированы, поэтому `code` содержит только название шаблона текстом.
+ЛИС СЭС предлагает только шаблоны актов выбранного вида проверки; какие именно, показывает свойство `inspectionType` кодовой системы [Sanitary sampling act template](CodeSystem-sanitary-sampling-act-template-cs.html).
 
 #### Акт отбора проб питьевой воды
 
-Добавьте вид проверки, вид оплаты, время отбора, отдел лаборатории, лаборанта, причину и основание:
+Добавьте вид оплаты, время отбора, отдел лаборатории, лаборанта, причину и основание:
 
 ```json
 {
@@ -69,11 +74,14 @@ Sanitary Laboratory ServiceRequest - это акт отбора проб ЛИС 
   "intent": "order",
   "category": [
     { "coding": [ { "system": "http://snomed.info/sct", "code": "108252007" } ] },
-    { "text": "Rejali nazorat" }
+    { "coding": [ { "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-inspection-type-cs", "code": "sanins-0001-00001", "display": "Suvni tekshirish" } ] }
   ],
   "priority": "routine",
-  "code": { "concept": { "text": "Ichimlik suvidan namuna olish dalolatnomasi" } },
-  "subject": { "reference": "Location/example-sanitary-sampling-point" },
+  "code": { "concept": {
+    "coding": [ { "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-sampling-act-template-cs", "code": "sanact-0001-00001", "display": "Suvdan namuna olish dalolatnomasi" } ],
+    "text": "Suvdan namuna olish dalolatnomasi"
+  } },
+  "subject": { "display": "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" },
   "occurrenceDateTime": "2026-12-01T09:30:00+05:00",
   "authoredOn": "2026-12-01T09:45:00+05:00",
   "requester": { "reference": "PractitionerRole/example-sanitary-sampler-role" },
@@ -96,7 +104,7 @@ Sanitary Laboratory ServiceRequest - это акт отбора проб ЛИС 
 
 #### Отклонённый акт отбора проб
 
-Если лаборатория или санитарный врач отклоняют пробы, установите `status` в `revoked`, укажите причину в `note` и установите `status` каждой пробы в `unavailable`:
+Если лаборатория отклоняет пробы при приёме, установите `status` в `revoked`, укажите причину в `note` и установите `status` каждой пробы в `unavailable`:
 
 ```json
 {

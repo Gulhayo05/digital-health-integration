@@ -6,14 +6,13 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each Sanitary Laboratory ServiceRequest Must Have
 
-Each sampling act has the act number (`identifier`), a `status`, the intent `order`, the category "Laboratory procedure" (SNOMED CT `108252007`), the act template (`code`), the sampling object (`subject`), the date the act was drawn up (`authoredOn`), the SES employee who took the samples (`requester`), the SES laboratory (`performer`) and at least one sample (`specimen`).
+Each sampling act has the act number (`identifier`), a `status`, the intent `order`, the category "Laboratory procedure" (SNOMED CT `108252007`), the inspection type (`category[inspectionType]`) from the [Sanitary inspection types](ValueSet-sanitary-inspection-type-vs.html), the act template (`code`), the sampling object (`subject`), the date the act was drawn up (`authoredOn`), the SES employee who took the samples (`requester`), the SES laboratory (`performer`) and at least one sample (`specimen`).
 
 #### Each Sanitary Laboratory ServiceRequest Must Support
 
-- the status: `active` while the samples are in the laboratory, `completed` once the sanitary doctor confirms the results, `revoked` when the laboratory or the doctor rejects them;
-- the LIS SES inspection type, as text in a second `category`;
+- the status: `active` while the samples are in the laboratory, `completed` once the sanitary doctor confirms the results, `revoked` when the laboratory rejects the samples on receipt;
 - the payment type extension and the urgency (`priority`);
-- the act template name in `code.concept.text`;
+- the act template coded from the [Sanitary sampling act templates](ValueSet-sanitary-sampling-act-template-vs.html), with its name in `code.concept.text`;
 - when the samples were taken (`occurrenceDateTime`);
 - the laboratory department (`performerType`) from the [Sanitary laboratory departments](ValueSet-sanitary-lab-department-vs.html), and the laboratory technician assigned when the sample is received, as a second `performer`;
 - the reason for taking the samples (`reason`) and the document that is the basis for it (`supportingInfo`), both as text;
@@ -34,9 +33,15 @@ The act number uses the fixed [sanitary sampling act number](NamingSystem-sanita
   "identifier": [ { "system": "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sampling-act", "value": "SA-2026-000247" } ],
   "status": "active",
   "intent": "order",
-  "category": [ { "coding": [ { "system": "http://snomed.info/sct", "code": "108252007" } ] } ],
-  "code": { "concept": { "text": "Ichimlik suvidan namuna olish dalolatnomasi" } },
-  "subject": { "reference": "Location/[id]" },
+  "category": [
+    { "coding": [ { "system": "http://snomed.info/sct", "code": "108252007" } ] },
+    { "coding": [ { "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-inspection-type-cs", "code": "sanins-0001-00001", "display": "Suvni tekshirish" } ] }
+  ],
+  "code": { "concept": {
+    "coding": [ { "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-sampling-act-template-cs", "code": "sanact-0001-00001", "display": "Suvdan namuna olish dalolatnomasi" } ],
+    "text": "Suvdan namuna olish dalolatnomasi"
+  } },
+  "subject": { "display": "[object address]" },
   "authoredOn": "2026-12-01T09:45:00+05:00",
   "requester": { "reference": "PractitionerRole/[id]" },
   "performer": [ { "reference": "Organization/[id]" } ],
@@ -44,11 +49,11 @@ The act number uses the fixed [sanitary sampling act number](NamingSystem-sanita
 }
 ```
 
-The LIS SES act templates are not coded yet, so `code` carries the template name as text only.
+The LIS SES offers only the act templates of the chosen inspection type; the property `inspectionType` of the [Sanitary sampling act template](CodeSystem-sanitary-sampling-act-template-cs.html) code system shows which.
 
 #### A drinking water sampling act
 
-Add the inspection type, payment type, sampling time, laboratory department, technician, reason and basis:
+Add the payment type, sampling time, laboratory department, technician, reason and basis:
 
 ```json
 {
@@ -67,11 +72,14 @@ Add the inspection type, payment type, sampling time, laboratory department, tec
   "intent": "order",
   "category": [
     { "coding": [ { "system": "http://snomed.info/sct", "code": "108252007" } ] },
-    { "text": "Rejali nazorat" }
+    { "coding": [ { "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-inspection-type-cs", "code": "sanins-0001-00001", "display": "Suvni tekshirish" } ] }
   ],
   "priority": "routine",
-  "code": { "concept": { "text": "Ichimlik suvidan namuna olish dalolatnomasi" } },
-  "subject": { "reference": "Location/example-sanitary-sampling-point" },
+  "code": { "concept": {
+    "coding": [ { "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-sampling-act-template-cs", "code": "sanact-0001-00001", "display": "Suvdan namuna olish dalolatnomasi" } ],
+    "text": "Suvdan namuna olish dalolatnomasi"
+  } },
+  "subject": { "display": "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" },
   "occurrenceDateTime": "2026-12-01T09:30:00+05:00",
   "authoredOn": "2026-12-01T09:45:00+05:00",
   "requester": { "reference": "PractitionerRole/example-sanitary-sampler-role" },
@@ -94,7 +102,7 @@ The laboratory department comes from the national laboratory sections or, for th
 
 #### A rejected sampling act
 
-When the laboratory or the sanitary doctor rejects the samples, set `status` to `revoked`, put the reason in `note`, and set each sample's `status` to `unavailable`:
+When the laboratory rejects the samples on receipt, set `status` to `revoked`, put the reason in `note`, and set each sample's `status` to `unavailable`:
 
 ```json
 {

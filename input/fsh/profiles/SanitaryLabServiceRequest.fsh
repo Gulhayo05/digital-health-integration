@@ -9,19 +9,24 @@ Description: "Sampling act of the LIS SES: an order to a sanitary laboratory to 
 * identifier 1..* MS
 * identifier ^short = "Act number in the LIS SES"
 * status MS
-* status ^short = "active while the samples are in the laboratory; completed once the sanitary doctor confirms; revoked when the laboratory or the doctor rejects them"
+* status ^short = "active while the samples are in the laboratory; completed once the sanitary doctor confirms; revoked when the laboratory rejects the samples on receipt"
 * intent = #order
 * category[dhpCategory] 1..1 MS
 * category[dhpCategory] = $sct#108252007 "Laboratory procedure"
-* category ^short = "Laboratory procedure; the LIS SES inspection type goes in category.text of a second element"
+* category ^short = "Laboratory procedure and the LIS SES inspection type"
+* category contains inspectionType 1..1 MS
+* category[inspectionType] from SanitaryInspectionTypeVS (required)
+* category[inspectionType] ^short = "Inspection type chosen in the LIS SES (Tekshiruv turi), such as water testing"
 * extension[paymentType] MS
 * priority MS
 * code 1..1 MS
 * code.concept.text MS
-* code ^short = "Act template of the LIS SES, as text"
+* code from SanitarySamplingActTemplateVS (extensible)
+* code ^short = "Act template chosen in the LIS SES (Akt namunasi), with its name in text"
 * subject only Reference(UZCoreLocation)
 * subject MS
-* subject ^short = "Sampling object (location)"
+* subject ^short = "Sampling object: the LIS SES sends the object address in display; the PHR manager adds the Location reference"
+* subject.display MS
 * occurrence[x] only dateTime
 * occurrence[x] MS
 * occurrence[x] ^short = "When the sample was taken"

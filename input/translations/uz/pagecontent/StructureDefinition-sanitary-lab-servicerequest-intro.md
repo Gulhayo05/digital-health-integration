@@ -8,14 +8,13 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir Sanitary Laboratory ServiceRequest quyidagilarga ega bo'lishi shart
 
-Har bir namuna olish dalolatnomasida dalolatnoma raqami (`identifier`), `status`, `order` maqsadi, "Laboratory procedure" kategoriyasi (SNOMED CT `108252007`), dalolatnoma shabloni (`code`), namuna olish obyekti (`subject`), dalolatnoma tuzilgan sana (`authoredOn`), namunalarni olgan SEX xodimi (`requester`), SEX laboratoriyasi (`performer`) va kamida bitta namuna (`specimen`) bo'ladi.
+Har bir namuna olish dalolatnomasida dalolatnoma raqami (`identifier`), `status`, `order` maqsadi, "Laboratory procedure" kategoriyasi (SNOMED CT `108252007`), [Sanitary inspection types](ValueSet-sanitary-inspection-type-vs.html) to'plamidan tekshiruv turi (`category[inspectionType]`), dalolatnoma shabloni (`code`), namuna olish obyekti (`subject`), dalolatnoma tuzilgan sana (`authoredOn`), namunalarni olgan SEX xodimi (`requester`), SEX laboratoriyasi (`performer`) va kamida bitta namuna (`specimen`) bo'ladi.
 
 #### Har bir Sanitary Laboratory ServiceRequest quyidagilarni qo'llab-quvvatlashi shart
 
-- holat: namunalar laboratoriyada bo'lganda `active`, sanitariya vrachi natijalarni tasdiqlagandan keyin `completed`, laboratoriya yoki vrach ularni rad etganda `revoked`;
-- SEX LIS dagi tekshiruv turi, ikkinchi `category` da matn sifatida;
+- holat: namunalar laboratoriyada bo'lganda `active`, sanitariya vrachi natijalarni tasdiqlagandan keyin `completed`, laboratoriya namunalarni qabul qilishda rad etganda `revoked`;
 - to'lov turi kengaytmasi va shoshilinchlik (`priority`);
-- `code.concept.text` dagi dalolatnoma shabloni nomi;
+- [Sanitary sampling act templates](ValueSet-sanitary-sampling-act-template-vs.html) to'plamidan kodlangan dalolatnoma shabloni, nomi `code.concept.text` da;
 - namunalar olingan vaqt (`occurrenceDateTime`);
 - [Sanitary laboratory departments](ValueSet-sanitary-lab-department-vs.html) to'plamidan laboratoriya bo'limi (`performerType`) va namuna qabul qilinganda tayinlangan laborant, ikkinchi `performer` sifatida;
 - namuna olish sababi (`reason`) va unga asos bo'lgan hujjat (`supportingInfo`), ikkalasi ham matn sifatida;
@@ -36,9 +35,15 @@ Dalolatnoma raqami qat'iy belgilangan [namuna olish dalolatnomasi raqami](Naming
   "identifier": [ { "system": "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sampling-act", "value": "SA-2026-000247" } ],
   "status": "active",
   "intent": "order",
-  "category": [ { "coding": [ { "system": "http://snomed.info/sct", "code": "108252007" } ] } ],
-  "code": { "concept": { "text": "Ichimlik suvidan namuna olish dalolatnomasi" } },
-  "subject": { "reference": "Location/[id]" },
+  "category": [
+    { "coding": [ { "system": "http://snomed.info/sct", "code": "108252007" } ] },
+    { "coding": [ { "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-inspection-type-cs", "code": "sanins-0001-00001", "display": "Suvni tekshirish" } ] }
+  ],
+  "code": { "concept": {
+    "coding": [ { "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-sampling-act-template-cs", "code": "sanact-0001-00001", "display": "Suvdan namuna olish dalolatnomasi" } ],
+    "text": "Suvdan namuna olish dalolatnomasi"
+  } },
+  "subject": { "display": "[obyekt manzili]" },
   "authoredOn": "2026-12-01T09:45:00+05:00",
   "requester": { "reference": "PractitionerRole/[id]" },
   "performer": [ { "reference": "Organization/[id]" } ],
@@ -46,11 +51,11 @@ Dalolatnoma raqami qat'iy belgilangan [namuna olish dalolatnomasi raqami](Naming
 }
 ```
 
-SEX LIS dalolatnoma shablonlari hali kodlanmagan, shuning uchun `code` faqat shablon nomini matn sifatida o'z ichiga oladi.
+SEX LIS faqat tanlangan tekshiruv turiga mos dalolatnoma shablonlarini taklif qiladi; qaysilari ekanini [Sanitary sampling act template](CodeSystem-sanitary-sampling-act-template-cs.html) kod tizimining `inspectionType` xususiyati ko'rsatadi.
 
 #### Ichimlik suvidan namuna olish dalolatnomasi
 
-Tekshiruv turi, to'lov turi, namuna olish vaqti, laboratoriya bo'limi, laborant, sabab va asosni qo'shing:
+To'lov turi, namuna olish vaqti, laboratoriya bo'limi, laborant, sabab va asosni qo'shing:
 
 ```json
 {
@@ -69,11 +74,14 @@ Tekshiruv turi, to'lov turi, namuna olish vaqti, laboratoriya bo'limi, laborant,
   "intent": "order",
   "category": [
     { "coding": [ { "system": "http://snomed.info/sct", "code": "108252007" } ] },
-    { "text": "Rejali nazorat" }
+    { "coding": [ { "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-inspection-type-cs", "code": "sanins-0001-00001", "display": "Suvni tekshirish" } ] }
   ],
   "priority": "routine",
-  "code": { "concept": { "text": "Ichimlik suvidan namuna olish dalolatnomasi" } },
-  "subject": { "reference": "Location/example-sanitary-sampling-point" },
+  "code": { "concept": {
+    "coding": [ { "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-sampling-act-template-cs", "code": "sanact-0001-00001", "display": "Suvdan namuna olish dalolatnomasi" } ],
+    "text": "Suvdan namuna olish dalolatnomasi"
+  } },
+  "subject": { "display": "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" },
   "occurrenceDateTime": "2026-12-01T09:30:00+05:00",
   "authoredOn": "2026-12-01T09:45:00+05:00",
   "requester": { "reference": "PractitionerRole/example-sanitary-sampler-role" },
@@ -96,7 +104,7 @@ Laboratoriya bo'limi milliy laboratoriya bo'limlaridan yoki sanitariya-gigiyena,
 
 #### Rad etilgan namuna olish dalolatnomasi
 
-Laboratoriya yoki sanitariya vrachi namunalarni rad etganda `status` ni `revoked` ga o'rnating, sababni `note` ga yozing va har bir namunaning `status` ini `unavailable` ga o'rnating:
+Laboratoriya namunalarni qabul qilishda rad etganda `status` ni `revoked` ga o'rnating, sababni `note` ga yozing va har bir namunaning `status` ini `unavailable` ga o'rnating:
 
 ```json
 {

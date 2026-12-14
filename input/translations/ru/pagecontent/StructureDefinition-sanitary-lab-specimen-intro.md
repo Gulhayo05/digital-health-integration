@@ -36,7 +36,7 @@ Sanitary Laboratory Specimen - это одна проба воды, воздух
     "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/substance-names-cs",
     "code": "sbnam-0031-00001"
   } ] },
-  "subject": { "reference": "Location/[id]" },
+  "subject": { "display": "[адрес объекта]" },
   "request": [ { "reference": "ServiceRequest/[id]" } ],
   "collection": { "collectedDateTime": "2026-12-01T09:30:00+05:00" }
 }
@@ -68,7 +68,7 @@ Sanitary Laboratory Specimen - это одна проба воды, воздух
     } ],
     "text": "Suv ta'minoti tarmog'i (iste'molchi krani)"
   },
-  "subject": { "reference": "Location/example-sanitary-sampling-point" },
+  "subject": { "display": "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" },
   "receivedTime": "2026-12-01T11:10:00+05:00",
   "request": [ { "reference": "ServiceRequest/example-sanitary-lab-servicerequest" } ],
   "collection": {

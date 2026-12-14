@@ -18,7 +18,8 @@ Description: "Sample of water, air, soil or food taken by the SES at a sampling 
 * type.text MS
 * subject 1..1 MS
 * subject only Reference(UZCoreLocation)
-* subject ^short = "Sampling object (location)"
+* subject ^short = "Sampling object: the LIS SES sends the object address in display; the PHR manager adds the Location reference"
+* subject.display MS
 * receivedTime MS
 * request 1..* MS
 * request only Reference(SanitaryLabServiceRequest)

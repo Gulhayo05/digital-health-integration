@@ -15,7 +15,7 @@ GET [base]/Observation/[id]
 ```
 GET [base]/Observation?identifier=https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-result%7C[value]
 GET [base]/Observation?specimen=Specimen/[id]
-GET [base]/Observation?subject=Location/[id]&code=https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-lab-indicator-cs%7Csanind-0001-00413
+GET [base]/Observation?subject=Location/[id]&component-code=https://terminology.dhp.uz/fhir/integrations/CodeSystem/sanitary-lab-indicator-cs%7Csanind-0001-00413
 GET [base]/Observation?based-on=ServiceRequest/[id]
 ```
 
@@ -25,7 +25,7 @@ GET [base]/Observation?based-on=ServiceRequest/[id]
 POST [base]/Observation
 ```
 
-**Исправление результата** (передайте исправленный результат со `status` `amended`)
+**Привязка результата к Location и добавление уровня оповещения** (менеджер PHR после поступления результата)
 
 ```
 PUT [base]/Observation/[id]

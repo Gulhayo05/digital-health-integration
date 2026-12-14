@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-Sanitary Laboratory DiagnosticReport - SEX LIS dagi bitta namunani tekshirish bayonnomasi: u ko'rsatkichlar natijalarini sanab o'tadi va ularni tasdiqlagan sanitariya vrachining xulosasini o'z ichiga oladi. Profil [UZ Core DiagnosticReport](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-diagnostic-report.html) asosida tuzilgan. Bayonnoma namuna olish obyektiga, [UZ Core Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html), tegishli va [namuna olish dalolatnomasi](StructureDefinition-sanitary-lab-servicerequest.html), [namuna](StructureDefinition-sanitary-lab-specimen.html) hamda uning [ko'rsatkichlar natijalari](StructureDefinition-sanitary-lab-result-observation.html)ni bog'laydi. To'rtta profil qanday bog'lanishi [Sanitary Laboratory](sanitary-laboratory.html) sahifasida ko'rsatilgan.
+Sanitary Laboratory DiagnosticReport - SEX LIS dagi bitta namunani tekshirish bayonnomasi: u namuna natijasiga havola qiladi, unda har bir ko'rsatkich alohida component, va ularni tasdiqlagan sanitariya vrachining xulosasini o'z ichiga oladi. Profil [UZ Core DiagnosticReport](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-diagnostic-report.html) asosida tuzilgan. Bayonnoma namuna olish obyektiga, [UZ Core Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html), tegishli va [namuna olish dalolatnomasi](StructureDefinition-sanitary-lab-servicerequest.html), [namuna](StructureDefinition-sanitary-lab-specimen.html) hamda uning [ko'rsatkichlar natijalari](StructureDefinition-sanitary-lab-result-observation.html)ni bog'laydi. To'rtta profil qanday bog'lanishi [Sanitary Laboratory](sanitary-laboratory.html) sahifasida ko'rsatilgan.
 
 ### Majburiy va Must Support ma'lumot elementlari
 
@@ -8,11 +8,11 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir Sanitary Laboratory DiagnosticReport quyidagilarga ega bo'lishi shart
 
-Har bir bayonnomada bayonnoma raqami (`identifier`), namuna olish dalolatnomasi (`basedOn`), `status`, `LAB` kategoriyasi va [Sanitary research types](ValueSet-sanitary-research-type-vs.html) dan tadqiqot turi kategoriyasi, bayonnoma turi (`code`), namuna olish obyekti (`subject`), sanitariya vrachi tasdiqlagan vaqt (`issued`), SEX laboratoriyasi (`performer`), sanitariya vrachi (`resultsInterpreter`), namuna (`specimen`) va kamida bitta ko'rsatkich natijasi (`result`) bo'ladi.
+Har bir bayonnomada bayonnoma raqami (`identifier`), namuna olish dalolatnomasi (`basedOn`), `status`, `LAB` kategoriyasi va [Sanitary research types](ValueSet-sanitary-research-type-vs.html) dan tadqiqot turi kategoriyasi, bayonnoma turi (`code`), namuna olish obyekti (`subject`), sanitariya vrachi tasdiqlagan vaqt (`issued`), SEX laboratoriyasi (`performer`), sanitariya vrachi (`resultsInterpreter`), namuna (`specimen`) va namuna natijasi (`result`) bo'ladi.
 
 #### Har bir Sanitary Laboratory DiagnosticReport quyidagilarni qo'llab-quvvatlashi shart
 
-- holat: sanitariya vrachi tasdiqlagandan keyin `final`, tuzatishdan keyin `amended`, bekor qilinganda `entered-in-error`;
+- holat: sanitariya vrachi tasdiqlagandan keyin `final`; tasdiqlangan natija SEX LIS da tuzatilmaydi;
 - [Sanitary laboratory report types](ValueSet-sanitary-lab-report-type-vs.html) dan bayonnoma turi, SEX LIS jurnal shabloni nomi `code.text` da;
 - namuna olingan vaqt (`effectiveDateTime`);
 - sanitariya vrachining xulosasi (`conclusion`).
@@ -40,7 +40,7 @@ Bayonnoma raqami qat'iy belgilangan [sanitariya laboratoriyasi bayonnoma raqami]
     "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/lab-report-types-cs",
     "code": "lab-rep-132"
   } ] },
-  "subject": { "reference": "Location/[id]" },
+  "subject": { "display": "[obyekt manzili]" },
   "issued": "2026-12-02T17:30:00+05:00",
   "performer": [ { "reference": "Organization/[id]" } ],
   "resultsInterpreter": [ { "reference": "PractitionerRole/[id]" } ],
@@ -73,15 +73,14 @@ Suv, tuproq va oziq-ovqat bayonnomalari UZ Core bayonnoma turlaridan, havo bayon
     } ],
     "text": "Ichimlik suvini tekshirish bo'yicha sonli bayonnoma"
   },
-  "subject": { "reference": "Location/example-sanitary-sampling-point" },
+  "subject": { "display": "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" },
   "effectiveDateTime": "2026-12-01T09:30:00+05:00",
   "issued": "2026-12-02T17:30:00+05:00",
   "performer": [ { "reference": "Organization/example-sanitary-ses-laboratory" } ],
   "resultsInterpreter": [ { "reference": "PractitionerRole/example-sanitary-doctor-role" } ],
   "specimen": [ { "reference": "Specimen/example-sanitary-lab-specimen" } ],
   "result": [
-    { "reference": "Observation/example-sanitary-lab-result-residual-chlorine" },
-    { "reference": "Observation/example-sanitary-lab-result-nitrates" }
+    { "reference": "Observation/example-sanitary-lab-result-drinking-water" }
   ],
   "conclusion": "Namuna qoldiq xlor bo'yicha O'z DSt 950:2011 talablariga mos emas: qoldiq xlor me'yordan past. Nitratlar me'yor doirasida."
 }

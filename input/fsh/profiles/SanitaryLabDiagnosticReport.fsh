@@ -2,7 +2,7 @@ Profile: SanitaryLabDiagnosticReport
 Parent: UZCoreDiagnosticReport
 Id: sanitary-lab-diagnosticreport
 Title: "Sanitary Laboratory DiagnosticReport"
-Description: "Examination report of one sample in the LIS SES: the indicator results and the conclusion of the sanitary doctor."
+Description: "Examination report of one sample in the LIS SES: the sample result with its indicators and the conclusion of the sanitary doctor."
 * ^status = #draft
 * ^experimental = true
 
@@ -12,7 +12,7 @@ Description: "Examination report of one sample in the LIS SES: the indicator res
 * basedOn only Reference(SanitaryLabServiceRequest)
 * basedOn ^short = "Sampling act"
 * status MS
-* status ^short = "final once the sanitary doctor confirms; amended after a correction; entered-in-error when cancelled"
+* status ^short = "final once the sanitary doctor confirms; a confirmed result is not corrected in the LIS SES"
 * category 2..* MS
 * category[dhpCategory] 1..1 MS
 * category[dhpCategory] = $diagnostic-report-service-category#LAB
@@ -25,7 +25,8 @@ Description: "Examination report of one sample in the LIS SES: the indicator res
 * code.text MS
 * subject 1..1 MS
 * subject only Reference(UZCoreLocation)
-* subject ^short = "Sampling object (location)"
+* subject ^short = "Sampling object: the LIS SES sends the object address in display; the PHR manager adds the Location reference"
+* subject.display MS
 * effective[x] only dateTime
 * effective[x] MS
 * effective[x] ^short = "When the sample was taken"
@@ -41,6 +42,6 @@ Description: "Examination report of one sample in the LIS SES: the indicator res
 * specimen only Reference(SanitaryLabSpecimen)
 * result 1..* MS
 * result only Reference(SanitaryLabResultObservation)
-* result ^short = "Indicator results of the sample"
+* result ^short = "Result of the sample, with each indicator as a component"
 * conclusion MS
 * conclusion ^short = "Conclusion of the sanitary doctor"

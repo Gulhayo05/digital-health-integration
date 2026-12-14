@@ -1,6 +1,6 @@
 > **Машинный перевод, требуется проверка человеком.** Эта страница автоматически переведена с английского языка с помощью искусственного интеллекта и пока не проверена редактором. При любых расхождениях приоритет имеет оригинальная англоязычная версия.
 
-Sanitary Laboratory DiagnosticReport - это протокол исследования одной пробы в ЛИС СЭС: он перечисляет результаты по показателям и содержит заключение санитарного врача, подтвердившего их. Профиль основан на [UZ Core DiagnosticReport](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-diagnostic-report.html). Протокол относится к объекту отбора проб, [UZ Core Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html), и связывает [акт отбора проб](StructureDefinition-sanitary-lab-servicerequest.html), [пробу](StructureDefinition-sanitary-lab-specimen.html) и её [результаты по показателям](StructureDefinition-sanitary-lab-result-observation.html). Как четыре профиля связаны между собой, показано на странице [Sanitary Laboratory](sanitary-laboratory.html).
+Sanitary Laboratory DiagnosticReport - это протокол исследования одной пробы в ЛИС СЭС: он ссылается на результат пробы, где каждый показатель - отдельный component, и содержит заключение санитарного врача, подтвердившего их. Профиль основан на [UZ Core DiagnosticReport](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-diagnostic-report.html). Протокол относится к объекту отбора проб, [UZ Core Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html), и связывает [акт отбора проб](StructureDefinition-sanitary-lab-servicerequest.html), [пробу](StructureDefinition-sanitary-lab-specimen.html) и её [результаты по показателям](StructureDefinition-sanitary-lab-result-observation.html). Как четыре профиля связаны между собой, показано на странице [Sanitary Laboratory](sanitary-laboratory.html).
 
 ### Обязательные и поддерживаемые (Must Support) элементы данных
 
@@ -8,11 +8,11 @@ Sanitary Laboratory DiagnosticReport - это протокол исследов�
 
 #### Каждый Sanitary Laboratory DiagnosticReport должен содержать
 
-Каждый протокол содержит номер протокола (`identifier`), акт отбора проб (`basedOn`), `status`, категорию `LAB` и категорию вида исследования из [Sanitary research types](ValueSet-sanitary-research-type-vs.html), тип протокола (`code`), объект отбора проб (`subject`), время подтверждения санитарным врачом (`issued`), лабораторию СЭС (`performer`), санитарного врача (`resultsInterpreter`), пробу (`specimen`) и хотя бы один результат по показателю (`result`).
+Каждый протокол содержит номер протокола (`identifier`), акт отбора проб (`basedOn`), `status`, категорию `LAB` и категорию вида исследования из [Sanitary research types](ValueSet-sanitary-research-type-vs.html), тип протокола (`code`), объект отбора проб (`subject`), время подтверждения санитарным врачом (`issued`), лабораторию СЭС (`performer`), санитарного врача (`resultsInterpreter`), пробу (`specimen`) и результат пробы (`result`).
 
 #### Каждый Sanitary Laboratory DiagnosticReport должен поддерживать
 
-- статус: `final` после подтверждения санитарным врачом, `amended` после исправления, `entered-in-error` при аннулировании;
+- статус: `final` после подтверждения санитарным врачом; подтверждённый результат в ЛИС СЭС не исправляется;
 - тип протокола из [Sanitary laboratory report types](ValueSet-sanitary-lab-report-type-vs.html) с названием шаблона журнала ЛИС СЭС в `code.text`;
 - время отбора пробы (`effectiveDateTime`);
 - заключение санитарного врача (`conclusion`).
@@ -40,7 +40,7 @@ Sanitary Laboratory DiagnosticReport - это протокол исследов�
     "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/lab-report-types-cs",
     "code": "lab-rep-132"
   } ] },
-  "subject": { "reference": "Location/[id]" },
+  "subject": { "display": "[адрес объекта]" },
   "issued": "2026-12-02T17:30:00+05:00",
   "performer": [ { "reference": "Organization/[id]" } ],
   "resultsInterpreter": [ { "reference": "PractitionerRole/[id]" } ],
@@ -73,15 +73,14 @@ Sanitary Laboratory DiagnosticReport - это протокол исследов�
     } ],
     "text": "Ichimlik suvini tekshirish bo'yicha sonli bayonnoma"
   },
-  "subject": { "reference": "Location/example-sanitary-sampling-point" },
+  "subject": { "display": "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" },
   "effectiveDateTime": "2026-12-01T09:30:00+05:00",
   "issued": "2026-12-02T17:30:00+05:00",
   "performer": [ { "reference": "Organization/example-sanitary-ses-laboratory" } ],
   "resultsInterpreter": [ { "reference": "PractitionerRole/example-sanitary-doctor-role" } ],
   "specimen": [ { "reference": "Specimen/example-sanitary-lab-specimen" } ],
   "result": [
-    { "reference": "Observation/example-sanitary-lab-result-residual-chlorine" },
-    { "reference": "Observation/example-sanitary-lab-result-nitrates" }
+    { "reference": "Observation/example-sanitary-lab-result-drinking-water" }
   ],
   "conclusion": "Namuna qoldiq xlor bo'yicha O'z DSt 950:2011 talablariga mos emas: qoldiq xlor me'yordan past. Nitratlar me'yor doirasida."
 }

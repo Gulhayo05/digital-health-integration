@@ -4,13 +4,13 @@ Ushbu sahifada sanitariya-epidemiologiya xizmatining laboratoriya axborot tizimi
 
 ### Umumiy ko'rinish {#overview}
 
-Sanitariya-laboratoriya tekshiruvi insonga emas, joyga tegishli. Har bir resurs `subject` da namuna olish obyektini - [UZ Core Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html), masalan suv ta'minoti tarmog'ining iste'molchi kranini ko'rsatadi; bemor yo'q. Obyekt uchun mas'ul tashkilot Location ning `managingOrganization` elementida ko'rsatiladi. Qo'llanma har bir bosqich uchun bittadan to'rtta profil qo'shadi. Manba qog'oz shakllar [11.0 Sanitariya-epidemiologiya xizmati](forms-volume-11-sanitary-epidemiology.html) sahifasida tasvirlangan.
+Sanitariya-laboratoriya tekshiruvi insonga emas, joyga tegishli. Har bir resurs `subject` da namuna olish obyektini - [UZ Core Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html), masalan suv ta'minoti tarmog'ining iste'molchi kranini ko'rsatadi; bemor yo'q. Obyekt uchun mas'ul tashkilot Location ning `managingOrganization` elementida ko'rsatiladi. SEX LIS faqat obyekt manzilini `subject.display` da yuboradi; keyin PHR menejeri Location va uning tashkilotini topadi yoki yaratadi va natija hamda namunaga havolani qo'shadi. Qo'llanma har bir bosqich uchun bittadan to'rtta profil qo'shadi. Manba qog'oz shakllar [11.0 Sanitariya-epidemiologiya xizmati](forms-volume-11-sanitary-epidemiology.html) sahifasida tasvirlangan.
 
 | Bosqich | Resurs | Profil |
 | :--- | :--- | :--- |
 | [Namuna olish dalolatnomasini tuzish](#sampling-act) | ServiceRequest | [Sanitary Laboratory ServiceRequest](StructureDefinition-sanitary-lab-servicerequest.html) |
 | [Namunalarni olish va qabul qilish](#samples) | Specimen | [Sanitary Laboratory Specimen](StructureDefinition-sanitary-lab-specimen.html) |
-| [Ko'rsatkichlar natijalarini qayd etish](#results) | Observation | [Sanitary Laboratory Result Observation](StructureDefinition-sanitary-lab-result-observation.html) |
+| [Namuna natijasini qayd etish](#results) | Observation | [Sanitary Laboratory Result Observation](StructureDefinition-sanitary-lab-result-observation.html) |
 | [Bayonnomani tasdiqlash](#report) | DiagnosticReport | [Sanitary Laboratory DiagnosticReport](StructureDefinition-sanitary-lab-diagnosticreport.html) |
 | [Namunani rad etish](#rejection) | ServiceRequest, Specimen | [Sanitary Laboratory ServiceRequest](StructureDefinition-sanitary-lab-servicerequest.html), [Sanitary Laboratory Specimen](StructureDefinition-sanitary-lab-specimen.html) |
 
@@ -20,7 +20,7 @@ Ishtirokchilar - [UZ Core PractitionerRole](https://dhp.uz/fhir/core/uz/Structur
 graph LR
     SR["ServiceRequest<br/>namuna olish dalolatnomasi"]
     SP["Specimen<br/>namuna"]
-    OBS["Observation<br/>ko'rsatkich natijasi"]
+    OBS["Observation<br/>namuna natijasi,<br/>ko'rsatkichlar component da"]
     DR["DiagnosticReport<br/>bayonnoma"]
     LOC["Location<br/>namuna olish obyekti"]
     SUB["Substance<br/>tekshirilayotgan modda"]
@@ -47,8 +47,8 @@ Namunalarni oladigan SEX xodimi SEX laboratoriyasiga yo'naltirilgan namuna olish
 | :--- | :--- | :--- | :--- |
 | Dalolatnoma raqami | [NamingSystem](NamingSystem-sanitary-sampling-act-number-system.html) | tizim `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sampling-act`, qiymat `SA-2026-000247` | `identifier` |
 | Laboratoriya protsedurasi | SNOMED CT | `108252007` | `category[dhpCategory]` |
-| Tekshiruv turi | matn | "Rejali nazorat" | ikkinchi kategoriyaning `category.text` i |
-| Dalolatnoma shabloni | matn | "Ichimlik suvidan namuna olish dalolatnomasi" | `code.concept.text` |
+| Tekshiruv turi | [Sanitary inspection types](ValueSet-sanitary-inspection-type-vs.html) | `sanitary-inspection-type-cs#sanins-0001-00001` (suvni tekshirish) | `category[inspectionType]` |
+| Dalolatnoma shabloni | [Sanitary sampling act templates](ValueSet-sanitary-sampling-act-template-vs.html) | `sanitary-sampling-act-template-cs#sanact-0001-00001` (suvdan namuna olish dalolatnomasi) | `code` |
 | Laboratoriya bo'limi | [Sanitary laboratory departments](ValueSet-sanitary-lab-department-vs.html) | `sanitary-lab-department-cs#sanlab-0001-00001` (sanitariya-gigiyena laboratoriyasi) | `performerType` |
 | To'lov turi | UZ Core to'lov turi | `payment-type-cs#paytype-0001-0001` (bepul) | `extension[paymentType]` |
 | Namunalar olingan vaqt | - | `2026-12-01T09:30:00+05:00` | `occurrenceDateTime` |
@@ -64,25 +64,25 @@ Har bir namuna - dalolatnomaning `specimen` elementida ko'rsatilgan va `request`
 
 Misol: [ichimlik suvi namunasi](Specimen-example-sanitary-lab-specimen.html).
 
-### Ko'rsatkichlar natijalarini qayd etish {#results}
+### Namuna natijasini qayd etish {#results}
 
-Namunada o'lchangan har bir ko'rsatkich - [Sanitary Laboratory Result Observation](StructureDefinition-sanitary-lab-result-observation.html). `code` dagi ko'rsatkich o'zbek, rus va ingliz tillaridagi 3 027 ta SEX LIS ko'rsatkichini o'z ichiga olgan [Sanitary laboratory indicator](CodeSystem-sanitary-lab-indicator-cs.html) kod tizimidan olinadi. Ikkinchi kategoriya [Sanitary research types](ValueSet-sanitary-research-type-vs.html) dan tadqiqot turini beradi: oziq-ovqat, havo, tuproq yoki suv. Natija Quantity yoki hid, rang kabi organoleptik natijalar uchun satr bo'ladi; natija yo'q yoki yaroqsiz bo'lsa, `dataAbsentReason` `not-performed` bo'ladi. Me'yor `referenceRange` da, normativ hujjat `referenceRange.text` da, usul standarti esa `method.text` da uzatiladi.
+Bitta namunaning natijasi - [Sanitary Laboratory Result Observation](StructureDefinition-sanitary-lab-result-observation.html), namunada o'lchangan har bir ko'rsatkich esa uning `component` laridan biri. `component.code` dagi ko'rsatkich o'zbek, rus va ingliz tillaridagi 3 027 ta SEX LIS ko'rsatkichini o'z ichiga olgan [Sanitary laboratory indicator](CodeSystem-sanitary-lab-indicator-cs.html) kod tizimidan olinadi. Ikkinchi kategoriya [Sanitary research types](ValueSet-sanitary-research-type-vs.html) dan tadqiqot turini beradi: oziq-ovqat, havo, tuproq yoki suv. Ko'rsatkich natijasi Quantity yoki hid, rang kabi organoleptik natijalar uchun satr bo'ladi; natija yo'q yoki yaroqsiz bo'lsa, `component.dataAbsentReason` `not-performed` bo'ladi. Me'yor `component.referenceRange` da, SEX LIS normativining standarti ("Standartlar") `component.referenceRange.text` da uzatiladi: FHIR R5 da component da `method` yo'q.
 
-SEX LIS moslik holati [moslik holati ConceptMap](ConceptMap-sanitary-lab-compliance-status-to-interpretation.html) bo'yicha `interpretation` da uzatiladi: `COMPLIANT` → `N`, `BELOW` → `L`, `ABOVE` → `H`, `NON_COMPLIANT` → `A`, `UNCERTAIN` → `IND`; `UNKNOWN` va `NOT_APPLICABLE` uchun interpretatsiya yuborilmaydi.
+Har bir ko'rsatkichning SEX LIS moslik holati [moslik holati ConceptMap](ConceptMap-sanitary-lab-compliance-status-to-interpretation.html) bo'yicha `component.interpretation` da uzatiladi: `COMPLIANT` → `N`, `BELOW` → `L`, `ABOVE` → `H`, `NON_COMPLIANT` → `A`, `UNCERTAIN` → `IND`; `UNKNOWN` va `NOT_APPLICABLE` uchun interpretatsiya yuborilmaydi.
 
 Har bir natija `focus` da tekshirilayotgan moddaga ishora qiladi: namuna raqamiga ega [UZ Core Substance](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-substance.html), masalan [ichimlik suvi](Substance-example-sanitary-substance-drinking-water.html).
 
-Misollar: [me'yordan past qoldiq xlor](Observation-example-sanitary-lab-result-residual-chlorine.html), [me'yor doirasidagi nitratlar](Observation-example-sanitary-lab-result-nitrates.html).
+Misol: me'yordan past qoldiq xlor va me'yor doirasidagi nitratlar bilan [ichimlik suvi natijasi](Observation-example-sanitary-lab-result-drinking-water.html).
 
 ### Bayonnomani tasdiqlash {#report}
 
-Bitta namunaning bayonnomasi - natijalarni `result` da sanab o'tadigan va sanitariya vrachining xulosasini `conclusion` da o'z ichiga olgan [Sanitary Laboratory DiagnosticReport](StructureDefinition-sanitary-lab-diagnosticreport.html). Vrach `resultsInterpreter` da ko'rsatiladi, `issued` esa tasdiqlangan vaqt. `code` dagi bayonnoma turi [Sanitary laboratory report types](ValueSet-sanitary-lab-report-type-vs.html) dan olinadi: suv, tuproq va oziq-ovqat uchun UZ Core bayonnoma turlari, havo uchun [Sanitary laboratory report type](CodeSystem-sanitary-lab-report-type-cs.html) kod tizimi. Bayonnoma, uning natijalari va `completed` holatidagi namuna olish dalolatnomasini bitta tranzaksiya Bundle da yuboring. Tuzatish `status` `amended` bilan, bekor qilish esa `entered-in-error` bilan yuboriladi.
+Bitta namunaning bayonnomasi - namuna natijasini `result` da ko'rsatadigan va sanitariya vrachining xulosasini `conclusion` da o'z ichiga olgan [Sanitary Laboratory DiagnosticReport](StructureDefinition-sanitary-lab-diagnosticreport.html). Vrach `resultsInterpreter` da ko'rsatiladi, `issued` esa tasdiqlangan vaqt. `code` dagi bayonnoma turi [Sanitary laboratory report types](ValueSet-sanitary-lab-report-type-vs.html) dan olinadi: suv, tuproq va oziq-ovqat uchun UZ Core bayonnoma turlari, havo uchun [Sanitary laboratory report type](CodeSystem-sanitary-lab-report-type-cs.html) kod tizimi. Bayonnoma, uning natijalari va `completed` holatidagi namuna olish dalolatnomasini bitta tranzaksiya Bundle da yuboring. Sanitariya vrachi tasdiqlagan bayonnoma SEX LIS da tuzatilmaydi.
 
 Misol: [ichimlik suvi bayonnomasi](DiagnosticReport-example-sanitary-lab-diagnosticreport.html).
 
 ### Namunani rad etish {#rejection}
 
-Laboratoriya yoki sanitariya vrachi namunalarni rad etganda, masalan namuna steril bo'lmagan idishda yetkazilgani uchun, namuna olish dalolatnomasi sababi `note` da ko'rsatilgan holda `revoked` ga, har bir namuna esa `unavailable` ga o'tkaziladi. Natijalar va bayonnoma yuborilmaydi.
+Laboratoriya namunalarni qabul qilishda rad etganda, masalan namuna steril bo'lmagan idishda yetkazilgani uchun, namuna olish dalolatnomasi sababi `note` da ko'rsatilgan holda `revoked` ga, har bir namuna esa `unavailable` ga o'tkaziladi. Natijalar va bayonnoma yuborilmaydi. Bo'lim mudiri yoki sanitariya vrachi natijani rad etsa, u SEX LIS ichida laborantga qaytadi va DHP da hech narsa o'zgarmaydi.
 
 Misollar: [rad etilgan namuna olish dalolatnomasi](ServiceRequest-example-sanitary-lab-servicerequest-revoked.html), [rad etilgan namuna](Specimen-example-sanitary-lab-specimen-rejected.html).
 

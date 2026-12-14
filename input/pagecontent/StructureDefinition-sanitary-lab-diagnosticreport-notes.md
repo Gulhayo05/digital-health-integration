@@ -28,13 +28,6 @@ GET [base]/DiagnosticReport?identifier=https://dhp.uz/fhir/core/sid/doc/uz/sanit
 POST [base]
 ```
 
-**Correct a report** (send the corrected report with `status` `amended`)
-
-```
-PUT [base]/DiagnosticReport/[id]
-If-Match: W/"2"
-```
-
 Use the version received from the server in `If-Match` when updating. See the [CapabilityStatement](https://dhp.uz/fhir/core/en/CapabilityStatement-DHPCapabilityStatement.html) for the full list of supported search parameters.
 
 ### Related

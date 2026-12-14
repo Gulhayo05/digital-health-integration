@@ -19,7 +19,7 @@ Usage: #example
 Instance: example-sanitary-sampling-point
 InstanceOf: UZCoreLocation
 Title: "Example UZ Core Location - Sampling Point"
-Description: "Consumer tap of the drinking water supply network where the SES takes water samples."
+Description: "Consumer tap of the drinking water supply network where the SES takes water samples. The PHR manager creates this Location from the object address sent by the LIS SES and links the results and samples to it."
 Usage: #example
 * language = #uz
 * status = #active
@@ -107,11 +107,12 @@ Usage: #example
 * status = #completed
 * intent = #order
 * category[dhpCategory] = $sct#108252007 "Laboratory procedure"
-* category[+].text = "Rejali nazorat"
+* category[inspectionType] = SanitaryInspectionTypeCS#sanins-0001-00001 "Suvni tekshirish"
 * extension[paymentType].valueCodeableConcept = https://terminology.dhp.uz/fhir/core/CodeSystem/payment-type-cs#paytype-0001-0001 "Bepul"
 * priority = #routine
-* code.concept.text = "Ichimlik suvidan namuna olish dalolatnomasi"
-* subject = Reference(Location/example-sanitary-sampling-point)
+* code.concept = SanitarySamplingActTemplateCS#sanact-0001-00001 "Suvdan namuna olish dalolatnomasi"
+* code.concept.text = "Suvdan namuna olish dalolatnomasi"
+* subject.display = "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy"
 * occurrenceDateTime = "2026-12-01T09:30:00+05:00"
 * authoredOn = "2026-12-01T09:45:00+05:00"
 * requester = Reference(PractitionerRole/example-sanitary-sampler-role)
@@ -139,7 +140,7 @@ Usage: #example
 * status = #available
 * type = SubstanceNamesCS#sbnam-0031-00001 "Suv ta'minoti tarmog'i (iste'molchi krani)"
 * type.text = "Suv ta'minoti tarmog'i (iste'molchi krani)"
-* subject = Reference(Location/example-sanitary-sampling-point)
+* subject.display = "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy"
 * receivedTime = "2026-12-01T11:10:00+05:00"
 * request = Reference(ServiceRequest/example-sanitary-lab-servicerequest)
 * collection.collector = Reference(PractitionerRole/example-sanitary-sampler-role)
@@ -163,12 +164,12 @@ Usage: #example
 // * code.concept = $sct#11713004 "Water"
 // * code.concept.text = "Ichimlik suvi"
 
-// ---------------- Indicator results
+// ---------------- Sample result
 
-Instance: example-sanitary-lab-result-residual-chlorine
+Instance: example-sanitary-lab-result-drinking-water
 InstanceOf: SanitaryLabResultObservation
-Title: "Example Sanitary Laboratory Result Observation - Residual Chlorine Below the Norm"
-Description: "Residual chlorine in drinking water below the normative range: complianceStatus BELOW, sent as interpretation L."
+Title: "Example Sanitary Laboratory Result Observation - Drinking Water"
+Description: "Drinking water sample result with two indicators: residual chlorine below the normative range (complianceStatus BELOW, sent as interpretation L) and nitrates within the norm (COMPLIANT, sent as N)."
 Usage: #example
 * language = #uz
 * identifier.system = $sanitary-lab-result-number
@@ -176,9 +177,8 @@ Usage: #example
 * status = #final
 * category[dhpCategory] = $observation-category#laboratory
 * category[researchType] = $sct#11713004 "Water"
-* code = SanitaryLabIndicatorCS#sanind-0001-00413 "Qoldiq xlor"
-* code.text = "Qoldiq xlor"
-* subject = Reference(Location/example-sanitary-sampling-point)
+* code.text = "Suvni tekshirish: Suv ta'minoti tarmog'i (iste'molchi krani)"
+* subject.display = "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy"
 * basedOn = Reference(ServiceRequest/example-sanitary-lab-servicerequest)
 * specimen = Reference(Specimen/example-sanitary-lab-specimen)
 // * focus = Reference(Substance/example-sanitary-substance-drinking-water)
@@ -186,39 +186,19 @@ Usage: #example
 * issued = "2026-12-02T16:00:00+05:00"
 * performer[0] = Reference(Organization/example-sanitary-ses-laboratory)
 * performer[+] = Reference(PractitionerRole/example-sanitary-lab-technician-role)
-* valueQuantity = 0.2 https://terminology.dhp.uz/fhir/core/CodeSystem/lab-units-cs#mg/l "mg/l"
-* interpretation = $v3-ObservationInterpretation#L "Past"
-* method.text = "GOST 18190-72"
-* referenceRange.low = 0.3 https://terminology.dhp.uz/fhir/core/CodeSystem/lab-units-cs#mg/l "mg/l"
-* referenceRange.high = 0.5 https://terminology.dhp.uz/fhir/core/CodeSystem/lab-units-cs#mg/l "mg/l"
-* referenceRange.text = "O'z DSt 950:2011"
-
-Instance: example-sanitary-lab-result-nitrates
-InstanceOf: SanitaryLabResultObservation
-Title: "Example Sanitary Laboratory Result Observation - Nitrates Within the Norm"
-Description: "Nitrates in drinking water within the norm: complianceStatus COMPLIANT, sent as interpretation N."
-Usage: #example
-* language = #uz
-* identifier.system = $sanitary-lab-result-number
-* identifier.value = "R-2026-000247-2"
-* status = #final
-* category[dhpCategory] = $observation-category#laboratory
-* category[researchType] = $sct#11713004 "Water"
-* code = SanitaryLabIndicatorCS#sanind-0001-00070 "Nitratlar"
-* code.text = "Nitratlar"
-* subject = Reference(Location/example-sanitary-sampling-point)
-* basedOn = Reference(ServiceRequest/example-sanitary-lab-servicerequest)
-* specimen = Reference(Specimen/example-sanitary-lab-specimen)
-* focus = Reference(Substance/example-sanitary-substance-drinking-water)
-* effectiveDateTime = "2026-12-01T09:30:00+05:00"
-* issued = "2026-12-02T16:00:00+05:00"
-* performer[0] = Reference(Organization/example-sanitary-ses-laboratory)
-* performer[+] = Reference(PractitionerRole/example-sanitary-lab-technician-role)
-* valueQuantity = 12.4 https://terminology.dhp.uz/fhir/core/CodeSystem/lab-units-cs#mg/l "mg/l"
-* interpretation = $v3-ObservationInterpretation#N "Normal"
-* method.text = "GOST 33045-2014"
-* referenceRange.high = 45 https://terminology.dhp.uz/fhir/core/CodeSystem/lab-units-cs#mg/l "mg/l"
-* referenceRange.text = "O'z DSt 950:2011"
+* component[0].code = SanitaryLabIndicatorCS#sanind-0001-00413 "Qoldiq xlor"
+* component[=].code.text = "Qoldiq xlor"
+* component[=].valueQuantity = 0.2 https://terminology.dhp.uz/fhir/core/CodeSystem/lab-units-cs#mg/l "mg/l"
+* component[=].interpretation = $v3-ObservationInterpretation#L "Past"
+* component[=].referenceRange.low = 0.3 https://terminology.dhp.uz/fhir/core/CodeSystem/lab-units-cs#mg/l "mg/l"
+* component[=].referenceRange.high = 0.5 https://terminology.dhp.uz/fhir/core/CodeSystem/lab-units-cs#mg/l "mg/l"
+* component[=].referenceRange.text = "GOST 18190-72"
+* component[+].code = SanitaryLabIndicatorCS#sanind-0001-00070 "Nitratlar"
+* component[=].code.text = "Nitratlar"
+* component[=].valueQuantity = 12.4 https://terminology.dhp.uz/fhir/core/CodeSystem/lab-units-cs#mg/l "mg/l"
+* component[=].interpretation = $v3-ObservationInterpretation#N "Normal"
+* component[=].referenceRange.high = 45 https://terminology.dhp.uz/fhir/core/CodeSystem/lab-units-cs#mg/l "mg/l"
+* component[=].referenceRange.text = "GOST 33045-2014"
 
 // ---------------- Report
 
@@ -236,14 +216,13 @@ Usage: #example
 * category[researchType] = $sct#11713004 "Water"
 * code = $lab-report-types-cs#lab-rep-132 "Ichimlik suvini tekshirish bo'yicha sonli bayonnoma"
 * code.text = "Ichimlik suvini tekshirish bo'yicha sonli bayonnoma"
-* subject = Reference(Location/example-sanitary-sampling-point)
+* subject.display = "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy"
 * effectiveDateTime = "2026-12-01T09:30:00+05:00"
 * issued = "2026-12-02T17:30:00+05:00"
 * performer = Reference(Organization/example-sanitary-ses-laboratory)
 * resultsInterpreter = Reference(PractitionerRole/example-sanitary-doctor-role)
 * specimen = Reference(Specimen/example-sanitary-lab-specimen)
-* result[0] = Reference(Observation/example-sanitary-lab-result-residual-chlorine)
-* result[+] = Reference(Observation/example-sanitary-lab-result-nitrates)
+* result = Reference(Observation/example-sanitary-lab-result-drinking-water)
 * conclusion = "Namuna qoldiq xlor bo'yicha O'z DSt 950:2011 talablariga mos emas: qoldiq xlor me'yordan past. Nitratlar me'yor doirasida."
 
 // ---------------- Rejected sampling act
@@ -259,11 +238,12 @@ Usage: #example
 * status = #revoked
 * intent = #order
 * category[dhpCategory] = $sct#108252007 "Laboratory procedure"
-* category[+].text = "Rejali nazorat"
+* category[inspectionType] = SanitaryInspectionTypeCS#sanins-0001-00001 "Suvni tekshirish"
 * extension[paymentType].valueCodeableConcept = https://terminology.dhp.uz/fhir/core/CodeSystem/payment-type-cs#paytype-0001-0001 "Bepul"
 * priority = #routine
-* code.concept.text = "Ichimlik suvidan namuna olish dalolatnomasi"
-* subject = Reference(Location/example-sanitary-sampling-point)
+* code.concept = SanitarySamplingActTemplateCS#sanact-0001-00001 "Suvdan namuna olish dalolatnomasi"
+* code.concept.text = "Suvdan namuna olish dalolatnomasi"
+* subject.display = "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy"
 * occurrenceDateTime = "2026-12-01T10:15:00+05:00"
 * authoredOn = "2026-12-01T10:20:00+05:00"
 * requester = Reference(PractitionerRole/example-sanitary-sampler-role)
@@ -283,7 +263,7 @@ Usage: #example
 * identifier.value = "251-1"
 * status = #unavailable
 * type = SubstanceNamesCS#sbnam-0031-00001 "Suv ta'minoti tarmog'i (iste'molchi krani)"
-* subject = Reference(Location/example-sanitary-sampling-point)
+* subject.display = "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy"
 * request = Reference(ServiceRequest/example-sanitary-lab-servicerequest-revoked)
 * collection.collector = Reference(PractitionerRole/example-sanitary-sampler-role)
 * collection.collectedDateTime = "2026-12-01T10:15:00+05:00"

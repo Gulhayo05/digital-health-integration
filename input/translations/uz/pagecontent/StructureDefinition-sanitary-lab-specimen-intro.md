@@ -36,7 +36,7 @@ Namuna raqami, idishdagi QR kod, qat'iy belgilangan [namuna raqami](NamingSystem
     "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/substance-names-cs",
     "code": "sbnam-0031-00001"
   } ] },
-  "subject": { "reference": "Location/[id]" },
+  "subject": { "display": "[obyekt manzili]" },
   "request": [ { "reference": "ServiceRequest/[id]" } ],
   "collection": { "collectedDateTime": "2026-12-01T09:30:00+05:00" }
 }
@@ -68,7 +68,7 @@ Qabul qilishda laboratoriya o'z ro'yxatga olish raqamini [laboratoriyada ro'yxat
     } ],
     "text": "Suv ta'minoti tarmog'i (iste'molchi krani)"
   },
-  "subject": { "reference": "Location/example-sanitary-sampling-point" },
+  "subject": { "display": "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" },
   "receivedTime": "2026-12-01T11:10:00+05:00",
   "request": [ { "reference": "ServiceRequest/example-sanitary-lab-servicerequest" } ],
   "collection": {

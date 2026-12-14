@@ -4,13 +4,13 @@
 
 ### Обзор {#overview}
 
-Санитарно-лабораторное исследование относится к месту, а не к человеку. Каждый ресурс указывает в `subject` объект отбора проб - [UZ Core Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html), например потребительский кран водопроводной сети; пациента нет. Организация, ответственная за объект, указывается в `managingOrganization` ресурса Location. Руководство добавляет четыре профиля, по одному на каждый шаг. Исходные бумажные формы описаны на странице [11.0 Санитарно-эпидемиологическая служба](forms-volume-11-sanitary-epidemiology.html).
+Санитарно-лабораторное исследование относится к месту, а не к человеку. Каждый ресурс указывает в `subject` объект отбора проб - [UZ Core Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html), например потребительский кран водопроводной сети; пациента нет. Организация, ответственная за объект, указывается в `managingOrganization` ресурса Location. ЛИС СЭС передаёт только адрес объекта в `subject.display`; менеджер PHR затем находит или создаёт Location и его организацию и добавляет ссылку в результат и пробу. Руководство добавляет четыре профиля, по одному на каждый шаг. Исходные бумажные формы описаны на странице [11.0 Санитарно-эпидемиологическая служба](forms-volume-11-sanitary-epidemiology.html).
 
 | Шаг | Ресурс | Профиль |
 | :--- | :--- | :--- |
 | [Составить акт отбора проб](#sampling-act) | ServiceRequest | [Sanitary Laboratory ServiceRequest](StructureDefinition-sanitary-lab-servicerequest.html) |
 | [Отобрать и принять пробы](#samples) | Specimen | [Sanitary Laboratory Specimen](StructureDefinition-sanitary-lab-specimen.html) |
-| [Записать результаты по показателям](#results) | Observation | [Sanitary Laboratory Result Observation](StructureDefinition-sanitary-lab-result-observation.html) |
+| [Записать результат пробы](#results) | Observation | [Sanitary Laboratory Result Observation](StructureDefinition-sanitary-lab-result-observation.html) |
 | [Подтвердить протокол](#report) | DiagnosticReport | [Sanitary Laboratory DiagnosticReport](StructureDefinition-sanitary-lab-diagnosticreport.html) |
 | [Отклонить пробу](#rejection) | ServiceRequest, Specimen | [Sanitary Laboratory ServiceRequest](StructureDefinition-sanitary-lab-servicerequest.html), [Sanitary Laboratory Specimen](StructureDefinition-sanitary-lab-specimen.html) |
 
@@ -20,7 +20,7 @@
 graph LR
     SR["ServiceRequest<br/>акт отбора проб"]
     SP["Specimen<br/>проба"]
-    OBS["Observation<br/>результат показателя"]
+    OBS["Observation<br/>результат пробы,<br/>показатели в component"]
     DR["DiagnosticReport<br/>протокол"]
     LOC["Location<br/>объект отбора проб"]
     SUB["Substance<br/>исследуемое вещество"]
@@ -47,8 +47,8 @@ graph LR
 | :--- | :--- | :--- | :--- |
 | Номер акта | [NamingSystem](NamingSystem-sanitary-sampling-act-number-system.html) | система `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sampling-act`, значение `SA-2026-000247` | `identifier` |
 | Лабораторная процедура | SNOMED CT | `108252007` | `category[dhpCategory]` |
-| Вид проверки | текст | «Rejali nazorat» (плановый контроль) | `category.text` второй категории |
-| Шаблон акта | текст | «Ichimlik suvidan namuna olish dalolatnomasi» | `code.concept.text` |
+| Вид проверки | [Sanitary inspection types](ValueSet-sanitary-inspection-type-vs.html) | `sanitary-inspection-type-cs#sanins-0001-00001` (исследование воды) | `category[inspectionType]` |
+| Шаблон акта | [Sanitary sampling act templates](ValueSet-sanitary-sampling-act-template-vs.html) | `sanitary-sampling-act-template-cs#sanact-0001-00001` (акт отбора проб воды) | `code` |
 | Отдел лаборатории | [Sanitary laboratory departments](ValueSet-sanitary-lab-department-vs.html) | `sanitary-lab-department-cs#sanlab-0001-00001` (санитарно-гигиеническая лаборатория) | `performerType` |
 | Вид оплаты | вид оплаты UZ Core | `payment-type-cs#paytype-0001-0001` (бесплатно) | `extension[paymentType]` |
 | Время отбора проб | - | `2026-12-01T09:30:00+05:00` | `occurrenceDateTime` |
@@ -64,25 +64,25 @@ graph LR
 
 Пример: [проба питьевой воды](Specimen-example-sanitary-lab-specimen.html).
 
-### Запись результатов по показателям {#results}
+### Запись результата пробы {#results}
 
-Каждый показатель, измеренный в пробе, - это [Sanitary Laboratory Result Observation](StructureDefinition-sanitary-lab-result-observation.html). Показатель в `code` берётся из кодовой системы [Sanitary laboratory indicator](CodeSystem-sanitary-lab-indicator-cs.html) с 3 027 показателями ЛИС СЭС на узбекском, русском и английском языках. Вторая категория задаёт вид исследования из [Sanitary research types](ValueSet-sanitary-research-type-vs.html): пищевые продукты, воздух, почва или вода. Результат - это Quantity или строка для органолептических результатов, например запаха или цвета; если результат отсутствует или недействителен, `dataAbsentReason` равен `not-performed`. Норма передаётся в `referenceRange` с нормативным документом в `referenceRange.text`, стандарт метода - в `method.text`.
+Результат одной пробы - это [Sanitary Laboratory Result Observation](StructureDefinition-sanitary-lab-result-observation.html), а каждый показатель, измеренный в пробе, - один из его `component`. Показатель в `component.code` берётся из кодовой системы [Sanitary laboratory indicator](CodeSystem-sanitary-lab-indicator-cs.html) с 3 027 показателями ЛИС СЭС на узбекском, русском и английском языках. Вторая категория задаёт вид исследования из [Sanitary research types](ValueSet-sanitary-research-type-vs.html): пищевые продукты, воздух, почва или вода. Результат показателя - это Quantity или строка для органолептических результатов, например запаха или цвета; если результат отсутствует или недействителен, `component.dataAbsentReason` равен `not-performed`. Норма передаётся в `component.referenceRange`, стандарт из норматива ЛИС СЭС («Standartlar») - в `component.referenceRange.text`: в FHIR R5 у component нет `method`.
 
-Статус соответствия ЛИС СЭС передаётся в `interpretation` по [ConceptMap статуса соответствия](ConceptMap-sanitary-lab-compliance-status-to-interpretation.html): `COMPLIANT` → `N`, `BELOW` → `L`, `ABOVE` → `H`, `NON_COMPLIANT` → `A`, `UNCERTAIN` → `IND`; для `UNKNOWN` и `NOT_APPLICABLE` интерпретация не передаётся.
+Статус соответствия каждого показателя в ЛИС СЭС передаётся в `component.interpretation` по [ConceptMap статуса соответствия](ConceptMap-sanitary-lab-compliance-status-to-interpretation.html): `COMPLIANT` → `N`, `BELOW` → `L`, `ABOVE` → `H`, `NON_COMPLIANT` → `A`, `UNCERTAIN` → `IND`; для `UNKNOWN` и `NOT_APPLICABLE` интерпретация не передаётся.
 
 Каждый результат ссылается в `focus` на исследуемое вещество - [UZ Core Substance](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-substance.html) с номером пробы, например [питьевую воду](Substance-example-sanitary-substance-drinking-water.html).
 
-Примеры: [остаточный хлор ниже нормы](Observation-example-sanitary-lab-result-residual-chlorine.html), [нитраты в пределах нормы](Observation-example-sanitary-lab-result-nitrates.html).
+Пример: [результат по питьевой воде](Observation-example-sanitary-lab-result-drinking-water.html) с остаточным хлором ниже нормы и нитратами в пределах нормы.
 
 ### Подтверждение протокола {#report}
 
-Протокол исследования одной пробы - это [Sanitary Laboratory DiagnosticReport](StructureDefinition-sanitary-lab-diagnosticreport.html), который перечисляет результаты в `result` и содержит заключение санитарного врача в `conclusion`. Врач указывается в `resultsInterpreter`, а `issued` - время подтверждения. Тип протокола в `code` берётся из [Sanitary laboratory report types](ValueSet-sanitary-lab-report-type-vs.html): типы протоколов UZ Core для воды, почвы и пищевых продуктов и кодовая система [Sanitary laboratory report type](CodeSystem-sanitary-lab-report-type-cs.html) для воздуха. Передавайте протокол, его результаты и акт отбора проб со статусом `completed` вместе в транзакционном Bundle. Исправление передаётся со `status` `amended`, аннулирование - с `entered-in-error`.
+Протокол исследования одной пробы - это [Sanitary Laboratory DiagnosticReport](StructureDefinition-sanitary-lab-diagnosticreport.html), который ссылается на результат пробы в `result` и содержит заключение санитарного врача в `conclusion`. Врач указывается в `resultsInterpreter`, а `issued` - время подтверждения. Тип протокола в `code` берётся из [Sanitary laboratory report types](ValueSet-sanitary-lab-report-type-vs.html): типы протоколов UZ Core для воды, почвы и пищевых продуктов и кодовая система [Sanitary laboratory report type](CodeSystem-sanitary-lab-report-type-cs.html) для воздуха. Передавайте протокол, его результаты и акт отбора проб со статусом `completed` вместе в транзакционном Bundle. Протокол, подтверждённый санитарным врачом, в ЛИС СЭС не исправляется.
 
 Пример: [протокол исследования питьевой воды](DiagnosticReport-example-sanitary-lab-diagnosticreport.html).
 
 ### Отклонение пробы {#rejection}
 
-Если лаборатория или санитарный врач отклоняют пробы, например потому что проба доставлена в нестерильной ёмкости, акт отбора проб переводится в `revoked` с причиной в `note`, а каждая проба - в `unavailable`. Результаты и протокол не передаются.
+Если лаборатория отклоняет пробы при приёме, например потому что проба доставлена в нестерильной ёмкости, акт отбора проб переводится в `revoked` с причиной в `note`, а каждая проба - в `unavailable`. Результаты и протокол не передаются. Если заведующий отделом или санитарный врач отклоняет результат, он возвращается лаборанту внутри ЛИС СЭС, и в DHP ничего не меняется.
 
 Примеры: [отклонённый акт отбора проб](ServiceRequest-example-sanitary-lab-servicerequest-revoked.html), [отклонённая проба](Specimen-example-sanitary-lab-specimen-rejected.html).
 

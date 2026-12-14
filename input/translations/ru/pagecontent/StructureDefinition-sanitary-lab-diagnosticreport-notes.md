@@ -30,13 +30,6 @@ GET [base]/DiagnosticReport?identifier=https://dhp.uz/fhir/core/sid/doc/uz/sanit
 POST [base]
 ```
 
-**Исправление протокола** (передайте исправленный протокол со `status` `amended`)
-
-```
-PUT [base]/DiagnosticReport/[id]
-If-Match: W/"2"
-```
-
 При обновлении укажите в `If-Match` версию, полученную от сервера. Полный список поддерживаемых параметров поиска приведён в [CapabilityStatement](https://dhp.uz/fhir/core/ru/CapabilityStatement-DHPCapabilityStatement.html).
 
 ### Связанные разделы
