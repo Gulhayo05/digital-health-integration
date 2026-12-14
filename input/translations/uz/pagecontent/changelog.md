@@ -2,11 +2,13 @@
 
 #### Qo'shildi
 
+[Ambulance Encounter](StructureDefinition-ambulance-encounter.html) [UZ Core Encounter](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-encounter.html) asosida tez tibbiy yordam chaqiruvini qayd etadi: chaqiruv kartasi raqami, bemor, mas'ul TTY tashkiloti, ishtirokchilar, chaqiruv sababi, haqiqiy davr, tashxislar, natija va bemor yo'naltirilgan joy, shuningdek chaqiruv joyi, [misol](Encounter-example-ambulance-call-encounter.html) bilan. [Ambulance](ambulance.html) sahifasi chaqiruv kartasi maydonlarini unga moslashtiradi. Chaqiruv kartasi raqami yangi [TTY chaqiruv kartasi raqamlari](NamingSystem-ambulance-call-card-number-system.html) identifikator tizimidan foydalanadi: `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`.
+
+[DMED InventoryItem](StructureDefinition-dmed-inventory-item.html), [InventoryReport](StructureDefinition-dmed-inventory-report.html), [SupplyRequest](StructureDefinition-dmed-supply-request.html) va [SupplyDelivery](StructureDefinition-dmed-supply-delivery.html) DMED Sklad ombor ma'lumotlarini uzatadi: ombori va moliyalashtirish manbasi ko'rsatilgan partiyalar, har bir operatsiyadan keyingi qoldiq snapshotlari, bo'lim talabnomalari qatorlari hamda omborlar o'rtasidagi ko'chirish va qaytarishlar. Partiyalar DHP'ga allaqachon yuklangan Farmqo'mita reyestridagi dori vositalariga havola qiladi. Miqdorlar DMED [qadoq birliklari](ValueSet-unit-of-package-vs.html)da beriladi. Har bir qoldiq hisoboti yangi [qoldiq hisoboti raqamlari](NamingSystem-uzb-inventory-report-number.html) nomlar tizimida DMED tranzaksiyasi bilan identifikatsiya qilinadi.
+
 <!-- CORE-RELEASE #200 -->
 
 066-shakl uchun DMED tokenlari kod tizimlari va [ConceptMap'lar](form-066-mapping.html) tibbiy yordam shakli, yetkazish muddati, o'rin turi, chiqarishdagi holat, to'lov turi, ijtimoiy holat, imtiyoz toifasi va silga qarshi dorilarga chidamlilikni hujjat yuboradigan kodlarga moslaydi. Davolash natijasi va tashxis turi 003 va 027-shakllar xaritalaridan foydalanadi. DMED `insurance_17_decree` yagona umumiy PF-17 moliyalashtirish kodi `covtp-0001-00015` ga moslashtiriladi; aniq jamg'arma manbadan taxmin qilinmaydi.
-
-[Ambulance Encounter](StructureDefinition-ambulance-encounter.html) [UZ Core Encounter](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-encounter.html) asosida tez tibbiy yordam chaqiruvini qayd etadi: chaqiruv kartasi raqami, bemor, mas'ul TTY tashkiloti, ishtirokchilar, chaqiruv sababi, haqiqiy davr, tashxislar, natija va bemor yo'naltirilgan joy, shuningdek chaqiruv joyi, [misol](Encounter-example-ambulance-call-encounter.html) bilan. [Ambulance](ambulance.html) sahifasi chaqiruv kartasi maydonlarini unga moslashtiradi. Chaqiruv kartasi raqami yangi [TTY chaqiruv kartasi raqamlari](NamingSystem-ambulance-call-card-number-system.html) identifikator tizimidan foydalanadi: `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`.
 
 [Farmatsevtika qo'mitasi reyestri ATX kodlari xaritasi](ConceptMap-pharmcom-registry-atc-to-who-atc-cm.html) WHO ATC 2026 da yo'q 76 ta [eskirgan reyestr ATX kodini](CodeSystem-pharmcom-registry-atc-cs.html) joriy WHO ATC kodlari bilan bog'laydi.
 

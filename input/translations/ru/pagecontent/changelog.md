@@ -4,6 +4,8 @@
 
 [Ambulance Encounter](StructureDefinition-ambulance-encounter.html) на основе [UZ Core Encounter](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-encounter.html) фиксирует вызов скорой медицинской помощи: номер карты вызова, пациента, ответственную организацию СМП, участников, повод вызова, фактический период, диагнозы, исход и место направления пациента, а также место вызова, с [примером](Encounter-example-ambulance-call-encounter.html). Страница [Ambulance](ambulance.html) сопоставляет с ним поля карты вызова. Номер карты вызова использует новую систему идентификаторов [номеров карт вызова СМП](NamingSystem-ambulance-call-card-number-system.html) `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`.
 
+[DMED InventoryItem](StructureDefinition-dmed-inventory-item.html), [InventoryReport](StructureDefinition-dmed-inventory-report.html), [SupplyRequest](StructureDefinition-dmed-supply-request.html) и [SupplyDelivery](StructureDefinition-dmed-supply-delivery.html) передают складские данные DMED Sklad: партии с их складом и источником финансирования, снимки остатков после каждой операции, строки требований отделений и перемещения или возвраты между складами. Партии ссылаются на лекарственные средства из реестра Фармкомитета, уже загруженные в DHP. Количества указываются в [единицах упаковки](ValueSet-unit-of-package-vs.html) DMED. Каждый отчёт об остатках идентифицируется транзакцией DMED в новой системе имён [номеров отчётов об остатках](NamingSystem-uzb-inventory-report-number.html).
+
 <!-- CORE-RELEASE #200 -->
 
 [Procedure priority](ValueSet-procedure-priority-vs.html) отмечает операцию как основную или сопутствующую кодами `1` и `2` таблицы HL7 v2 0418, с русскими и узбекскими [переводами](CodeSystem-procedure-priority-cs.html). [Surgical procedure](StructureDefinition-form-066-surgical-procedure.html) передаёт его в необязательном срезе `category[priority]`, а [маппинг формы 066](form-066-mapping.html) заполняет его для основной и сопутствующих операций.
@@ -89,7 +91,6 @@ CI и релизные сборки резервируют не менее 8 Г�
 #### Добавлено
 
 [Orders](orders.html): добавлены профили направлений и задач согласования, терминология, основания государственного финансирования и критерии SBDL, правовые основания оплаты, примеры госпитализации и разделов выписного документа. Функциональность PR UZ Core #402 перенесена в Integrations; документация доступна на английском, русском и узбекском.
-
 ### Версия 0.13.0
 
 #### Добавлено

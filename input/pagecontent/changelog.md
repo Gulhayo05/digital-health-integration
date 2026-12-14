@@ -4,6 +4,8 @@
 
 [Ambulance Encounter](StructureDefinition-ambulance-encounter.html), based on [UZ Core Encounter](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-encounter.html), records an emergency medical service (ambulance) call: the call card number, patient, responsible ambulance organization, participants, reason for the call, actual period, diagnoses, discharge disposition and destination, and the call location, with an [example](Encounter-example-ambulance-call-encounter.html). The [Ambulance](ambulance.html) page maps the call card fields onto it. The call card number uses the new [ambulance call card number](NamingSystem-ambulance-call-card-number-system.html) identifier system `https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card`.
 
+[DMED InventoryItem](StructureDefinition-dmed-inventory-item.html), [InventoryReport](StructureDefinition-dmed-inventory-report.html), [SupplyRequest](StructureDefinition-dmed-supply-request.html) and [SupplyDelivery](StructureDefinition-dmed-supply-delivery.html) carry DMED Sklad warehouse data: stock lots with their warehouse and funding source, stock snapshots after each operation, department requisition lines and transfers or returns between warehouses. Stocked items reference Pharmacommittee registry medications already in DHP. Quantities use the DMED [package units](ValueSet-unit-of-package-vs.html). Each inventory report is identified by its DMED transaction in the new [inventory report number](NamingSystem-uzb-inventory-report-number.html) naming system.
+
 <!-- CORE-RELEASE #200 -->
 
 DMED source code systems and [ConceptMaps](form-066-mapping.html) for Form 066 map medical care form, delay to admission, bed type, health state at discharge, payment type, social status, benefit category and tuberculosis drug resistance to the codes the document sends. Treatment result and diagnosis type reuse the Form 003 and Form 027 maps. DMED `insurance_17_decree` maps to the single general PF-17 coverage code `covtp-0001-00015`; no specific fund is inferred.
@@ -89,7 +91,6 @@ The guide's pages use the look of the [DHP developer documentation](https://docs
 #### Added
 
 [Orders](orders.html) adds referral and approval-task integration profiles, supporting terminology, state-funded treatment and SBDL criteria, legal funding resolutions, a hospitalization workflow and discharge-section examples. The functionality moves from UZ Core PR #402 to Integrations; documentation is available in English, Russian and Uzbek.
-
 ### Version 0.13.0
 
 #### Added
