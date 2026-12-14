@@ -8,6 +8,8 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir Ambulance Encounter quyidagilarga ega bo'lishi shart
 
+<!-- CORE-RELEASE #213 -->
+
 Har bir Ambulance Encounter aynan bitta identifikator - tizimi bilan chaqiruv kartasi raqami, - shuningdek status, milliy chaqiruv turi, subject - brigada chaqirilgan [Patient](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-patient.html), serviceProvider - chaqiruv uchun mas'ul TTY tashkiloti, chaqiruv boshlanishidan tugashigacha bo'lgan haqiqiy davr va aynan bitta location - brigada chaqirilgan joyni olib yurishi kerak. admission ma'lumotlari yuborilsa, ular natijani (dischargeDisposition) o'z ichiga olishi shart. Har bir ishtirokchi uchun actor ko'rsatilishi shart.
 
 #### Har bir Ambulance Encounter quyidagilarni qo'llab-quvvatlashi shart
@@ -194,6 +196,8 @@ Brigada bemorni olib borganda `admission` ni qo'shing. `admitSource` bemor qayer
 ```
 
 #### Identifikator {#identifier-slices}
+
+<!-- CORE-RELEASE #213 -->
 
 Chaqiruv kartasi raqami yagona identifikator bo'lib, uning `system`i qat'iy belgilangan:
 

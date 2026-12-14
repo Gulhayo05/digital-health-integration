@@ -6,6 +6,8 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each Ambulance Encounter Must Have
 
+<!-- CORE-RELEASE #213 -->
+
 Every Ambulance Encounter must carry exactly one identifier - the call card number, with its system - and a status, a national encounter type, a subject - the [Patient](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-patient.html) the team was called to, a service provider - the ambulance organization responsible for the call, the actual period from the start to the end of the call, and exactly one location - the place the team was called to. When admission details are sent, they must include the discharge disposition. Every participant must name its actor.
 
 #### Each Ambulance Encounter Must Support
@@ -192,6 +194,8 @@ When the team takes the patient somewhere, add `admission`. `admitSource` says w
 ```
 
 #### The identifier {#identifier-slices}
+
+<!-- CORE-RELEASE #213 -->
 
 The call card number is the only identifier, and its `system` is fixed:
 

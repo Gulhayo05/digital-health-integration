@@ -8,6 +8,8 @@ Ambulance Encounter фиксирует один вызов скорой меди
 
 #### Каждый Ambulance Encounter должен иметь
 
+<!-- CORE-RELEASE #213 -->
+
 Каждый Ambulance Encounter должен содержать ровно один идентификатор - номер карты вызова с его системой, - а также status, национальный тип вызова, subject - [Patient](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-patient.html), к которому была вызвана бригада, serviceProvider - организацию СМП, ответственную за вызов, фактический период от начала до окончания вызова и ровно одно location - место, куда была вызвана бригада. Если передаются сведения admission, они должны включать исход (dischargeDisposition). Для каждого участника должен быть указан actor.
 
 #### Каждый Ambulance Encounter должен поддерживать
@@ -194,6 +196,8 @@ Ambulance Encounter фиксирует один вызов скорой меди
 ```
 
 #### Идентификатор {#identifier-slices}
+
+<!-- CORE-RELEASE #213 -->
 
 Номер карты вызова - единственный идентификатор, и его `system` фиксирован:
 

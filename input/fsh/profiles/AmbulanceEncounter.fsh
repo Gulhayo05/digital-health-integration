@@ -8,6 +8,7 @@ Description: "Encounter profile for an emergency medical service (ambulance) cal
 * ^status = #draft
 * ^date = "2026-11-25"
 
+// CORE-RELEASE #213
 * identifier 1..1
 * identifier ^short = "Call card number in the ambulance MIS"
 * identifier.system 1..1 MS
