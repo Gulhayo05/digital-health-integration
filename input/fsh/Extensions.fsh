@@ -2,7 +2,7 @@ Extension: FundingSourceExtension
 Id: funding-source
 Title: "Funding Source Extension"
 Description: "Funding source for the inventory item lot."
-Context: InventoryItem.extension, SupplyRequest.extension
+Context: InventoryItem, SupplyRequest
 * ^status = #draft
 * ^experimental = true
 * value[x] only CodeableConcept

@@ -1595,3 +1595,47 @@ The codes day and full_day are both mapped to d as 'equivalent', which means tha
 
 # WHO ATC is not loaded in the build, so ConceptMap targets in it cannot be checked.
 The Target Code System http://www.whocc.no/atc|2026 is not fully defined and populated, and no targetScope is specified, so the target code checking will not be performed
+
+# DMED Sklad dosage forms (dmed-dosage-form-cs) are a flat list with near-duplicate entries, so the
+# dose-form ConceptMap maps several source codes to one target; the validator reads that as a claim about
+# a source hierarchy this code system does not have. Listed by exact message; regenerate when the map changes.
+The code 1197 is mapped to CAP109 as 'equivalent', and 660 is mapped to CAP109 as 'source-is-narrower-than-target', which means that 1197 should subsume 660, but it does not
+The code 1544 is mapped to OIN101 as 'equivalent', and 4109 is mapped to OIN101 as 'source-is-narrower-than-target', which means that 1544 should subsume 4109, but it does not
+The code 1596 is mapped to SOL118 as 'equivalent', and 4048 is mapped to SOL118 as 'source-is-narrower-than-target', which means that 1596 should subsume 4048, but it does not
+The code 16 is mapped to SOL101 as 'equivalent', and 3887 is mapped to SOL101 as 'source-is-narrower-than-target', which means that 16 should subsume 3887, but it does not
+The code 16 is mapped to SOL101 as 'equivalent', and 3913 is mapped to SOL101 as 'source-is-narrower-than-target', which means that 16 should subsume 3913, but it does not
+The code 16 is mapped to SOL101 as 'equivalent', and 3945 is mapped to SOL101 as 'source-is-narrower-than-target', which means that 16 should subsume 3945, but it does not
+The code 16 is mapped to SOL101 as 'equivalent', and 3972 is mapped to SOL101 as 'source-is-narrower-than-target', which means that 16 should subsume 3972, but it does not
+The code 16 is mapped to SOL101 as 'equivalent', and 4065 is mapped to SOL101 as 'source-is-narrower-than-target', which means that 16 should subsume 4065, but it does not
+The code 274 is mapped to LYO222 as 'equivalent', and 4105 is mapped to LYO222 as 'source-is-narrower-than-target', which means that 274 should subsume 4105, but it does not
+The code 331 is mapped to AER101 as 'equivalent', and 1 is mapped to AER101 as 'source-is-narrower-than-target', which means that 331 should subsume 1, but it does not
+The code 3910 is mapped to LYO101 as 'equivalent', and 4019 is mapped to LYO101 as 'source-is-narrower-than-target', which means that 3910 should subsume 4019, but it does not
+The code 3910 is mapped to LYO101 as 'equivalent', and 4040 is mapped to LYO101 as 'source-is-narrower-than-target', which means that 3910 should subsume 4040, but it does not
+The code 69 is mapped to CAP101 as 'equivalent', and 1243 is mapped to CAP101 as 'source-is-narrower-than-target', which means that 69 should subsume 1243, but it does not
+The code 69 is mapped to CAP101 as 'equivalent', and 1822 is mapped to CAP101 as 'source-is-narrower-than-target', which means that 69 should subsume 1822, but it does not
+The code 69 is mapped to CAP101 as 'equivalent', and 3968 is mapped to CAP101 as 'source-is-narrower-than-target', which means that 69 should subsume 3968, but it does not
+The code 69 is mapped to CAP101 as 'equivalent', and 4138 is mapped to CAP101 as 'source-is-narrower-than-target', which means that 69 should subsume 4138, but it does not
+The code 69 is mapped to CAP101 as 'equivalent', and 4144 is mapped to CAP101 as 'source-is-narrower-than-target', which means that 69 should subsume 4144, but it does not
+The code 69 is mapped to CAP101 as 'equivalent', and 502 is mapped to CAP101 as 'source-is-narrower-than-target', which means that 69 should subsume 502, but it does not
+The code 69 is mapped to CAP101 as 'equivalent', and 64 is mapped to CAP101 as 'source-is-narrower-than-target', which means that 69 should subsume 64, but it does not
+The code 69 is mapped to CAP101 as 'equivalent', and 777 is mapped to CAP101 as 'source-is-narrower-than-target', which means that 69 should subsume 777, but it does not
+The code 75 is mapped to TAB120 as 'equivalent', and 3922 is mapped to TAB120 as 'source-is-narrower-than-target', which means that 75 should subsume 3922, but it does not
+The code 75 is mapped to TAB120 as 'equivalent', and 3989 is mapped to TAB120 as 'source-is-narrower-than-target', which means that 75 should subsume 3989, but it does not
+The code 75 is mapped to TAB120 as 'equivalent', and 9 is mapped to TAB120 as 'source-is-narrower-than-target', which means that 75 should subsume 9, but it does not
+The code 794 is mapped to SPR101 as 'equivalent', and 3990 is mapped to SPR101 as 'source-is-narrower-than-target', which means that 794 should subsume 3990, but it does not
+The code 794 is mapped to SPR101 as 'equivalent', and 4027 is mapped to SPR101 as 'source-is-narrower-than-target', which means that 794 should subsume 4027, but it does not
+The code 794 is mapped to SPR101 as 'equivalent', and 4093 is mapped to SPR101 as 'source-is-narrower-than-target', which means that 794 should subsume 4093, but it does not
+The code 794 is mapped to SPR101 as 'equivalent', and 4121 is mapped to SPR101 as 'source-is-narrower-than-target', which means that 794 should subsume 4121, but it does not
+The code 794 is mapped to SPR101 as 'equivalent', and 4137 is mapped to SPR101 as 'source-is-narrower-than-target', which means that 794 should subsume 4137, but it does not
+The code 794 is mapped to SPR101 as 'equivalent', and 4161 is mapped to SPR101 as 'source-is-narrower-than-target', which means that 794 should subsume 4161, but it does not
+The codes 140 and 4020 are both mapped to SUP103 as 'equivalent', which means that they have the same meaning
+The codes 182 and 4069 are both mapped to SOL106 as 'equivalent', which means that they have the same meaning
+The codes 3897 and 3908 are both mapped to LOM101 as 'equivalent', which means that they have the same meaning
+The codes 3897 and 4021 are both mapped to LOM101 as 'equivalent', which means that they have the same meaning
+The codes 3897 and 4123 are both mapped to LOM101 as 'equivalent', which means that they have the same meaning
+The codes 4025 and 4156 are both mapped to LOZ101 as 'equivalent', which means that they have the same meaning
+The codes 4152 and 4157 are both mapped to GRA153 as 'equivalent', which means that they have the same meaning
+The codes 73 and 3957 are both mapped to SOL122 as 'equivalent', which means that they have the same meaning
+The codes 76 and 3933 are both mapped to SYR101 as 'equivalent', which means that they have the same meaning
+The codes 76 and 4060 are both mapped to SYR101 as 'equivalent', which means that they have the same meaning
+The codes 76 and 4155 are both mapped to SYR101 as 'equivalent', which means that they have the same meaning

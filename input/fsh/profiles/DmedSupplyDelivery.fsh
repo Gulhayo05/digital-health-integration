@@ -57,3 +57,29 @@ Usage: #example
 * supplier = Reference(Organization/example-organization)
 
 * receiver = Reference(Organization/example-organization)
+
+Instance: example-dmed-supply-delivery-return
+InstanceOf: DMEDSupplyDelivery
+Title: "Example DMED SupplyDelivery - Return"
+Description: "Example return of damaged ampoules from the receiving warehouse back to the source warehouse, with the return reason on the supplied item."
+Usage: #example
+
+* status = #completed
+
+* identifier[delivery].value = "019a4b80-2c41-7d10-8e3a-3f6b1c2d9a51"
+
+* suppliedItem[0]
+  * itemReference = Reference(InventoryItem/example-dmed-inventory-item-lot)
+  * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
+  * quantity.value = 5
+  * extension[returnReason].valueString = "Damaged ampoules found on receipt"
+
+* occurrenceDateTime = "2026-10-29T10:00:00Z"
+
+* extension[deliverFrom].valueReference = Reference(Location/example-location-2)
+
+* destination = Reference(Location/example-location-1)
+
+* supplier = Reference(Organization/example-organization)
+
+* receiver = Reference(Organization/example-organization)
