@@ -354,6 +354,7 @@ Alias: $encounter-type-ambulance-cs = https://terminology.dhp.uz/fhir/core/CodeS
 // JihozMed
 Alias: $device-availability-status = http://hl7.org/fhir/device-availability-status
 Alias: $device-classification-cs = https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-classification-cs
+Alias: $financing-source-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/financing-source-cs
 Alias: $iso-3166-2-vs = https://terminology.dhp.uz/fhir/core/ValueSet/iso-3166-2-vs
 Alias: $jihozmed-inventory-number = https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed
 Alias: $uzasbo-inventory-number = https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo

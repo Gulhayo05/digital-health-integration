@@ -43,9 +43,14 @@ Description: "Integration profile for medical equipment cards transferred from t
 * name ^short = "Equipment name registered in UzASBO (equipment_name_uzasbo)"
 * name.type = #user-friendly-name
 
-* type 1..1
-* type from DeviceClassificationVS (required)
-* type ^short = "Lowest selected classification level, usually the item (classification_id / section_id / paragraph_id)"
+* type contains jihozmedClassification 1..1 MS
+* type[jihozmedClassification] from DeviceClassificationVS (required)
+* type[jihozmedClassification]
+  * ^short = "Lowest selected classification level, usually the item (classification_id / section_id / paragraph_id)"
+  * coding 1..1 MS
+  * coding.system 1..1 MS
+  * coding.system = $device-classification-cs
+  * coding.code 1..1 MS
 
 * owner 1..1
 * owner ^short = "Organization that holds the device on its balance (organization)"
@@ -79,6 +84,7 @@ InstanceOf: JihozMedDevice
 Title: "Example JihozMed Device - Video Colonoscope"
 Description: "Example device card from JihozMed: a video colonoscope in operating condition, with its inventory numbers, classification, contract, invoice, price and funding source."
 Usage: #example
+* language = #uz
 
 * identifier[jihozmed].value = "10001922"
 * identifier[uzasbo].value = "22122230006286"
@@ -96,8 +102,9 @@ Usage: #example
 * name.value = "Video colonoscope"
 * name.type = #user-friendly-name
 
-* type = $device-classification-cs#meq-0003-00006 "Colonofiberscopes"
-* type.text = "Endoscopy Instruments — Colonofiberscopes"
+* type[jihozmedClassification] = $device-classification-cs#meq-0003-00006 "Kolonofibroskoplar"
+* type[jihozmedClassification].text = "Endoscopy devices - Colonofiberscopes"
+* type[+] = $sct#469849008 "Flexible video colonoscope"
 
 * owner = Reference(Organization/example-organization)
 * location = Reference(Location/example-location-1)
@@ -115,5 +122,5 @@ Usage: #example
 * extension[invoiceInfo].extension[document].valueAttachment.contentType = #application/pdf
 * extension[invoiceInfo].extension[document].valueAttachment.url = "https://example.org/jihozmed/invoices/INV-OLY-2024-001.pdf"
 * extension[price].valueMoney.value = 7431127
-* extension[fundingSource].valueCodeableConcept = https://terminology.dhp.uz/fhir/core/CodeSystem/financing-source-cs#fnncl-0001-00012 "Grant"
+* extension[fundingSource].valueCodeableConcept = $financing-source-cs#fnncl-0001-00012 "Grant"
 * extension[creationDate].valueDateTime = "2024-03-01T10:15:00+05:00"
