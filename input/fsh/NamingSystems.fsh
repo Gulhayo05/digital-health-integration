@@ -444,7 +444,7 @@ Usage: #definition
 
 Instance: sanitary-sampling-act-number-system
 InstanceOf: NamingSystem
-Description: "Identifier system for sanitary sampling act numbers in Uzbekistan"
+Description: "Identifier system for public health laboratory sampling act numbers in Uzbekistan"
 Usage: #definition
 * url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/sanitary-sampling-act-number-system"
 * name = "UzbekistanSanitarySamplingActNumber"
@@ -455,14 +455,14 @@ Usage: #definition
 * date = "2026-12-03"
 * description = "Number of a sampling act assigned in the LIS SES."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used in ServiceRequest.identifier of the Sanitary Laboratory ServiceRequest"
+* usage = "Used in ServiceRequest.identifier of the Public Health Laboratory ServiceRequest"
 * uniqueId[0].type = #uri
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sampling-act"
 * uniqueId[=].preferred = true
 
 Instance: sanitary-sample-number-system
 InstanceOf: NamingSystem
-Description: "Identifier system for sanitary sample numbers in Uzbekistan"
+Description: "Identifier system for public health laboratory sample numbers in Uzbekistan"
 Usage: #definition
 * url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/sanitary-sample-number-system"
 * name = "UzbekistanSanitarySampleNumber"
@@ -473,14 +473,14 @@ Usage: #definition
 * date = "2026-12-03"
 * description = "Number (QR code) of a sample taken by the SES, assigned in the LIS SES."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used in Specimen.identifier of the Sanitary Laboratory Specimen"
+* usage = "Used in Specimen.identifier of the Public Health Laboratory Specimen"
 * uniqueId[0].type = #uri
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample"
 * uniqueId[=].preferred = true
 
 Instance: sanitary-lab-accession-number-system
 InstanceOf: NamingSystem
-Description: "Identifier system for sanitary laboratory accession numbers in Uzbekistan"
+Description: "Identifier system for public health laboratory accession numbers in Uzbekistan"
 Usage: #definition
 * url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/sanitary-lab-accession-number-system"
 * name = "UzbekistanSanitaryLabAccessionNumber"
@@ -489,16 +489,16 @@ Usage: #definition
 * publisher = "Uzinfocom"
 * responsible = "Ministry of Health of the Republic of Uzbekistan"
 * date = "2026-12-03"
-* description = "Registration number given to a sample by the sanitary laboratory when it receives the sample."
+* description = "Registration number given to a sample by the public health laboratory when it receives the sample."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used in Specimen.accessionIdentifier of the Sanitary Laboratory Specimen. The value must be unique within the laboratory, identified in Identifier.assigner."
+* usage = "Used in Specimen.accessionIdentifier of the Public Health Laboratory Specimen. The value must be unique within the laboratory, identified in Identifier.assigner."
 * uniqueId[0].type = #uri
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-accession"
 * uniqueId[=].preferred = true
 
 Instance: sanitary-lab-result-number-system
 InstanceOf: NamingSystem
-Description: "Identifier system for sanitary laboratory result numbers in Uzbekistan"
+Description: "Identifier system for public health laboratory result numbers in Uzbekistan"
 Usage: #definition
 * url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/sanitary-lab-result-number-system"
 * name = "UzbekistanSanitaryLabResultNumber"
@@ -509,14 +509,14 @@ Usage: #definition
 * date = "2026-12-03"
 * description = "Identifier of one indicator result in the LIS SES."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used in Observation.identifier of the Sanitary Laboratory Result Observation"
+* usage = "Used in Observation.identifier of the Public Health Laboratory Result Observation"
 * uniqueId[0].type = #uri
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-result"
 * uniqueId[=].preferred = true
 
 Instance: sanitary-lab-report-number-system
 InstanceOf: NamingSystem
-Description: "Identifier system for sanitary laboratory report numbers in Uzbekistan"
+Description: "Identifier system for public health laboratory report numbers in Uzbekistan"
 Usage: #definition
 * url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/sanitary-lab-report-number-system"
 * name = "UzbekistanSanitaryLabReportNumber"
@@ -527,7 +527,7 @@ Usage: #definition
 * date = "2026-12-03"
 * description = "Number of the examination report of a sample in the LIS SES."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used in DiagnosticReport.identifier of the Sanitary Laboratory DiagnosticReport"
+* usage = "Used in DiagnosticReport.identifier of the Public Health Laboratory DiagnosticReport"
 * uniqueId[0].type = #uri
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-report"
 * uniqueId[=].preferred = true

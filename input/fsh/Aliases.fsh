@@ -347,7 +347,7 @@ Alias: $flag-category = http://terminology.hl7.org/CodeSystem/flag-category
 Alias: $workflow-reason = http://hl7.org/fhir/StructureDefinition/workflow-reason
 Alias: $workflow-statusReason = http://hl7.org/fhir/StructureDefinition/workflow-statusReason
 
-// Sanitary laboratory
+// Public health laboratory
 Alias: $sanitary-sampling-act-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sampling-act
 Alias: $sanitary-sample-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample
 Alias: $sanitary-lab-accession-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-accession

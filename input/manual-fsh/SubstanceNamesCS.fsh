@@ -1,7 +1,7 @@
 CodeSystem: SubstanceNamesCS
 Id: substance-names-cs
 Title: "Substance name"
-Description: "National codes for the water, air, soil and food products that samples are taken from for sanitary and epidemiological laboratory examination and that have no SNOMED CT concept of the same meaning, from the LIS SES reference list of sample names. A name that is narrower than a SNOMED CT concept, such as raw or pasteurised cow's milk, has a national code here, and the SNOMED CT concepts themselves are in the [substance names](ValueSet-substance-names-vs.html) value set. The first number part of each code is the LIS SES sample category, the second numbers the national codes within that category in the order of the LIS SES list"
+Description: "National codes for the water, air, soil and food products that samples are taken from for public health laboratory examination and that have no SNOMED CT concept of the same meaning, from the LIS SES reference list of sample names. A name that is narrower than a SNOMED CT concept, such as raw or pasteurised cow's milk, has a national code here, and the SNOMED CT concepts themselves are in the [substance names](ValueSet-substance-names-vs.html) value set. The first number part of each code is the LIS SES sample category, the second numbers the national codes within that category in the order of the LIS SES list"
 * insert OriginalCodeSystemDraft(substance-names-cs)
 
 * #sbnam-0001-00001 "Vinoli kokteyllar"

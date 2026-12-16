@@ -1,7 +1,7 @@
 ValueSet: SubstanceNamesVS
 Id: substance-names-vs
 Title: "Substance names"
-Description: "Names of the water, air, soil and food products that samples are taken from for sanitary and epidemiological laboratory examination: SNOMED CT concepts with Uzbek and Russian translations, and national codes for products that have no SNOMED CT concept of the same meaning."
+Description: "Names of the water, air, soil and food products that samples are taken from for public health laboratory examination: SNOMED CT concepts with Uzbek and Russian translations, and national codes for products that have no SNOMED CT concept of the same meaning."
 * insert IntegrationsValueSet(substance-names-vs)
 * ^status = #draft
 * ^experimental = true
