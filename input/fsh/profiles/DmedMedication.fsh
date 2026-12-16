@@ -10,7 +10,7 @@ Description: "Medicinal products from the Pharmcommittee registry (medication_ty
 * identifier[uzpharmBoxGroupID].value ^short = "DMED medication_drug_trade_names.uzpharminfo_id"
 * identifier[globalTradeItemID].value ^short = "DMED medication_drug_trade_names.GTIN"
 
-* doseForm from DMEDDosageFormVS (extensible)
+* doseForm from DMEDPrescriptionDoseFormVS (extensible)
 
 * ingredient.strengthRatio.numerator from UnitOfPackageVS (extensible)
 * ingredient.strengthRatio.denominator from UnitOfPackageVS (extensible)
@@ -30,7 +30,7 @@ Usage: #example
   * text = "ДИКЛОФЕНАК 75 мг/3 мл"
   * coding = $medical-product-classification#M01AB05
 
-* doseForm = DMEDDosageFormCS#51 "Injection solution"
+* doseForm = DMEDPrescriptionDoseFormCS#51 "Раствор для инъекций"
 
 * ingredient[0]
   * item.concept.text = "Диклофенак натрия"
