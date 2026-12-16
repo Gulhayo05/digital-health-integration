@@ -30,10 +30,9 @@ Description: "Integration profile for medical equipment cards transferred from t
 
 * status 1..1
 * status ^short = "active | inactive | entered-in-error (from JihozMed status)"
-* availabilityStatus ^short = "available | damaged (from JihozMed status; both \"needs repair\" and \"unusable\" map to damaged)"
 
 * manufacturer ^short = "Manufacturer company (manufacturer)"
-* manufactureDate 1..1
+* manufactureDate 0..1
 * manufactureDate ^short = "Manufacture date (manufacture_date)"
 * expirationDate ^short = "End of service life (expired_at), in UTC"
 * serialNumber ^short = "Serial number (serial_number)"
