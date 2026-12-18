@@ -1,13 +1,3 @@
-Invariant: jmdev-1
-Description: "The JihozMed inventory number system is scoped by the 9-digit tax ID of the holding organization."
-Severity: #error
-Expression: "system.matches('^https://dhp[.]uz/fhir/core/sid/prd/uz/device/[0-9]{9}/jihozmed$')"
-
-Invariant: jmdev-2
-Description: "The UzASBO inventory number system is scoped by the 9-digit tax ID of the holding organization."
-Severity: #error
-Expression: "system.matches('^https://dhp[.]uz/fhir/core/sid/prd/uz/device/[0-9]{9}/uzasbo$')"
-
 Profile: JihozMedDevice
 Parent: UZCoreDevice
 Id: jihozmed-device
@@ -17,32 +7,20 @@ Description: "Integration profile for medical equipment cards transferred from t
 * ^experimental = true
 * ^publisher = "DHP Integration"
 
-* identifier 1..*
-// Inventory numbers are unique only within the organization that holds the device, so each
-// system is scoped by that organization's tax ID (modelling guidelines 2.8) and the slices are
-// told apart by identifier type, not by a fixed system.
-* identifier ^slicing.discriminator.type = #value
-* identifier ^slicing.discriminator.path = "type"
-* identifier ^slicing.rules = #open
-* identifier ^slicing.description = "Inventory numbers of the device, scoped by the holding organization"
+// identifier is sliced by system in UZ Core Device; the two inventory number slices are added to that slicing.
+* identifier 1..* MS
 * identifier contains
     jihozmed 1..1 MS and
     uzasbo 0..1 MS
 * identifier[jihozmed]
-  * ^short = "JihozMed inventory number (inventory_number)"
-  * obeys jmdev-1
-  * type 1..1 MS
-  * type = DeviceIdentifierTypeCS#devid-0001-00001
+  * ^short = "JihozMed inventory number (inventory_number), the main identifier"
   * system 1..1 MS
-  * system ^short = "https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/jihozmed, with the holding organization's tax ID"
+  * system = $jihozmed-inventory-number
   * value 1..1 MS
 * identifier[uzasbo]
   * ^short = "UzASBO inventory number (inventory_number_uzasbo); not sent when empty"
-  * obeys jmdev-2
-  * type 1..1 MS
-  * type = DeviceIdentifierTypeCS#devid-0001-00002
   * system 1..1 MS
-  * system ^short = "https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/uzasbo, with the holding organization's tax ID"
+  * system = $uzasbo-inventory-number
   * value 1..1 MS
 
 * displayName ^short = "Equipment name (equipment_name)"
@@ -104,9 +82,9 @@ Description: "Example device card from JihozMed: a video colonoscope bought in 2
 Usage: #example
 * language = #uz
 
-* identifier[jihozmed].system = "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed"
+* identifier[jihozmed].system = $jihozmed-inventory-number
 * identifier[jihozmed].value = "10001922"
-* identifier[uzasbo].system = "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/uzasbo"
+* identifier[uzasbo].system = $uzasbo-inventory-number
 * identifier[uzasbo].value = "22122230006286"
 
 * displayName = "Videokolonoskop"

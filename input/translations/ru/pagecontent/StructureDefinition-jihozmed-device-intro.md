@@ -27,10 +27,10 @@ JihozMed Device передаёт одну карточку медицинско�
 
 ### Поиск существующего Device {#finding}
 
-Ищите по инвентарному номеру JihozMed в системе организации-балансодержателя. Инвентарные номера уникальны только в пределах одной организации, поэтому система содержит ИНН (Soliq) этой организации, здесь `200935935`, и поиск возвращает не более одного оборудования:
+Ищите по инвентарному номеру JihozMed, основному идентификатору карточки оборудования; поиск возвращает не более одного оборудования:
 
 ```
-GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed%7C10001922
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed%7C10001922
 ```
 
 Чтобы получить список оборудования организации, ищите по `organization`; чтобы найти оборудование одного вида, ищите по коду классификации в `type`:
@@ -53,11 +53,7 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
   "resourceType": "Device",
   "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
   "identifier": [ {
-    "type": { "coding": [ {
-      "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-identifier-type-cs",
-      "code": "devid-0001-00001"
-    } ] },
-    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed",
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
   } ],
   "status": "active",
@@ -73,14 +69,14 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
 
 #### Идентификаторы {#identifier-slices}
 
-Инвентарные номера JihozMed и UzASBO уникальны только в пределах организации, на балансе которой числится оборудование, поэтому каждая система идентификаторов содержит ИНН (Soliq) этой организации, как требует страница [Идентификаторы](https://dhp.uz/fhir/core/ru/identifiers.html). Поскольку система отличается от организации к организации, `identifier` разделён на срезы по `type`:
+Карточка передаёт два идентификатора, каждый со своей системой. UZ Core Device разделяет `identifier` на срезы по `system`, и профиль добавляет к ним два среза:
 
-| Срез | Кардинальность | Тип | Система | Поле JihozMed |
-| :--- | :--- | :--- | :--- | :--- |
-| `jihozmed` | 1..1 | `device-identifier-type-cs#devid-0001-00001` | `https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/jihozmed` | `inventory_number` |
-| `uzasbo` | 0..1 | `device-identifier-type-cs#devid-0001-00002` | `https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/uzasbo` | `inventory_number_uzasbo` |
+| Срез | Кардинальность | Система | Поле JihozMed |
+| :--- | :--- | :--- | :--- |
+| `jihozmed` | 1..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed` | `inventory_number` |
+| `uzasbo` | 0..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo` | `inventory_number_uzasbo` |
 
-`{soliq-id}` - девятизначный ИНН организации из `owner`; профиль отклоняет систему без него. Обе системы описаны в NamingSystem [JihozMed](NamingSystem-jihozmed-inventory-number-system.html) и [UzASBO](NamingSystem-uzasbo-inventory-number-system.html). Не передавайте срез `uzasbo`, если у карточки нет номера UzASBO; не отправляйте пустое значение.
+Обе системы описаны в NamingSystem [JihozMed](NamingSystem-jihozmed-inventory-number-system.html) и [UzASBO](NamingSystem-uzasbo-inventory-number-system.html). Значение передаётся как текст. Не передавайте срез `uzasbo`, если у карточки нет номера UzASBO; не отправляйте пустое значение.
 
 #### Добавление сведений об оборудовании
 
@@ -91,18 +87,10 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
   "resourceType": "Device",
   "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
   "identifier": [ {
-    "type": { "coding": [ {
-      "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-identifier-type-cs",
-      "code": "devid-0001-00001"
-    } ] },
-    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed",
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
   }, {
-    "type": { "coding": [ {
-      "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-identifier-type-cs",
-      "code": "devid-0001-00002"
-    } ] },
-    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/uzasbo",
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo",
     "value": "22122230006286"
   } ],
   "displayName": "Videokolonoskop",
@@ -172,11 +160,7 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
     } ] }
   } ],
   "identifier": [ {
-    "type": { "coding": [ {
-      "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-identifier-type-cs",
-      "code": "devid-0001-00001"
-    } ] },
-    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed",
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
   } ],
   "status": "active",

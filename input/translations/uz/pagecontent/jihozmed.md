@@ -12,7 +12,7 @@ Ushbu sahifa JihozMed tizimidagi tibbiy uskuna kartasi FHIR resurslari sifatida 
 
 JihozMed - Sog'liqni saqlash vazirligining tibbiy uskunalar hisobi tizimi. Har bir karta tibbiyot tashkiloti balansidagi bitta uskunani tavsiflaydi: uning inventar raqamlari, nomi, tasnifi, ishlab chiqaruvchisi, holati, undan foydalanadigan bo'lim va u qanday sotib olingani. JihozMed har bir kartani DHP ning Supplies komponentiga quyida havola qilingan profilga, qolgan qismida esa [UZ Core](https://dhp.uz/fhir/core/uz/artifacts.html) profillariga mos Device sifatida yuboradi.
 
-Standart tushuncha mavjud bo'lsa, u to'g'ridan-to'g'ri ishlatiladi: uskuna holati uchun HL7 [`device-status`](https://dhp.uz/fhir/core/uz/ValueSet-device-status-vs.html) va [`device-availability-status`](https://dhp.uz/fhir/core/uz/ValueSet-device-availability-status-vs.html), mamlakatlar uchun ISO 3166 va valyuta uchun ISO 4217. O'zbekistondagi uskunalar hisobiga xos tushunchalar o'zbek, rus va ingliz tillaridagi nomlari bilan lokal kod tizimlaridan foydalanadi: 28.02.2025 dagi uch darajali [tibbiy uskunalar tasnifi](CodeSystem-device-classification-cs.html), UZ Core moliyalashtirish manbalari kodlari bilan birga [moliyalashtirish manbalari](ValueSet-funding-source-vs.html) va ikki inventar raqamning [identifikator turlari](CodeSystem-device-identifier-type-cs.html). Tasnif yonida SNOMED CT uskuna turini yuborish mumkin.
+Standart tushuncha mavjud bo'lsa, u to'g'ridan-to'g'ri ishlatiladi: uskuna holati uchun HL7 [`device-status`](https://dhp.uz/fhir/core/uz/ValueSet-device-status-vs.html) va [`device-availability-status`](https://dhp.uz/fhir/core/uz/ValueSet-device-availability-status-vs.html), mamlakatlar uchun ISO 3166 va valyuta uchun ISO 4217. O'zbekistondagi uskunalar hisobiga xos tushunchalar o'zbek, rus va ingliz tillaridagi nomlari bilan lokal kod tizimlaridan foydalanadi: 28.02.2025 dagi uch darajali [tibbiy uskunalar tasnifi](CodeSystem-device-classification-cs.html) va UZ Core moliyalashtirish manbalari kodlari bilan birga [moliyalashtirish manbalari](ValueSet-funding-source-vs.html). Tasnif yonida SNOMED CT uskuna turini yuborish mumkin.
 
 Karta quyidagilarni bog'laydi: [uskuna](#recording-a-device-device)ning o'zi, u o'rnatilgan [bo'lim](#recording-the-department-location) va uni balansida saqlovchi [tashkilot](#supporting-resources).
 
@@ -28,8 +28,8 @@ Misol: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-colo
 
 | Qayd etiladigan ma'lumot | Ma'lumotnoma | Misol kodi | Qayerda saqlanadi |
 | :--- | :--- | :--- | :--- |
-| JihozMed inventar raqami (`inventory_number`) | [NamingSystem](NamingSystem-jihozmed-inventory-number-system.html) | tur `device-identifier-type-cs#devid-0001-00001`, tizim `https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed`, qiymat `10001922` | `identifier[jihozmed]` |
-| UzASBO inventar raqami (`inventory_number_uzasbo`) | [NamingSystem](NamingSystem-uzasbo-inventory-number-system.html) | tur `device-identifier-type-cs#devid-0001-00002`, tizim `https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/uzasbo`, qiymat `22122230006286` | `identifier[uzasbo]` |
+| JihozMed inventar raqami (`inventory_number`) | [NamingSystem](NamingSystem-jihozmed-inventory-number-system.html) | tizim `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed`, qiymat `10001922` | `identifier` |
+| UzASBO inventar raqami (`inventory_number_uzasbo`) | [NamingSystem](NamingSystem-uzasbo-inventory-number-system.html) | tizim `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo`, qiymat `22122230006286` | `identifier` |
 | Uskuna nomi (`equipment_name`) | - | `Videokolonoskop` | `displayName` |
 | UzASBO da ro'yxatga olingan nom (`equipment_name_uzasbo`) | [DeviceNameTypeVS](https://dhp.uz/fhir/core/uz/ValueSet-device-name-type-vs.html) | `Videokolonoskop VC-100`, tur `user-friendly-name` | `name.value`, `name.type` |
 | Karta holati | [DeviceStatusVS](https://dhp.uz/fhir/core/uz/ValueSet-device-status-vs.html) | `active` | `status` |
@@ -56,7 +56,7 @@ Misol: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-colo
 
 JihozMed inventar raqami, holat, tasnif va balansda saqlovchi tashkilot har doim yuboriladi. Ishlab chiqarilgan sana ixtiyoriy, chunki u JihozMed dagi har bir kartada mavjud emas. Kartada UzASBO raqami, UzASBO dagi nom va moliyalashtirish manbasi bo'lmasa, ular yuborilmaydi.
 
-Inventar raqamlari faqat uskuna balansida turgan tashkilot ichida noyob, shuning uchun har bir identifikator tizimi shu tashkilotning STIR (Soliq) ini o'z ichiga oladi, bu yerda `200935935`, ikki identifikator esa turi bo'yicha farqlanadi. Kesimlar [profil sahifasida](StructureDefinition-jihozmed-device.html#identifier-slices) tushuntirilgan.
+JihozMed inventar raqami uskunaning asosiy identifikatori, UzASBO inventar raqami esa ikkinchisi; har birining o'z tizimi bor, bo'sh UzASBO raqami yuborilmaydi. Kesimlar [profil sahifasida](StructureDefinition-jihozmed-device.html#identifier-slices) tushuntirilgan.
 
 `type[jihozmedClassification]` JihozMed da tanlangan eng quyi tasnif darajasini, odatda bandni (`meq-0003-*`) o'z ichiga oladi. PET/KT apparatlari `meq-0003-00082` (Pozitron-emission tomograflar (PET)) kodi ostida hisobga olinadi.
 

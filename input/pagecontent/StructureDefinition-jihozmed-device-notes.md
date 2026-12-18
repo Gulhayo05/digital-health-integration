@@ -11,8 +11,8 @@ GET [base]/Device/[id]
 **Find devices** (by JihozMed or UzASBO inventory number, holding organization, department, classification, serial number)
 
 ```
-GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed%7C10001922
-GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/uzasbo%7C22122230006286
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed%7C10001922
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo%7C22122230006286
 GET [base]/Device?organization=Organization/[id]&status=active
 GET [base]/Device?location=Location/[id]
 GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-classification-cs%7Cmeq-0003-00006
@@ -30,11 +30,7 @@ POST [base]/Device
   },
   "identifier": [
     {
-      "type": { "coding": [ {
-        "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-identifier-type-cs",
-        "code": "devid-0001-00001"
-      } ] },
-      "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed",
+      "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
       "value": "10001922"
     }
   ],

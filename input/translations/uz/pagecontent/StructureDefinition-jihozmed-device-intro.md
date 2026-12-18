@@ -27,10 +27,10 @@ Har bir uskunada turi va balansda saqlovchi tashkilot tizimi bilan JihozMed inve
 
 ### Mavjud Device ni topish {#finding}
 
-Balansda saqlovchi tashkilot tizimidagi JihozMed inventar raqami bo'yicha qidiring. Inventar raqamlari faqat bitta tashkilot ichida noyob, shuning uchun tizim shu tashkilotning STIR (Soliq) ini o'z ichiga oladi, bu yerda `200935935`, va qidiruv ko'pi bilan bitta uskunani qaytaradi:
+Uskuna kartasining asosiy identifikatori bo'lgan JihozMed inventar raqami bo'yicha qidiring; qidiruv ko'pi bilan bitta uskunani qaytaradi:
 
 ```
-GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed%7C10001922
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed%7C10001922
 ```
 
 Tashkilot balansidagi uskunalar ro'yxatini olish uchun `organization` bo'yicha, bir turdagi uskunalarni topish uchun `type` dagi tasnif kodi bo'yicha qidiring:
@@ -53,11 +53,7 @@ Profil JihozMed inventar raqami, `status`, bitta tasnif kodi va `owner` ni talab
   "resourceType": "Device",
   "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
   "identifier": [ {
-    "type": { "coding": [ {
-      "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-identifier-type-cs",
-      "code": "devid-0001-00001"
-    } ] },
-    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed",
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
   } ],
   "status": "active",
@@ -73,14 +69,14 @@ Profil JihozMed inventar raqami, `status`, bitta tasnif kodi va `owner` ni talab
 
 #### Identifikatorlar {#identifier-slices}
 
-JihozMed va UzASBO inventar raqamlari faqat uskuna balansida turgan tashkilot ichida noyob, shuning uchun har bir identifikator tizimi [Identifikatorlar](https://dhp.uz/fhir/core/uz/identifiers.html) sahifasi talab qilganidek shu tashkilotning STIR (Soliq) i bilan chegaralanadi. Tizim tashkilotdan tashkilotga farq qilgani uchun `identifier` `type` bo'yicha kesimlarga bo'lingan:
+Karta ikkita identifikatorni, har birini o'z tizimi bilan yuboradi. UZ Core Device `identifier` ni `system` bo'yicha kesimlarga ajratadi va profil unga ikkita kesim qo'shadi:
 
-| Kesim | Kardinallik | Tur | Tizim | JihozMed maydoni |
-| :--- | :--- | :--- | :--- | :--- |
-| `jihozmed` | 1..1 | `device-identifier-type-cs#devid-0001-00001` | `https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/jihozmed` | `inventory_number` |
-| `uzasbo` | 0..1 | `device-identifier-type-cs#devid-0001-00002` | `https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/uzasbo` | `inventory_number_uzasbo` |
+| Kesim | Kardinallik | Tizim | JihozMed maydoni |
+| :--- | :--- | :--- | :--- |
+| `jihozmed` | 1..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed` | `inventory_number` |
+| `uzasbo` | 0..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo` | `inventory_number_uzasbo` |
 
-`{soliq-id}` - `owner` dagi tashkilotning to'qqiz xonali STIR i; profil usiz tizimni rad etadi. Ikkala tizim [JihozMed](NamingSystem-jihozmed-inventory-number-system.html) va [UzASBO](NamingSystem-uzasbo-inventory-number-system.html) NamingSystem larida tavsiflangan. Kartada UzASBO raqami bo'lmasa, `uzasbo` kesimini yubormang; bo'sh qiymat yubormang.
+Ikkala tizim [JihozMed](NamingSystem-jihozmed-inventory-number-system.html) va [UzASBO](NamingSystem-uzasbo-inventory-number-system.html) NamingSystem larida tavsiflangan. Qiymat matn sifatida yuboriladi. Kartada UzASBO raqami bo'lmasa, `uzasbo` kesimini yubormang; bo'sh qiymat yubormang.
 
 #### Uskuna ma'lumotlarini qo'shish
 
@@ -91,18 +87,10 @@ UzASBO raqami, nomlar, yaroqlilik holati, ishlab chiqaruvchi ma'lumotlari, bo'li
   "resourceType": "Device",
   "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
   "identifier": [ {
-    "type": { "coding": [ {
-      "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-identifier-type-cs",
-      "code": "devid-0001-00001"
-    } ] },
-    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed",
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
   }, {
-    "type": { "coding": [ {
-      "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-identifier-type-cs",
-      "code": "devid-0001-00002"
-    } ] },
-    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/uzasbo",
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo",
     "value": "22122230006286"
   } ],
   "displayName": "Videokolonoskop",
@@ -172,11 +160,7 @@ Qolgan JihozMed maydonlari ushbu qo'llanmaning kengaytmalarida uzatiladi. Shartn
     } ] }
   } ],
   "identifier": [ {
-    "type": { "coding": [ {
-      "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-identifier-type-cs",
-      "code": "devid-0001-00001"
-    } ] },
-    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed",
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
   } ],
   "status": "active",

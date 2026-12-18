@@ -25,10 +25,10 @@ Each device has its JihozMed inventory number with its type and the system of th
 
 ### Finding an existing Device {#finding}
 
-Search by the JihozMed inventory number in the system of the holding organization. Inventory numbers are unique only within one organization, so the system carries that organization's tax ID (Soliq), here `200935935`, and the search returns at most one device:
+Search by the JihozMed inventory number, the main identifier of the device card; the search returns at most one device:
 
 ```
-GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed%7C10001922
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed%7C10001922
 ```
 
 To list the devices an organization holds, search by `organization`; to find the devices of one kind, search by the classification code in `type`:
@@ -51,11 +51,7 @@ The profile requires the JihozMed inventory number, `status`, one classification
   "resourceType": "Device",
   "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
   "identifier": [ {
-    "type": { "coding": [ {
-      "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-identifier-type-cs",
-      "code": "devid-0001-00001"
-    } ] },
-    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed",
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
   } ],
   "status": "active",
@@ -71,14 +67,14 @@ The profile requires the JihozMed inventory number, `status`, one classification
 
 #### Identifiers {#identifier-slices}
 
-JihozMed and UzASBO inventory numbers are unique only within the organization that holds the device, so each identifier system is scoped by that organization's tax ID (Soliq), as the [Identifiers](https://dhp.uz/fhir/core/en/identifiers.html) page requires. Because the system differs from one organization to the next, `identifier` is sliced by `type`:
+The card sends two identifiers, each with its own system. UZ Core Device slices `identifier` by `system`, and the profile adds two slices to that slicing:
 
-| Slice | Cardinality | Type | System | JihozMed field |
-| :--- | :--- | :--- | :--- | :--- |
-| `jihozmed` | 1..1 | `device-identifier-type-cs#devid-0001-00001` | `https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/jihozmed` | `inventory_number` |
-| `uzasbo` | 0..1 | `device-identifier-type-cs#devid-0001-00002` | `https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/uzasbo` | `inventory_number_uzasbo` |
+| Slice | Cardinality | System | JihozMed field |
+| :--- | :--- | :--- | :--- |
+| `jihozmed` | 1..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed` | `inventory_number` |
+| `uzasbo` | 0..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo` | `inventory_number_uzasbo` |
 
-`{soliq-id}` is the 9-digit tax ID of the organization in `owner`; the profile rejects a system without it. The [JihozMed](NamingSystem-jihozmed-inventory-number-system.html) and [UzASBO](NamingSystem-uzasbo-inventory-number-system.html) NamingSystems describe both systems. Leave out the `uzasbo` slice when the card has no UzASBO number; do not send an empty value.
+The [JihozMed](NamingSystem-jihozmed-inventory-number-system.html) and [UzASBO](NamingSystem-uzasbo-inventory-number-system.html) NamingSystems describe both systems. The value is sent as text. Leave out the `uzasbo` slice when the card has no UzASBO number; do not send an empty value.
 
 #### Adding the device details
 
@@ -89,18 +85,10 @@ Add the UzASBO number, the names, the availability status, the manufacturer data
   "resourceType": "Device",
   "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
   "identifier": [ {
-    "type": { "coding": [ {
-      "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-identifier-type-cs",
-      "code": "devid-0001-00001"
-    } ] },
-    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed",
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
   }, {
-    "type": { "coding": [ {
-      "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-identifier-type-cs",
-      "code": "devid-0001-00002"
-    } ] },
-    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/uzasbo",
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo",
     "value": "22122230006286"
   } ],
   "displayName": "Videokolonoskop",
@@ -170,11 +158,7 @@ The remaining JihozMed fields go in this guide's extensions. The contract and in
     } ] }
   } ],
   "identifier": [ {
-    "type": { "coding": [ {
-      "system": "https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-identifier-type-cs",
-      "code": "devid-0001-00001"
-    } ] },
-    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed",
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
   } ],
   "status": "active",

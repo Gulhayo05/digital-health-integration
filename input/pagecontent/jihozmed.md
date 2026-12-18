@@ -10,7 +10,7 @@ This page documents how a medical equipment card (карточка оборуд�
 
 JihozMed is the medical equipment accounting system of the Ministry of Health. Each card describes one device held by a healthcare organization: its inventory numbers, name, classification, manufacturer, condition, the department that uses it and how it was bought. JihozMed sends each card to the DHP Supplies component as a Device that conforms to the profile linked below, and to [UZ Core](https://dhp.uz/fhir/core/en/artifacts.html) profiles otherwise.
 
-Where a standard concept exists it is used directly: HL7 [`device-status`](https://dhp.uz/fhir/core/en/ValueSet-device-status-vs.html) and [`device-availability-status`](https://dhp.uz/fhir/core/en/ValueSet-device-availability-status-vs.html) for the state of the device, ISO 3166 for countries and ISO 4217 for the currency. The concepts that are specific to Uzbek equipment accounting use local code systems with Uzbek, Russian and English designations: the three-level [medical equipment classification](CodeSystem-device-classification-cs.html) of 28.02.2025, the [funding sources](ValueSet-funding-source-vs.html) together with the UZ Core financing source codes, and the [identifier types](CodeSystem-device-identifier-type-cs.html) of the two inventory numbers. A SNOMED CT device type can be sent next to the classification.
+Where a standard concept exists it is used directly: HL7 [`device-status`](https://dhp.uz/fhir/core/en/ValueSet-device-status-vs.html) and [`device-availability-status`](https://dhp.uz/fhir/core/en/ValueSet-device-availability-status-vs.html) for the state of the device, ISO 3166 for countries and ISO 4217 for the currency. The concepts that are specific to Uzbek equipment accounting use local code systems with Uzbek, Russian and English designations: the three-level [medical equipment classification](CodeSystem-device-classification-cs.html) of 28.02.2025 and the [funding sources](ValueSet-funding-source-vs.html) together with the UZ Core financing source codes. A SNOMED CT device type can be sent next to the classification.
 
 A card links together: the [device](#recording-a-device-device) itself, the [department](#recording-the-department-location) where it is installed, and the [organization](#supporting-resources) that holds it on its balance.
 
@@ -26,8 +26,8 @@ Example: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-co
 
 | Information to record | Value set | Example code | Stored in |
 | :--- | :--- | :--- | :--- |
-| JihozMed inventory number (`inventory_number`) | [NamingSystem](NamingSystem-jihozmed-inventory-number-system.html) | type `device-identifier-type-cs#devid-0001-00001`, system `https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed`, value `10001922` | `identifier[jihozmed]` |
-| UzASBO inventory number (`inventory_number_uzasbo`) | [NamingSystem](NamingSystem-uzasbo-inventory-number-system.html) | type `device-identifier-type-cs#devid-0001-00002`, system `https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/uzasbo`, value `22122230006286` | `identifier[uzasbo]` |
+| JihozMed inventory number (`inventory_number`) | [NamingSystem](NamingSystem-jihozmed-inventory-number-system.html) | system `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed`, value `10001922` | `identifier` |
+| UzASBO inventory number (`inventory_number_uzasbo`) | [NamingSystem](NamingSystem-uzasbo-inventory-number-system.html) | system `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo`, value `22122230006286` | `identifier` |
 | Equipment name (`equipment_name`) | - | `Videokolonoskop` | `displayName` |
 | Name registered in UzASBO (`equipment_name_uzasbo`) | [DeviceNameTypeVS](https://dhp.uz/fhir/core/en/ValueSet-device-name-type-vs.html) | `Videokolonoskop VC-100`, type `user-friendly-name` | `name.value`, `name.type` |
 | Status of the card | [DeviceStatusVS](https://dhp.uz/fhir/core/en/ValueSet-device-status-vs.html) | `active` | `status` |
@@ -54,7 +54,7 @@ Example: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-co
 
 The JihozMed inventory number, status, classification and holding organization are always sent. The manufacture date is optional, because not every card in JihozMed has one. The UzASBO number, the name registered in UzASBO and the funding source are left out when the card has none.
 
-Inventory numbers are unique only within the organization that holds the device, so each identifier system carries that organization's tax ID (Soliq), here `200935935`, and the two identifiers are told apart by their type. The [profile page](StructureDefinition-jihozmed-device.html#identifier-slices) explains the slices.
+The JihozMed inventory number is the main identifier of the device and the UzASBO inventory number the second one; each has its own system, and the UzASBO number is left out when it is empty. The [profile page](StructureDefinition-jihozmed-device.html#identifier-slices) explains the slices.
 
 `type[jihozmedClassification]` carries the lowest classification level selected in JihozMed, usually the item (`meq-0003-*`). PET/CT scanners are recorded under `meq-0003-00082` (Positron emission tomography scanners).
 
