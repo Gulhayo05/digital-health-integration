@@ -3,24 +3,13 @@
 Extension: DeviceCountryOfOrigin
 Id: device-country-of-origin
 Title: "Device Country of Origin"
-Description: "Country where the device was manufactured."
+Description: "Country where the device was manufactured. The country of the manufacturer company goes in the UZ Core Device property manufacturerCountry and can differ from it."
 Context: Device
 * ^status = #draft
 * ^experimental = true
 * value[x] 1..1
 * value[x] only CodeableConcept
-* valueCodeableConcept from $iso-3166-2-vs (extensible)
-
-Extension: DeviceManufacturerCountry
-Id: device-manufacturer-country
-Title: "Device Manufacturer Country"
-Description: "Country where the device manufacturer is registered. It can differ from the country where the device was manufactured."
-Context: Device
-* ^status = #draft
-* ^experimental = true
-* value[x] 1..1
-* value[x] only CodeableConcept
-* valueCodeableConcept from $iso-3166-2-vs (extensible)
+* valueCodeableConcept from $iso-3166-2-vs (required)
 
 Extension: DeviceInstallationDate
 Id: device-installation-date
@@ -105,7 +94,8 @@ Context: Device
 * valueMoney.currency 1..1
 * valueMoney.currency = #UZS
 
-// Same extension as in the DMED warehouse integration (branch dmedprofiles), with Device added to its context.
+// Shared with the DMED warehouse integration (PR #214), which uses it on InventoryItem and SupplyRequest:
+// keep this one definition and remove the copy from that branch.
 Extension: FundingSourceExtension
 Id: funding-source
 Title: "Funding Source Extension"

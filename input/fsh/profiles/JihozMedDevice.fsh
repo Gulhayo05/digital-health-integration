@@ -1,3 +1,13 @@
+Invariant: jmdev-1
+Description: "The JihozMed inventory number system is scoped by the 9-digit tax ID of the holding organization."
+Severity: #error
+Expression: "system.matches('^https://dhp[.]uz/fhir/core/sid/prd/uz/device/[0-9]{9}/jihozmed$')"
+
+Invariant: jmdev-2
+Description: "The UzASBO inventory number system is scoped by the 9-digit tax ID of the holding organization."
+Severity: #error
+Expression: "system.matches('^https://dhp[.]uz/fhir/core/sid/prd/uz/device/[0-9]{9}/uzasbo$')"
+
 Profile: JihozMedDevice
 Parent: UZCoreDevice
 Id: jihozmed-device
@@ -8,23 +18,32 @@ Description: "Integration profile for medical equipment cards transferred from t
 * ^publisher = "DHP Integration"
 
 * identifier 1..*
+// Inventory numbers are unique only within the organization that holds the device, so each
+// system is scoped by that organization's tax ID (modelling guidelines 2.8) and the slices are
+// told apart by identifier type, not by a fixed system.
 * identifier ^slicing.discriminator.type = #value
-* identifier ^slicing.discriminator.path = "system"
+* identifier ^slicing.discriminator.path = "type"
 * identifier ^slicing.rules = #open
-* identifier ^slicing.description = "Inventory numbers of the device"
+* identifier ^slicing.description = "Inventory numbers of the device, scoped by the holding organization"
 * identifier contains
     jihozmed 1..1 MS and
     uzasbo 0..1 MS
 * identifier[jihozmed]
   * ^short = "JihozMed inventory number (inventory_number)"
-  * system 1..1
-  * system = $jihozmed-inventory-number
-  * value 1..1
+  * obeys jmdev-1
+  * type 1..1 MS
+  * type = DeviceIdentifierTypeCS#devid-0001-00001
+  * system 1..1 MS
+  * system ^short = "https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/jihozmed, with the holding organization's tax ID"
+  * value 1..1 MS
 * identifier[uzasbo]
   * ^short = "UzASBO inventory number (inventory_number_uzasbo); not sent when empty"
-  * system 1..1
-  * system = $uzasbo-inventory-number
-  * value 1..1
+  * obeys jmdev-2
+  * type 1..1 MS
+  * type = DeviceIdentifierTypeCS#devid-0001-00002
+  * system 1..1 MS
+  * system ^short = "https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/uzasbo, with the holding organization's tax ID"
+  * value 1..1 MS
 
 * displayName ^short = "Equipment name (equipment_name)"
 
@@ -53,12 +72,13 @@ Description: "Integration profile for medical equipment cards transferred from t
 
 * owner 1..1
 * owner ^short = "Organization that holds the device on its balance (organization)"
-* location ^short = "Department or unit where the device is installed"
+* location ^short = "Department where the device is installed (responsible_person_department), once JihozMed departments exist as Locations"
+
+* property[manufacturerCountry] ^short = "Country of the manufacturer company (manufacturer_country)"
 
 * extension contains
     DevicePhoto named devicePhoto 0..* and
     DeviceCountryOfOrigin named countryOfOrigin 0..1 MS and
-    DeviceManufacturerCountry named manufacturerCountry 0..1 MS and
     DeviceInstallationDate named installationDate 0..1 MS and
     DeviceWarrantyDate named warrantyDate 0..1 MS and
     DeviceContract named contractInfo 0..1 MS and
@@ -68,7 +88,6 @@ Description: "Integration profile for medical equipment cards transferred from t
     DeviceCreationDate named creationDate 0..1 MS
 * extension[devicePhoto] ^short = "Device photo (images)"
 * extension[countryOfOrigin] ^short = "Country of manufacture (manufacture_country)"
-* extension[manufacturerCountry] ^short = "Country of the manufacturer company (manufacturer_country)"
 * extension[installationDate] ^short = "Installation date (installation_date)"
 * extension[warrantyDate] ^short = "Warranty end date (warranty_period)"
 * extension[contractInfo] ^short = "Purchase contract (contract_number, contract_doc)"
@@ -81,14 +100,16 @@ Description: "Integration profile for medical equipment cards transferred from t
 Instance: example-jihozmed-device-colonoscope
 InstanceOf: JihozMedDevice
 Title: "Example JihozMed Device - Video Colonoscope"
-Description: "Example device card from JihozMed: a video colonoscope in operating condition, with its inventory numbers, classification, contract, invoice, price and funding source."
+Description: "Example device card from JihozMed: a video colonoscope bought in 2018 and in operating condition, with its inventory numbers, classification, contract, invoice, price and funding source."
 Usage: #example
 * language = #uz
 
+* identifier[jihozmed].system = "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/jihozmed"
 * identifier[jihozmed].value = "10001922"
+* identifier[uzasbo].system = "https://dhp.uz/fhir/core/sid/prd/uz/device/200935935/uzasbo"
 * identifier[uzasbo].value = "22122230006286"
 
-* displayName = "Video colonoscope"
+* displayName = "Videokolonoskop"
 * status = #active
 * availabilityStatus = $device-availability-status#available
 
@@ -98,28 +119,40 @@ Usage: #example
 * serialNumber = "AOP188527"
 * modelNumber = "VC-100"
 
-* name.value = "Video colonoscope"
+* name.value = "Videokolonoskop VC-100"
 * name.type = #user-friendly-name
 
 * type[jihozmedClassification] = $device-classification-cs#meq-0003-00006 "Kolonofibroskoplar"
-* type[jihozmedClassification].text = "Endoscopy devices - Colonofiberscopes"
+* type[jihozmedClassification].text = "Endoskopiya asboblari - Kolonofibroskoplar"
 * type[+] = $sct#469849008 "Flexible video colonoscope"
 
 * owner = Reference(Organization/example-organization)
-* location = Reference(Location/example-location-1)
+* location = Reference(Location/example-jihozmed-endoscopy-department)
+* property[manufacturerCountry].valueCodeableConcept = $iso-3166#LT
 
 * extension[devicePhoto].valueAttachment.contentType = #image/jpeg
 * extension[devicePhoto].valueAttachment.url = "https://example.org/jihozmed/images/10001922.jpg"
 * extension[countryOfOrigin].valueCodeableConcept = $iso-3166#LT
-* extension[manufacturerCountry].valueCodeableConcept = $iso-3166#LT
 * extension[installationDate].valueDateTime = "2018-05-10"
 * extension[warrantyDate].valueDateTime = "2023-01-01"
-* extension[contractInfo].extension[number].valueString = "CN-UZMED-2024-889"
+* extension[contractInfo].extension[number].valueString = "CN-UZMED-2018-889"
 * extension[contractInfo].extension[document].valueAttachment.contentType = #application/pdf
-* extension[contractInfo].extension[document].valueAttachment.url = "https://example.org/jihozmed/contracts/CN-UZMED-2024-889.pdf"
-* extension[invoiceInfo].extension[number].valueString = "INV-OLY-2024-001"
+* extension[contractInfo].extension[document].valueAttachment.url = "https://example.org/jihozmed/contracts/CN-UZMED-2018-889.pdf"
+* extension[invoiceInfo].extension[number].valueString = "INV-VTM-2018-001"
 * extension[invoiceInfo].extension[document].valueAttachment.contentType = #application/pdf
-* extension[invoiceInfo].extension[document].valueAttachment.url = "https://example.org/jihozmed/invoices/INV-OLY-2024-001.pdf"
+* extension[invoiceInfo].extension[document].valueAttachment.url = "https://example.org/jihozmed/invoices/INV-VTM-2018-001.pdf"
 * extension[price].valueMoney.value = 7431127
 * extension[fundingSource].valueCodeableConcept = $financing-source-cs#fnncl-0001-00012 "Grant"
 * extension[creationDate].valueDateTime = "2024-03-01T10:15:00+05:00"
+
+
+Instance: example-jihozmed-endoscopy-department
+InstanceOf: UZCoreLocation
+Title: "Example Location - Endoscopy Department"
+Description: "Endoscopy department of the organization that holds the example JihozMed device; JihozMed names it in responsible_person_department."
+Usage: #example
+* language = #uz
+* status = #active
+* mode = #instance
+* name = "Endoskopiya bo'limi"
+* managingOrganization = Reference(Organization/example-organization)

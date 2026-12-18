@@ -1,7 +1,7 @@
 CodeSystem: FundingSourceCS
 Id: funding-source-cs
 Title: "Funding source"
-Description: "Sources of funds used to finance the acquisition of medical supplies and products, used in the DMED Sklad integration"
+Description: "Sources of funds used to finance the acquisition of medical supplies and products, used in the DMED warehouse and JihozMed integrations"
 * insert OriginalCodeSystemDraft(funding-source-cs)
 * ^language = #uz
 

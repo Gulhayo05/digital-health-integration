@@ -487,12 +487,13 @@ Usage: #definition
 * publisher = "Uzinfocom"
 * responsible = "Ministry of Health of the Republic of Uzbekistan"
 * date = "2026-11-20"
-* description = "Inventory number that the JihozMed medical equipment accounting system assigns to each device card."
+* description = "Inventory number that the JihozMed medical equipment accounting system assigns to each device card. The number is unique only within the organization that holds the device, so the system is scoped by that organization's tax ID (Soliq): https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/jihozmed"
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
 * usage = "Used in Device.identifier[jihozmed] of the JihozMed Device profile"
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $jihozmed-inventory-number
 * uniqueId[=].preferred = true
+* uniqueId[=].comment = "URI pattern placeholder: 000000000 stands for the tax ID of the organization that holds the device. Replace it with the actual tax ID: https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/jihozmed"
 
 Instance: uzasbo-inventory-number-system
 InstanceOf: NamingSystem
@@ -505,9 +506,10 @@ Usage: #definition
 * publisher = "Uzinfocom"
 * responsible = "Ministry of Health of the Republic of Uzbekistan"
 * date = "2026-11-20"
-* description = "Inventory number under which a device is registered in the UzASBO accounting system."
+* description = "Inventory number under which a device is registered in the UzASBO accounting system. The number is unique only within the organization that holds the device, so the system is scoped by that organization's tax ID (Soliq): https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/uzasbo"
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
 * usage = "Used in Device.identifier[uzasbo] of the JihozMed Device profile"
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $uzasbo-inventory-number
 * uniqueId[=].preferred = true
+* uniqueId[=].comment = "URI pattern placeholder: 000000000 stands for the tax ID of the organization that holds the device. Replace it with the actual tax ID: https://dhp.uz/fhir/core/sid/prd/uz/device/{soliq-id}/uzasbo"
