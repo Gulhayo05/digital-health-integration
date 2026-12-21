@@ -13359,13 +13359,907 @@
           "valueCode": "meq-0002-00174"
         }
       ]
+    },
+    {
+      "code": "meq-0001-00019",
+      "display": "Kosmetologik uskunalar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Косметологическое оборудование"
+        },
+        {
+          "language": "en",
+          "value": "Cosmetology equipment"
+        }
+      ]
+    },
+    {
+      "code": "meq-0002-00175",
+      "display": "Tana parvarishi, epilyatsiya va figura korreksiyasi uchun apparatlar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты для коррекции фигуры, эпиляции и ухода за телом"
+        },
+        {
+          "language": "en",
+          "value": "Devices for body contouring, hair removal and body care"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0001-00019"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00482",
+      "display": "Pedikyur apparati",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппарат для педикюра"
+        },
+        {
+          "language": "en",
+          "value": "Pedicure devices"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00175"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00483",
+      "display": "Lazer epilyatsiya apparatlari",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты для лазерной эпиляции"
+        },
+        {
+          "language": "en",
+          "value": "Laser hair removal devices"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00175"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00484",
+      "display": "Kavitatsiya apparatlari",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты кавитации"
+        },
+        {
+          "language": "en",
+          "value": "Cavitation devices"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00175"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00485",
+      "display": "Kriolipoliz apparatlari",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты криолиполиза"
+        },
+        {
+          "language": "en",
+          "value": "Cryolipolysis devices"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00175"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00486",
+      "display": "Vakuum-rolli massajyorlar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Вакуумно-роликовые массажёры"
+        },
+        {
+          "language": "en",
+          "value": "Vacuum roller massagers"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00175"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00487",
+      "display": "Vibroplatformalar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Виброплатформы"
+        },
+        {
+          "language": "en",
+          "value": "Vibration platforms"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00175"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00488",
+      "display": "Infraqizil kapsulalar va krovatlar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Инфракрасные капсулы и кровати"
+        },
+        {
+          "language": "en",
+          "value": "Infrared capsules and beds"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00175"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00489",
+      "display": "Kriodestruktor",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Криодеструктор"
+        },
+        {
+          "language": "en",
+          "value": "Cryodestruction devices"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00175"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00490",
+      "display": "Miostimulyatorlar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Миостимуляторы"
+        },
+        {
+          "language": "en",
+          "value": "Muscle stimulators"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00175"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00491",
+      "display": "Bugʻli bochkalar (SPA)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Паровые бочки (SPA)"
+        },
+        {
+          "language": "en",
+          "value": "Steam barrels (SPA)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00175"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00492",
+      "display": "Pressoterapiya",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Прессотерапия"
+        },
+        {
+          "language": "en",
+          "value": "Pressotherapy"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00175"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00493",
+      "display": "Fotoepilyatorlar (IPL, E-light)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Фотоэпиляторы (IPL, E-light)"
+        },
+        {
+          "language": "en",
+          "value": "Photoepilators (IPL, E-light)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00175"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00494",
+      "display": "Elektroepilyatorlar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Электроэпиляторы"
+        },
+        {
+          "language": "en",
+          "value": "Electroepilators"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00175"
+        }
+      ]
+    },
+    {
+      "code": "meq-0002-00176",
+      "display": "Estetik tuzatish va yoshartirish uchun apparatlar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты для эстетической коррекции и омоложения"
+        },
+        {
+          "language": "en",
+          "value": "Devices for aesthetic correction and rejuvenation"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0001-00019"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00495",
+      "display": "IPL-apparatlar (fotoyoshartirish)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "IPL-аппараты (фотоомоложение)"
+        },
+        {
+          "language": "en",
+          "value": "IPL devices (photorejuvenation)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00496",
+      "display": "Aleksandrit lazer",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Александритовый лазер"
+        },
+        {
+          "language": "en",
+          "value": "Alexandrite laser"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00497",
+      "display": "Inyeksiyasiz mezoterapiya apparatlari (elektroporatsiya va boshqalar)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты безыгольной мезотерапии (электропорация и др.)"
+        },
+        {
+          "language": "en",
+          "value": "Needle-free mesotherapy devices (electroporation and others)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00498",
+      "display": "Karboksiterapiya apparatlari (CO₂)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты для карбокситерапии (CO₂)"
+        },
+        {
+          "language": "en",
+          "value": "Carboxytherapy devices (CO₂)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00499",
+      "display": "Kislorod terapiyasi apparatlari (OxyJet)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты для кислородной терапии (OxyJet)"
+        },
+        {
+          "language": "en",
+          "value": "Oxygen therapy devices (OxyJet)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00500",
+      "display": "Fraksion lazerli yoshartirish apparatlari",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты для фракционного лазерного омоложения"
+        },
+        {
+          "language": "en",
+          "value": "Fractional laser rejuvenation devices"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00501",
+      "display": "Vakuum-rolli apparatlar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Вакуумно-роликовые аппараты"
+        },
+        {
+          "language": "en",
+          "value": "Vacuum roller devices"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00502",
+      "display": "Diod dermatologik lazer tizimi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Диодная дерматологическая лазерная система"
+        },
+        {
+          "language": "en",
+          "value": "Diode dermatological laser system"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00503",
+      "display": "Kombinatsiyalangan lazer apparati",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Комбинированный лазерный аппарат"
+        },
+        {
+          "language": "en",
+          "value": "Combined laser device"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00504",
+      "display": "Lazer tizimi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Лазерная система"
+        },
+        {
+          "language": "en",
+          "value": "Laser system"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00505",
+      "display": "Tomirlar, pigmentatsiya, akne uchun lazerlar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Лазеры для сосудов, пигментации, акне"
+        },
+        {
+          "language": "en",
+          "value": "Lasers for vascular lesions, pigmentation and acne"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00506",
+      "display": "Mezo-inyektorlar va mezopistoletlar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Мезоинжекторы и мезопистолеты"
+        },
+        {
+          "language": "en",
+          "value": "Mesoinjectors and mesotherapy guns"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00507",
+      "display": "Mikrotok terapiyasi",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Микротоковая терапия"
+        },
+        {
+          "language": "en",
+          "value": "Microcurrent therapy"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00508",
+      "display": "Koʻp funksiyali lazerli IPL platforma",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Многофункциональная лазерная IPL платформа"
+        },
+        {
+          "language": "en",
+          "value": "Multifunctional laser and IPL platform"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00509",
+      "display": "Radiochastotali apparatlar (RF-lifting)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Радиочастотные аппараты (RF-лифтинг)"
+        },
+        {
+          "language": "en",
+          "value": "Radiofrequency devices (RF lifting)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00510",
+      "display": "CO₂ fraksion lazer",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "CO₂ фракционный лазер"
+        },
+        {
+          "language": "en",
+          "value": "CO₂ fractional laser"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00511",
+      "display": "SMAS-lifting uchun ultratovush apparatlari (HIFU)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Ультразвуковые аппараты для SMAS-лифтинга (HIFU)"
+        },
+        {
+          "language": "en",
+          "value": "Ultrasound devices for SMAS lifting (HIFU)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00176"
+        }
+      ]
+    },
+    {
+      "code": "meq-0002-00177",
+      "display": "Teri va sochlarga tashxis qoʻyish hamda parvarish qilish uchun apparatlar va tizimlar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты и системы для диагностики и ухода за кожей и волосами"
+        },
+        {
+          "language": "en",
+          "value": "Devices and systems for skin and hair diagnostics and care"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0001-00019"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00512",
+      "display": "Yuzni tahlil qilish uchun 3D-kameralar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "3D-камеры для анализа лица"
+        },
+        {
+          "language": "en",
+          "value": "3D cameras for facial analysis"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00177"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00513",
+      "display": "Gidropiling apparatlari (Hydrafacial)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты для гидропилинга (Hydrafacial)"
+        },
+        {
+          "language": "en",
+          "value": "Hydropeeling devices (Hydrafacial)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00177"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00514",
+      "display": "LED-niqoblar va LED-panellar (fototerapiya)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "LED-маски и LED-панели (фототерапия)"
+        },
+        {
+          "language": "en",
+          "value": "LED masks and LED panels (phototherapy)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00177"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00515",
+      "display": "Teri analizatorlari (namlik, yogʻlik, elastiklik va h.k.)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Анализаторы кожи (влажность, жирность, эластичность и т.д.)"
+        },
+        {
+          "language": "en",
+          "value": "Skin analyzers (moisture, oiliness, elasticity, etc.)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00177"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00516",
+      "display": "Gaz-suyuqlik pilingi apparatlari (Jet Peel)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты для газожидкостного пилинга (Jet Peel)"
+        },
+        {
+          "language": "en",
+          "value": "Gas-liquid peeling devices (Jet Peel)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00177"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00517",
+      "display": "Mikrodermabraziya apparatlari",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты для микродермабразии"
+        },
+        {
+          "language": "en",
+          "value": "Microdermabrasion devices"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00177"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00518",
+      "display": "Ultratovushli tozalash apparatlari",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Аппараты для ультразвуковой чистки"
+        },
+        {
+          "language": "en",
+          "value": "Ultrasonic cleansing devices"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00177"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00519",
+      "display": "Vaporizatorlar (teri bugʻlash apparatlari)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Вапоризаторы (аппараты для распаривания кожи)"
+        },
+        {
+          "language": "en",
+          "value": "Vaporizers (facial steamers)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00177"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00520",
+      "display": "Videodermatoskoplar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Видеодерматоскопы"
+        },
+        {
+          "language": "en",
+          "value": "Video dermatoscopes"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00177"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00521",
+      "display": "Kosmetologik kombaynlar",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Косметологические комбайны"
+        },
+        {
+          "language": "en",
+          "value": "Multifunctional cosmetology units"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00177"
+        }
+      ]
+    },
+    {
+      "code": "meq-0003-00522",
+      "display": "Trixoskoplar (bosh terisi va sochni tahlil qilish)",
+      "designation": [
+        {
+          "language": "ru",
+          "value": "Трихоскопы (анализ кожи головы и волос)"
+        },
+        {
+          "language": "en",
+          "value": "Trichoscopes (scalp and hair analysis)"
+        }
+      ],
+      "property": [
+        {
+          "code": "parent",
+          "valueCode": "meq-0002-00177"
+        }
+      ]
     }
   ],
   "caseSensitive": true,
   "hierarchyMeaning": "grouped-by",
   "language": "uz",
   "experimental": true,
-  "count": 673,
+  "count": 718,
   "property": [
     {
       "code": "parent",

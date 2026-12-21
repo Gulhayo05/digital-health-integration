@@ -4,7 +4,7 @@ Title: "Medical equipment classification"
 Description: "Three-level classification of medical equipment (classification, section, item) used in the JihozMed system. Source: classification of medical equipment of 28.02.2025."
 * insert OriginalCodeSystemDraft(device-classification-cs)
 * ^hierarchyMeaning = #grouped-by
-* ^count = 673
+* ^count = 718
 
 * ^property[0].code = #parent
 * ^property[=].uri = "http://hl7.org/fhir/concept-properties#parent"
@@ -5376,3 +5376,361 @@ Description: "Three-level classification of medical equipment (classification, s
   * ^property[0].code = #parent
   * ^property[=].valueCode = #meq-0002-00174
 
+// ===== meq-0001-00019 =====
+* #meq-0001-00019 "Kosmetologik uskunalar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Косметологическое оборудование"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Cosmetology equipment"
+
+* #meq-0002-00175 "Tana parvarishi, epilyatsiya va figura korreksiyasi uchun apparatlar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты для коррекции фигуры, эпиляции и ухода за телом"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Devices for body contouring, hair removal and body care"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0001-00019
+
+* #meq-0003-00482 "Pedikyur apparati"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппарат для педикюра"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Pedicure devices"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00175
+
+* #meq-0003-00483 "Lazer epilyatsiya apparatlari"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты для лазерной эпиляции"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Laser hair removal devices"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00175
+
+* #meq-0003-00484 "Kavitatsiya apparatlari"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты кавитации"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Cavitation devices"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00175
+
+* #meq-0003-00485 "Kriolipoliz apparatlari"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты криолиполиза"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Cryolipolysis devices"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00175
+
+* #meq-0003-00486 "Vakuum-rolli massajyorlar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Вакуумно-роликовые массажёры"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Vacuum roller massagers"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00175
+
+* #meq-0003-00487 "Vibroplatformalar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Виброплатформы"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Vibration platforms"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00175
+
+* #meq-0003-00488 "Infraqizil kapsulalar va krovatlar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Инфракрасные капсулы и кровати"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Infrared capsules and beds"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00175
+
+* #meq-0003-00489 "Kriodestruktor"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Криодеструктор"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Cryodestruction devices"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00175
+
+* #meq-0003-00490 "Miostimulyatorlar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Миостимуляторы"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Muscle stimulators"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00175
+
+* #meq-0003-00491 "Bugʻli bochkalar (SPA)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Паровые бочки (SPA)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Steam barrels (SPA)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00175
+
+* #meq-0003-00492 "Pressoterapiya"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Прессотерапия"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Pressotherapy"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00175
+
+* #meq-0003-00493 "Fotoepilyatorlar (IPL, E-light)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Фотоэпиляторы (IPL, E-light)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Photoepilators (IPL, E-light)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00175
+
+* #meq-0003-00494 "Elektroepilyatorlar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Электроэпиляторы"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Electroepilators"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00175
+
+* #meq-0002-00176 "Estetik tuzatish va yoshartirish uchun apparatlar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты для эстетической коррекции и омоложения"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Devices for aesthetic correction and rejuvenation"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0001-00019
+
+* #meq-0003-00495 "IPL-apparatlar (fotoyoshartirish)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "IPL-аппараты (фотоомоложение)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "IPL devices (photorejuvenation)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00496 "Aleksandrit lazer"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Александритовый лазер"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Alexandrite laser"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00497 "Inyeksiyasiz mezoterapiya apparatlari (elektroporatsiya va boshqalar)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты безыгольной мезотерапии (электропорация и др.)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Needle-free mesotherapy devices (electroporation and others)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00498 "Karboksiterapiya apparatlari (CO₂)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты для карбокситерапии (CO₂)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Carboxytherapy devices (CO₂)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00499 "Kislorod terapiyasi apparatlari (OxyJet)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты для кислородной терапии (OxyJet)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Oxygen therapy devices (OxyJet)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00500 "Fraksion lazerli yoshartirish apparatlari"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты для фракционного лазерного омоложения"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Fractional laser rejuvenation devices"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00501 "Vakuum-rolli apparatlar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Вакуумно-роликовые аппараты"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Vacuum roller devices"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00502 "Diod dermatologik lazer tizimi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Диодная дерматологическая лазерная система"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Diode dermatological laser system"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00503 "Kombinatsiyalangan lazer apparati"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Комбинированный лазерный аппарат"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Combined laser device"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00504 "Lazer tizimi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Лазерная система"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Laser system"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00505 "Tomirlar, pigmentatsiya, akne uchun lazerlar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Лазеры для сосудов, пигментации, акне"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Lasers for vascular lesions, pigmentation and acne"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00506 "Mezo-inyektorlar va mezopistoletlar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Мезоинжекторы и мезопистолеты"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Mesoinjectors and mesotherapy guns"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00507 "Mikrotok terapiyasi"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Микротоковая терапия"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Microcurrent therapy"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00508 "Koʻp funksiyali lazerli IPL platforma"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Многофункциональная лазерная IPL платформа"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Multifunctional laser and IPL platform"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00509 "Radiochastotali apparatlar (RF-lifting)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Радиочастотные аппараты (RF-лифтинг)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Radiofrequency devices (RF lifting)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00510 "CO₂ fraksion lazer"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "CO₂ фракционный лазер"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "CO₂ fractional laser"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0003-00511 "SMAS-lifting uchun ultratovush apparatlari (HIFU)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Ультразвуковые аппараты для SMAS-лифтинга (HIFU)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Ultrasound devices for SMAS lifting (HIFU)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00176
+
+* #meq-0002-00177 "Teri va sochlarga tashxis qoʻyish hamda parvarish qilish uchun apparatlar va tizimlar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты и системы для диагностики и ухода за кожей и волосами"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Devices and systems for skin and hair diagnostics and care"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0001-00019
+
+* #meq-0003-00512 "Yuzni tahlil qilish uchun 3D-kameralar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "3D-камеры для анализа лица"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "3D cameras for facial analysis"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00177
+
+* #meq-0003-00513 "Gidropiling apparatlari (Hydrafacial)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты для гидропилинга (Hydrafacial)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Hydropeeling devices (Hydrafacial)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00177
+
+* #meq-0003-00514 "LED-niqoblar va LED-panellar (fototerapiya)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "LED-маски и LED-панели (фототерапия)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "LED masks and LED panels (phototherapy)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00177
+
+* #meq-0003-00515 "Teri analizatorlari (namlik, yogʻlik, elastiklik va h.k.)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Анализаторы кожи (влажность, жирность, эластичность и т.д.)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Skin analyzers (moisture, oiliness, elasticity, etc.)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00177
+
+* #meq-0003-00516 "Gaz-suyuqlik pilingi apparatlari (Jet Peel)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты для газожидкостного пилинга (Jet Peel)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Gas-liquid peeling devices (Jet Peel)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00177
+
+* #meq-0003-00517 "Mikrodermabraziya apparatlari"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты для микродермабразии"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Microdermabrasion devices"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00177
+
+* #meq-0003-00518 "Ultratovushli tozalash apparatlari"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Аппараты для ультразвуковой чистки"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Ultrasonic cleansing devices"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00177
+
+* #meq-0003-00519 "Vaporizatorlar (teri bugʻlash apparatlari)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Вапоризаторы (аппараты для распаривания кожи)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Vaporizers (facial steamers)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00177
+
+* #meq-0003-00520 "Videodermatoskoplar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Видеодерматоскопы"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Video dermatoscopes"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00177
+
+* #meq-0003-00521 "Kosmetologik kombaynlar"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Косметологические комбайны"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Multifunctional cosmetology units"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00177
+
+* #meq-0003-00522 "Trixoskoplar (bosh terisi va sochni tahlil qilish)"
+  * ^designation[0].language = #ru
+  * ^designation[=].value = "Трихоскопы (анализ кожи головы и волос)"
+  * ^designation[+].language = #en
+  * ^designation[=].value = "Trichoscopes (scalp and hair analysis)"
+  * ^property[0].code = #parent
+  * ^property[=].valueCode = #meq-0002-00177
