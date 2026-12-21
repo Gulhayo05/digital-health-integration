@@ -1,6 +1,6 @@
 > **Машинный перевод, требуется проверка человеком.** Эта страница автоматически переведена с английского языка с помощью искусственного интеллекта и пока не проверена редактором. При любых расхождениях приоритет имеет оригинальная англоязычная версия.
 
-JihozMed Device передаёт одну карточку медицинского оборудования из системы учёта оборудования JihozMed в компонент Supplies DHP, на основе [UZ Core Device](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-device.html). Карточка называет оборудование, классифицирует его, указывает, на балансе какой организации оно числится и какое отделение его использует, и описывает, как оно было приобретено. Она ссылается на организацию-балансодержателя ([Organization](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-organization.html)) в `owner` и на отделение ([Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html)) в `location`. Как каждое поле JihozMed сопоставляется с профилем, показано на странице [JihozMed](jihozmed.html).
+Medical Equipment Device передаёт одну карточку медицинского оборудования из системы учёта оборудования JihozMed в компонент Supplies DHP, на основе [UZ Core Device](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-device.html). Карточка называет оборудование, классифицирует его, указывает, на балансе какой организации оно числится и какое отделение его использует, и описывает, как оно было приобретено. Она ссылается на организацию-балансодержателя ([Organization](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-organization.html)) в `owner` и на отделение ([Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html)) в `location`. Как каждое поле JihozMed сопоставляется с профилем, показано на странице [Medical Equipment](medical-equipment.html).
 
 Оборудование - справочная сущность: прежде чем создавать его, найдите его по постоянному UUID карточки JihozMed (`doc_id`) (см. [Поиск существующего Device](#finding)) и обновите найденную карточку, а не создавайте вторую. UUID не меняется при изменении инвентарного номера.
 
@@ -8,11 +8,11 @@ JihozMed Device передаёт одну карточку медицинско�
 
 Элементы ниже должны присутствовать всегда (обязательные) или поддерживаться, когда данные есть ([Must Support](https://dhp.uz/fhir/core/ru/must-support.html)) - не все они обязательны, но ваша система должна заполнять каждый элемент Must Support, когда у неё есть данные, и обрабатывать его при получении. Это краткое описание для чтения человеком; точные кардинальности, типы и привязки к терминологиям приведены в [формальных представлениях](#profile) ниже.
 
-#### Каждый JihozMed Device обязан содержать
+#### Каждый Medical Equipment Device обязан содержать
 
 Каждое оборудование имеет UUID карточки JihozMed (`doc_id`) и инвентарный номер JihozMed, каждый со своей системой, статус, ровно один код [классификации медицинского оборудования](CodeSystem-device-classification-cs.html) JihozMed в `type` и организацию, на балансе которой оно числится, в `owner`. У базового Device R5 собственных обязательных элементов нет.
 
-#### Каждый JihozMed Device должен поддерживать
+#### Каждый Medical Equipment Device должен поддерживать
 
 - инвентарный номер UzASBO;
 - наименование оборудования и наименование, зарегистрированное в UzASBO;
@@ -49,7 +49,7 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
 
 ### Построение JSON шаг за шагом
 
-Полный эталонный экземпляр - [пример видеоколоноскопа](Device-example-jihozmed-device-colonoscope.html).
+Полный эталонный экземпляр - [пример видеоколоноскопа](Device-example-medical-equipment-device-colonoscope.html).
 
 #### Минимальное оборудование
 
@@ -58,7 +58,7 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
 ```json
 {
   "resourceType": "Device",
-  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
+  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/medical-equipment-device"] },
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
@@ -96,7 +96,7 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
 ```json
 {
   "resourceType": "Device",
-  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
+  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/medical-equipment-device"] },
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
@@ -144,7 +144,7 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
 ```json
 {
   "resourceType": "Device",
-  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
+  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/medical-equipment-device"] },
   "extension": [ {
     "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-country-of-origin",
     "valueCodeableConcept": { "coding": [ { "system": "urn:iso:std:iso:3166", "code": "LT" } ] }
@@ -189,6 +189,6 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
 }
 ```
 
-Цена всегда указывается в узбекских сумах (`UZS`), нулевое значение допустимо. Фото, дата окончания гарантии, счёт-фактура и дата создания карточки передаются так же; все они показаны в [примере](Device-example-jihozmed-device-colonoscope.html).
+Цена всегда указывается в узбекских сумах (`UZS`), нулевое значение допустимо. Фото, дата окончания гарантии, счёт-фактура и дата создания карточки передаются так же; все они показаны в [примере](Device-example-medical-equipment-device-colonoscope.html).
 
 См. [Быстрый старт](#quick-start).

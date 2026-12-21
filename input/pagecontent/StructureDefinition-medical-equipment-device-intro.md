@@ -1,4 +1,4 @@
-JihozMed Device carries one medical equipment card from the JihozMed equipment accounting system to the DHP Supplies component, based on [UZ Core Device](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-device.html). The card names the device, classifies it, says which organization holds it on its balance and which department uses it, and records how it was bought. It references the holding [Organization](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-organization.html) in `owner` and the department [Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html) in `location`. See [JihozMed](jihozmed.html) for how each JihozMed field maps onto it.
+Medical Equipment Device carries one medical equipment card from the JihozMed equipment accounting system to the DHP Supplies component, based on [UZ Core Device](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-device.html). The card names the device, classifies it, says which organization holds it on its balance and which department uses it, and records how it was bought. It references the holding [Organization](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-organization.html) in `owner` and the department [Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html) in `location`. See [Medical Equipment](medical-equipment.html) for how each JihozMed field maps onto it.
 
 A device is a reference entity: before creating one, search for it by its permanent JihozMed card UUID (`doc_id`) (see [Finding an existing Device](#finding)) and update the card you find instead of creating a second one. The UUID does not change when the inventory number changes.
 
@@ -6,11 +6,11 @@ A device is a reference entity: before creating one, search for it by its perman
 
 The elements below must always be present (mandatory) or must be supported when the data is available ([Must Support](https://dhp.uz/fhir/core/en/must-support.html)) - not all are required, but your system must populate each Must Support element when it has the data and process it on receipt. This is the human-readable summary; the [formal views](#profile) below give the exact cardinalities, types, and terminology bindings.
 
-#### Each JihozMed Device Must Have
+#### Each Medical Equipment Device Must Have
 
 Each device has its JihozMed card UUID (`doc_id`) and JihozMed inventory number, each with its own system, a status, exactly one code from the JihozMed [medical equipment classification](CodeSystem-device-classification-cs.html) in `type`, and the organization that holds it on its balance in `owner`. The base R5 Device has no required elements of its own.
 
-#### Each JihozMed Device Must Support
+#### Each Medical Equipment Device Must Support
 
 - the UzASBO inventory number;
 - the equipment name, and the name registered in UzASBO;
@@ -47,7 +47,7 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
 
 ### Building the JSON, step by step
 
-The complete reference instance is the [video colonoscope example](Device-example-jihozmed-device-colonoscope.html).
+The complete reference instance is the [video colonoscope example](Device-example-medical-equipment-device-colonoscope.html).
 
 #### The smallest device
 
@@ -56,7 +56,7 @@ The profile requires the JihozMed card UUID, JihozMed inventory number, `status`
 ```json
 {
   "resourceType": "Device",
-  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
+  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/medical-equipment-device"] },
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
@@ -94,7 +94,7 @@ Add the UzASBO number, the names, the availability status, the manufacturer data
 ```json
 {
   "resourceType": "Device",
-  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
+  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/medical-equipment-device"] },
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
@@ -142,7 +142,7 @@ The remaining JihozMed fields go in this guide's extensions. The contract and in
 ```json
 {
   "resourceType": "Device",
-  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
+  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/medical-equipment-device"] },
   "extension": [ {
     "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-country-of-origin",
     "valueCodeableConcept": { "coding": [ { "system": "urn:iso:std:iso:3166", "code": "LT" } ] }
@@ -187,6 +187,6 @@ The remaining JihozMed fields go in this guide's extensions. The contract and in
 }
 ```
 
-The price is always in Uzbek soum (`UZS`), and zero is allowed. The photo, warranty end date, invoice and card creation date follow the same pattern; the [example](Device-example-jihozmed-device-colonoscope.html) shows all of them.
+The price is always in Uzbek soum (`UZS`), and zero is allowed. The photo, warranty end date, invoice and card creation date follow the same pattern; the [example](Device-example-medical-equipment-device-colonoscope.html) shows all of them.
 
 See [Quick Start](#quick-start).

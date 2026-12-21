@@ -16,15 +16,15 @@ JihozMed - система учёта медицинского оборудова
 
 Карточка связывает: само [оборудование](#recording-a-device-device), [отделение](#recording-the-department-location), в котором оно установлено, и [организацию](#supporting-resources), на балансе которой оно числится.
 
-<div>{% include jihozmed-model-ru.svg %}</div><br clear="all"/>
+<div>{% include medical-equipment-model-ru.svg %}</div><br clear="all"/>
 
 ### Учёт оборудования (Device) {#recording-a-device-device}
 
 Сама карточка оборудования. Один Device представляет одну физическую единицу оборудования, пока она числится на балансе организации; JihozMed обновляет его при изменении карточки.
 
-Профиль: [JihozMedDevice](StructureDefinition-jihozmed-device.html)
+Профиль: [MedicalEquipmentDevice](StructureDefinition-medical-equipment-device.html)
 
-Пример: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-colonoscope.html)
+Пример: [example-medical-equipment-device-colonoscope](Device-example-medical-equipment-device-colonoscope.html)
 
 | Записываемая информация | Справочник | Пример кода | Где хранится |
 | :--- | :--- | :--- | :--- |
@@ -35,7 +35,7 @@ JihozMed - система учёта медицинского оборудова
 | Наименование в UzASBO (`equipment_name_uzasbo`) | [DeviceNameTypeVS](https://dhp.uz/fhir/core/ru/ValueSet-device-name-type-vs.html) | `Videokolonoskop VC-100`, тип `user-friendly-name` | `name.value`, `name.type` |
 | Статус карточки | [DeviceStatusVS](https://dhp.uz/fhir/core/ru/ValueSet-device-status-vs.html) | `active` | `status` |
 | Состояние оборудования | [DeviceAvailabilityStatusVS](https://dhp.uz/fhir/core/ru/ValueSet-device-availability-status-vs.html) | `device-availability-status#available` | `availabilityStatus` |
-| Классификация (`classification_id`, `section_id`, `paragraph_id`) | [DeviceClassificationVS](ValueSet-device-classification-vs.html) | `device-classification-cs#meq-0003-00006` (Колонофиброскопы) | `type[jihozmedClassification]` |
+| Классификация (`classification_id`, `section_id`, `paragraph_id`) | [DeviceClassificationVS](ValueSet-device-classification-vs.html) | `device-classification-cs#meq-0003-00006` (Колонофиброскопы) | `type[classification]` |
 | Тип оборудования | [DeviceTypeVS](https://dhp.uz/fhir/core/ru/ValueSet-device-type-vs.html) | `SNOMED CT#469849008` (Flexible video colonoscope) | `type` |
 | Производитель (`manufacturer`) | - | `UAB VILTECHMEDA` | `manufacturer` |
 | Дата производства (`manufacture_date`) | - | `2018-01-01` | `manufactureDate` |
@@ -57,15 +57,15 @@ JihozMed - система учёта медицинского оборудова
 
 UUID карточки JihozMed и её инвентарный номер, статус, классификация и организация-балансодержатель передаются всегда. Дата производства необязательна, потому что она есть не у каждой карточки в JihozMed. Номер UzASBO, наименование в UzASBO и источник финансирования не передаются, если у карточки их нет.
 
-UUID карточки JihozMed (`doc_id`) - постоянный ключ для поиска и обновления Device при изменении инвентарного номера. Инвентарный номер JihozMed остаётся отдельным идентификатором; инвентарный номер UzASBO также передаётся при наличии, у каждого своя система. Пустой номер UzASBO не передаётся. Срезы описаны на [странице профиля](StructureDefinition-jihozmed-device.html#identifier-slices).
+UUID карточки JihozMed (`doc_id`) - постоянный ключ для поиска и обновления Device при изменении инвентарного номера. Инвентарный номер JihozMed остаётся отдельным идентификатором; инвентарный номер UzASBO также передаётся при наличии, у каждого своя система. Пустой номер UzASBO не передаётся. Срезы описаны на [странице профиля](StructureDefinition-medical-equipment-device.html#identifier-slices).
 
-`type[jihozmedClassification]` содержит самый нижний уровень классификации, выбранный в JihozMed, обычно позицию (`meq-0003-*`). ПЭТ/КТ учитываются под кодом `meq-0003-00082` (Позитронно-эмиссионные томографы (ПЭТ)).
+`type[classification]` содержит самый нижний уровень классификации, выбранный в JihozMed, обычно позицию (`meq-0003-*`). ПЭТ/КТ учитываются под кодом `meq-0003-00082` (Позитронно-эмиссионные томографы (ПЭТ)).
 
 В JihozMed есть два неисправных состояния: "Носоз (таъмир-талаб)" (требует ремонта) и "Носоз ёки яроқсиз" (неисправно или непригодно). Оба передаются как `damaged` в `availabilityStatus`; формулировка JihozMed передаётся в `availabilityStatus.text`.
 
 JihozMed переводит свои значения источника финансирования в коды [FundingSourceVS](ValueSet-funding-source-vs.html) перед отправкой: коды источников финансирования UZ Core, где подходящий есть, и локальные коды [источников финансирования](CodeSystem-funding-source-cs.html) для источников, которых нет в UZ Core.
 
-JSON шаг за шагом строится на [странице профиля](StructureDefinition-jihozmed-device.html).
+JSON шаг за шагом строится на [странице профиля](StructureDefinition-medical-equipment-device.html).
 
 ### Учёт отделения (Location) {#recording-the-department-location}
 
@@ -73,7 +73,7 @@ JSON шаг за шагом строится на [странице профил
 
 Профиль: [UZCoreLocation](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html)
 
-Пример: [example-jihozmed-endoscopy-department](Location-example-jihozmed-endoscopy-department.html)
+Пример: [example-medical-equipment-endoscopy-department](Location-example-medical-equipment-endoscopy-department.html)
 
 | Записываемая информация | Справочник | Пример кода | Где хранится |
 | :--- | :--- | :--- | :--- |

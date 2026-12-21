@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-JihozMed Device [UZ Core Device](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-device.html) asosida bitta tibbiy uskuna kartasini JihozMed uskunalar hisobi tizimidan DHP ning Supplies komponentiga uzatadi. Karta uskunani nomlaydi, tasniflaydi, u qaysi tashkilot balansida turishi va qaysi bo'lim undan foydalanishini ko'rsatadi hamda u qanday sotib olinganini qayd etadi. U `owner` da balansda saqlovchi [Organization](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-organization.html) ga va `location` da bo'lim [Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html) iga havola qiladi. JihozMed ning har bir maydoni unga qanday moslanishi [JihozMed](jihozmed.html) sahifasida ko'rsatilgan.
+Medical Equipment Device [UZ Core Device](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-device.html) asosida bitta tibbiy uskuna kartasini JihozMed uskunalar hisobi tizimidan DHP ning Supplies komponentiga uzatadi. Karta uskunani nomlaydi, tasniflaydi, u qaysi tashkilot balansida turishi va qaysi bo'lim undan foydalanishini ko'rsatadi hamda u qanday sotib olinganini qayd etadi. U `owner` da balansda saqlovchi [Organization](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-organization.html) ga va `location` da bo'lim [Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html) iga havola qiladi. JihozMed ning har bir maydoni unga qanday moslanishi [Medical Equipment](medical-equipment.html) sahifasida ko'rsatilgan.
 
 Uskuna ma'lumotnoma obyektidir: uni yaratishdan oldin JihozMed karta UUIDsi (`doc_id`) bo'yicha qidiring ([Mavjud Device ni topish](#finding) ga qarang) va ikkinchisini yaratish o'rniga topilgan kartani yangilang. UUID inventar raqami o'zgarganda ham o'zgarmaydi.
 
@@ -8,11 +8,11 @@ Uskuna ma'lumotnoma obyektidir: uni yaratishdan oldin JihozMed karta UUIDsi (`do
 
 Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'lganda qo'llab-quvvatlanishi kerak ([Must Support](https://dhp.uz/fhir/core/uz/must-support.html)) - hammasi ham talab qilinmaydi, lekin sizning tizimingiz ma'lumotga ega bo'lganda har bir Must Support elementini to'ldirishi va qabul qilishda uni qayta ishlashi kerak. Bu inson o'qiy oladigan qisqacha bayon; quyidagi [rasmiy ko'rinishlar](#profile) aniq kardinalliklar, turlar va terminologiya bog'lanishlarini beradi.
 
-#### Har bir JihozMed Device quyidagilarga ega bo'lishi shart
+#### Har bir Medical Equipment Device quyidagilarga ega bo'lishi shart
 
 Har bir uskunada JihozMed karta UUIDsi (`doc_id`) va JihozMed inventar raqami, har biri o'z tizimi bilan, holat, `type` da JihozMed [tibbiy uskunalar tasnifi](CodeSystem-device-classification-cs.html) dan aynan bitta kod va `owner` da uni balansida saqlovchi tashkilot bo'ladi. Bazaviy R5 Device ning o'zida majburiy elementlar yo'q.
 
-#### Har bir JihozMed Device quyidagilarni qo'llab-quvvatlashi shart
+#### Har bir Medical Equipment Device quyidagilarni qo'llab-quvvatlashi shart
 
 - UzASBO inventar raqami;
 - uskuna nomi va UzASBO da ro'yxatga olingan nomi;
@@ -49,7 +49,7 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
 
 ### JSON ni bosqichma-bosqich qurish
 
-To'liq namunaviy nusxa - [videokolonoskop namunasi](Device-example-jihozmed-device-colonoscope.html).
+To'liq namunaviy nusxa - [videokolonoskop namunasi](Device-example-medical-equipment-device-colonoscope.html).
 
 #### Eng kichik uskuna
 
@@ -58,7 +58,7 @@ Profil JihozMed karta UUIDsi, JihozMed inventar raqami, `status`, bitta tasnif k
 ```json
 {
   "resourceType": "Device",
-  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
+  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/medical-equipment-device"] },
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
@@ -96,7 +96,7 @@ UzASBO raqami, nomlar, yaroqlilik holati, ishlab chiqaruvchi ma'lumotlari, bo'li
 ```json
 {
   "resourceType": "Device",
-  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
+  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/medical-equipment-device"] },
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
@@ -144,7 +144,7 @@ Qolgan JihozMed maydonlari ushbu qo'llanmaning kengaytmalarida uzatiladi. Shartn
 ```json
 {
   "resourceType": "Device",
-  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device"] },
+  "meta": { "profile": ["https://dhp.uz/fhir/integrations/StructureDefinition/medical-equipment-device"] },
   "extension": [ {
     "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-country-of-origin",
     "valueCodeableConcept": { "coding": [ { "system": "urn:iso:std:iso:3166", "code": "LT" } ] }
@@ -189,6 +189,6 @@ Qolgan JihozMed maydonlari ushbu qo'llanmaning kengaytmalarida uzatiladi. Shartn
 }
 ```
 
-Narx har doim o'zbek so'mida (`UZS`) ko'rsatiladi, nol qiymatga ruxsat beriladi. Fotosurat, kafolat tugash sanasi, hisob-faktura va karta yaratilgan sana xuddi shunday uzatiladi; ularning barchasi [namunada](Device-example-jihozmed-device-colonoscope.html) ko'rsatilgan.
+Narx har doim o'zbek so'mida (`UZS`) ko'rsatiladi, nol qiymatga ruxsat beriladi. Fotosurat, kafolat tugash sanasi, hisob-faktura va karta yaratilgan sana xuddi shunday uzatiladi; ularning barchasi [namunada](Device-example-medical-equipment-device-colonoscope.html) ko'rsatilgan.
 
 [Tezkor boshlash](#quick-start) ga qarang.

@@ -489,7 +489,7 @@ Usage: #definition
 * date = "2026-11-20"
 * description = "Inventory number that the JihozMed medical equipment accounting system assigns to each device card."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used in Device.identifier[jihozmed] of the JihozMed Device profile"
+* usage = "Used in Device.identifier[jihozmed] of the Medical Equipment Device profile"
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $jihozmed-inventory-number
 * uniqueId[=].preferred = true
@@ -507,7 +507,7 @@ Usage: #definition
 * date = "2026-12-18"
 * description = "UUID that the JihozMed medical equipment accounting system assigns to each device card. It does not change when the inventory number changes."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used in Device.identifier[jihozmedUuid] of the JihozMed Device profile"
+* usage = "Used in Device.identifier[jihozmedUuid] of the Medical Equipment Device profile"
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $jihozmed-card-uuid
 * uniqueId[=].preferred = true
@@ -525,7 +525,7 @@ Usage: #definition
 * date = "2026-11-20"
 * description = "Inventory number under which a device is registered in the UzASBO accounting system."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used in Device.identifier[uzasbo] of the JihozMed Device profile"
+* usage = "Used in Device.identifier[uzasbo] of the Medical Equipment Device profile"
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $uzasbo-inventory-number
 * uniqueId[=].preferred = true

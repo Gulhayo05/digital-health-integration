@@ -29,7 +29,7 @@ POST [base]/Device
 {
   "resourceType": "Device",
   "meta": {
-    "profile": [ "https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device" ]
+    "profile": [ "https://dhp.uz/fhir/integrations/StructureDefinition/medical-equipment-device" ]
   },
   "identifier": [
     {
@@ -63,7 +63,7 @@ Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStat
 
 ### Aloqador materiallar
 
-- [JihozMed](jihozmed.html)
+- [Medical Equipment](medical-equipment.html)
 - [UZ Core Device](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-device.html)
 - [Tibbiy uskunalar tasnifi](ValueSet-device-classification-vs.html) &middot; [Moliyalashtirish manbalari](ValueSet-funding-source-vs.html)
 - [Must Support](https://dhp.uz/fhir/core/uz/must-support.html) &middot; [Umumiy ko'rsatmalar](https://dhp.uz/fhir/core/uz/general-guidance.html)

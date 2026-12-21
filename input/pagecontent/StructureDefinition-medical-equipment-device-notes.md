@@ -27,7 +27,7 @@ POST [base]/Device
 {
   "resourceType": "Device",
   "meta": {
-    "profile": [ "https://dhp.uz/fhir/integrations/StructureDefinition/jihozmed-device" ]
+    "profile": [ "https://dhp.uz/fhir/integrations/StructureDefinition/medical-equipment-device" ]
   },
   "identifier": [
     {
@@ -61,7 +61,7 @@ See the [CapabilityStatement](https://dhp.uz/fhir/core/en/CapabilityStatement-DH
 
 ### Related
 
-- [JihozMed](jihozmed.html)
+- [Medical Equipment](medical-equipment.html)
 - [UZ Core Device](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-device.html)
 - [Medical equipment classification](ValueSet-device-classification-vs.html) &middot; [Funding source](ValueSet-funding-source-vs.html)
 - [Must Support](https://dhp.uz/fhir/core/en/must-support.html) &middot; [General guidance](https://dhp.uz/fhir/core/en/general-guidance.html)

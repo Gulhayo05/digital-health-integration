@@ -14,15 +14,15 @@ Where a standard concept exists it is used directly: HL7 [`device-status`](https
 
 A card links together: the [device](#recording-a-device-device) itself, the [department](#recording-the-department-location) where it is installed, and the [organization](#supporting-resources) that holds it on its balance.
 
-<div>{% include jihozmed-model-en.svg %}</div><br clear="all"/>
+<div>{% include medical-equipment-model-en.svg %}</div><br clear="all"/>
 
 ### Recording a device (Device) {#recording-a-device-device}
 
 The equipment card itself. One Device represents one physical device for as long as it is on an organization's balance; JihozMed updates it when the card changes.
 
-Profile: [JihozMedDevice](StructureDefinition-jihozmed-device.html)
+Profile: [MedicalEquipmentDevice](StructureDefinition-medical-equipment-device.html)
 
-Example: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-colonoscope.html)
+Example: [example-medical-equipment-device-colonoscope](Device-example-medical-equipment-device-colonoscope.html)
 
 | Information to record | Value set | Example code | Stored in |
 | :--- | :--- | :--- | :--- |
@@ -33,7 +33,7 @@ Example: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-co
 | Name registered in UzASBO (`equipment_name_uzasbo`) | [DeviceNameTypeVS](https://dhp.uz/fhir/core/en/ValueSet-device-name-type-vs.html) | `Videokolonoskop VC-100`, type `user-friendly-name` | `name.value`, `name.type` |
 | Status of the card | [DeviceStatusVS](https://dhp.uz/fhir/core/en/ValueSet-device-status-vs.html) | `active` | `status` |
 | Condition of the device | [DeviceAvailabilityStatusVS](https://dhp.uz/fhir/core/en/ValueSet-device-availability-status-vs.html) | `device-availability-status#available` | `availabilityStatus` |
-| Classification (`classification_id`, `section_id`, `paragraph_id`) | [DeviceClassificationVS](ValueSet-device-classification-vs.html) | `device-classification-cs#meq-0003-00006` (Kolonofibroskoplar) | `type[jihozmedClassification]` |
+| Classification (`classification_id`, `section_id`, `paragraph_id`) | [DeviceClassificationVS](ValueSet-device-classification-vs.html) | `device-classification-cs#meq-0003-00006` (Kolonofibroskoplar) | `type[classification]` |
 | Device type | [DeviceTypeVS](https://dhp.uz/fhir/core/en/ValueSet-device-type-vs.html) | `SNOMED CT#469849008` (Flexible video colonoscope) | `type` |
 | Manufacturer (`manufacturer`) | - | `UAB VILTECHMEDA` | `manufacturer` |
 | Manufacture date (`manufacture_date`) | - | `2018-01-01` | `manufactureDate` |
@@ -55,15 +55,15 @@ Example: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-co
 
 The JihozMed card UUID and inventory number, status, classification and holding organization are always sent. The manufacture date is optional, because not every card in JihozMed has one. The UzASBO number, the name registered in UzASBO and the funding source are left out when the card has none.
 
-The JihozMed card UUID (`doc_id`) is the permanent key for finding and updating a Device when the inventory number changes. The JihozMed inventory number remains a separate identifier, and the UzASBO inventory number is included when available; each uses its own system. Leave out the UzASBO number when it is empty. The [profile page](StructureDefinition-jihozmed-device.html#identifier-slices) explains the slices.
+The JihozMed card UUID (`doc_id`) is the permanent key for finding and updating a Device when the inventory number changes. The JihozMed inventory number remains a separate identifier, and the UzASBO inventory number is included when available; each uses its own system. Leave out the UzASBO number when it is empty. The [profile page](StructureDefinition-medical-equipment-device.html#identifier-slices) explains the slices.
 
-`type[jihozmedClassification]` carries the lowest classification level selected in JihozMed, usually the item (`meq-0003-*`). PET/CT scanners are recorded under `meq-0003-00082` (Positron emission tomography scanners).
+`type[classification]` carries the lowest classification level selected in JihozMed, usually the item (`meq-0003-*`). PET/CT scanners are recorded under `meq-0003-00082` (Positron emission tomography scanners).
 
 JihozMed has two faulty states, "needs repair" (Носоз (таъмир-талаб)) and "faulty or unusable" (Носоз ёки яроқсиз). Both are sent as `damaged` in `availabilityStatus`; the JihozMed wording goes in `availabilityStatus.text`.
 
 JihozMed converts its own funding source values to codes from [FundingSourceVS](ValueSet-funding-source-vs.html) before sending: the UZ Core financing source codes where one fits, and the local [funding source](CodeSystem-funding-source-cs.html) codes for the sources UZ Core does not have.
 
-The [profile page](StructureDefinition-jihozmed-device.html) builds the JSON step by step.
+The [profile page](StructureDefinition-medical-equipment-device.html) builds the JSON step by step.
 
 ### Recording the department (Location) {#recording-the-department-location}
 
@@ -71,7 +71,7 @@ The department that uses the device is a Location referenced from the device's `
 
 Profile: [UZCoreLocation](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html)
 
-Example: [example-jihozmed-endoscopy-department](Location-example-jihozmed-endoscopy-department.html)
+Example: [example-medical-equipment-endoscopy-department](Location-example-medical-equipment-endoscopy-department.html)
 
 | Information to record | Value set | Example code | Stored in |
 | :--- | :--- | :--- | :--- |

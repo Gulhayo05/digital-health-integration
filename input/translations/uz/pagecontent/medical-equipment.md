@@ -16,15 +16,15 @@ Standart tushuncha mavjud bo'lsa, u to'g'ridan-to'g'ri ishlatiladi: uskuna holat
 
 Karta quyidagilarni bog'laydi: [uskuna](#recording-a-device-device)ning o'zi, u o'rnatilgan [bo'lim](#recording-the-department-location) va uni balansida saqlovchi [tashkilot](#supporting-resources).
 
-<div>{% include jihozmed-model-uz.svg %}</div><br clear="all"/>
+<div>{% include medical-equipment-model-uz.svg %}</div><br clear="all"/>
 
 ### Uskunani qayd etish (Device) {#recording-a-device-device}
 
 Uskuna kartasining o'zi. Bitta Device tashkilot balansida turgan vaqt davomida bitta jismoniy uskunani ifodalaydi; karta o'zgarganda JihozMed uni yangilaydi.
 
-Profil: [JihozMedDevice](StructureDefinition-jihozmed-device.html)
+Profil: [MedicalEquipmentDevice](StructureDefinition-medical-equipment-device.html)
 
-Misol: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-colonoscope.html)
+Misol: [example-medical-equipment-device-colonoscope](Device-example-medical-equipment-device-colonoscope.html)
 
 | Qayd etiladigan ma'lumot | Ma'lumotnoma | Misol kodi | Qayerda saqlanadi |
 | :--- | :--- | :--- | :--- |
@@ -35,7 +35,7 @@ Misol: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-colo
 | UzASBO da ro'yxatga olingan nom (`equipment_name_uzasbo`) | [DeviceNameTypeVS](https://dhp.uz/fhir/core/uz/ValueSet-device-name-type-vs.html) | `Videokolonoskop VC-100`, tur `user-friendly-name` | `name.value`, `name.type` |
 | Karta holati | [DeviceStatusVS](https://dhp.uz/fhir/core/uz/ValueSet-device-status-vs.html) | `active` | `status` |
 | Uskuna holati | [DeviceAvailabilityStatusVS](https://dhp.uz/fhir/core/uz/ValueSet-device-availability-status-vs.html) | `device-availability-status#available` | `availabilityStatus` |
-| Tasnif (`classification_id`, `section_id`, `paragraph_id`) | [DeviceClassificationVS](ValueSet-device-classification-vs.html) | `device-classification-cs#meq-0003-00006` (Kolonofibroskoplar) | `type[jihozmedClassification]` |
+| Tasnif (`classification_id`, `section_id`, `paragraph_id`) | [DeviceClassificationVS](ValueSet-device-classification-vs.html) | `device-classification-cs#meq-0003-00006` (Kolonofibroskoplar) | `type[classification]` |
 | Uskuna turi | [DeviceTypeVS](https://dhp.uz/fhir/core/uz/ValueSet-device-type-vs.html) | `SNOMED CT#469849008` (Flexible video colonoscope) | `type` |
 | Ishlab chiqaruvchi (`manufacturer`) | - | `UAB VILTECHMEDA` | `manufacturer` |
 | Ishlab chiqarilgan sana (`manufacture_date`) | - | `2018-01-01` | `manufactureDate` |
@@ -57,15 +57,15 @@ Misol: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-colo
 
 JihozMed karta UUIDsi va inventar raqami, holat, tasnif hamda balansda saqlovchi tashkilot har doim yuboriladi. Ishlab chiqarilgan sana ixtiyoriy, chunki u JihozMed dagi har bir kartada mavjud emas. Kartada UzASBO raqami, UzASBO dagi nom va moliyalashtirish manbasi bo'lmasa, ular yuborilmaydi.
 
-JihozMed karta UUIDsi (`doc_id`) inventar raqami o'zgarganda Device ni topish va yangilash uchun doimiy kalitdir. JihozMed inventar raqami alohida identifikator bo'lib qoladi; UzASBO inventar raqami mavjud bo'lsa, u ham o'z tizimi bilan yuboriladi. Bo'sh UzASBO raqami yuborilmaydi. Kesimlar [profil sahifasida](StructureDefinition-jihozmed-device.html#identifier-slices) tushuntirilgan.
+JihozMed karta UUIDsi (`doc_id`) inventar raqami o'zgarganda Device ni topish va yangilash uchun doimiy kalitdir. JihozMed inventar raqami alohida identifikator bo'lib qoladi; UzASBO inventar raqami mavjud bo'lsa, u ham o'z tizimi bilan yuboriladi. Bo'sh UzASBO raqami yuborilmaydi. Kesimlar [profil sahifasida](StructureDefinition-medical-equipment-device.html#identifier-slices) tushuntirilgan.
 
-`type[jihozmedClassification]` JihozMed da tanlangan eng quyi tasnif darajasini, odatda bandni (`meq-0003-*`) o'z ichiga oladi. PET/KT apparatlari `meq-0003-00082` (Pozitron-emission tomograflar (PET)) kodi ostida hisobga olinadi.
+`type[classification]` JihozMed da tanlangan eng quyi tasnif darajasini, odatda bandni (`meq-0003-*`) o'z ichiga oladi. PET/KT apparatlari `meq-0003-00082` (Pozitron-emission tomograflar (PET)) kodi ostida hisobga olinadi.
 
 JihozMed da ikkita nosoz holat bor: "Nosoz (ta'mir-talab)" va "Nosoz yoki yaroqsiz". Ikkalasi ham `availabilityStatus` da `damaged` sifatida yuboriladi; JihozMed dagi matn `availabilityStatus.text` da uzatiladi.
 
 JihozMed o'zining moliyalashtirish manbasi qiymatlarini yuborishdan oldin [FundingSourceVS](ValueSet-funding-source-vs.html) kodlariga o'tkazadi: mos kod bo'lsa UZ Core moliyalashtirish manbalari kodlariga, UZ Core da yo'q manbalar uchun esa lokal [moliyalashtirish manbalari](CodeSystem-funding-source-cs.html) kodlariga.
 
-JSON [profil sahifasida](StructureDefinition-jihozmed-device.html) bosqichma-bosqich quriladi.
+JSON [profil sahifasida](StructureDefinition-medical-equipment-device.html) bosqichma-bosqich quriladi.
 
 ### Bo'limni qayd etish (Location) {#recording-the-department-location}
 
@@ -73,7 +73,7 @@ Uskunadan foydalanadigan bo'lim uskunaning `location` i havola qiladigan Locatio
 
 Profil: [UZCoreLocation](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html)
 
-Misol: [example-jihozmed-endoscopy-department](Location-example-jihozmed-endoscopy-department.html)
+Misol: [example-medical-equipment-endoscopy-department](Location-example-medical-equipment-endoscopy-department.html)
 
 | Qayd etiladigan ma'lumot | Ma'lumotnoma | Misol kodi | Qayerda saqlanadi |
 | :--- | :--- | :--- | :--- |

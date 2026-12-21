@@ -1,7 +1,7 @@
-Profile: JihozMedDevice
+Profile: MedicalEquipmentDevice
 Parent: UZCoreDevice
-Id: jihozmed-device
-Title: "JihozMed Device"
+Id: medical-equipment-device
+Title: "Medical Equipment Device"
 Description: "Integration profile for medical equipment cards transferred from the JihozMed system to the DHP Supplies component."
 * ^status = #draft
 * ^experimental = true
@@ -45,9 +45,9 @@ Description: "Integration profile for medical equipment cards transferred from t
 * name ^short = "Equipment name registered in UzASBO (equipment_name_uzasbo)"
 * name.type = #user-friendly-name
 
-* type contains jihozmedClassification 1..1 MS
-* type[jihozmedClassification] from DeviceClassificationVS (required)
-* type[jihozmedClassification]
+* type contains classification 1..1 MS
+* type[classification] from DeviceClassificationVS (required)
+* type[classification]
   * ^short = "Lowest selected classification level, usually the item (classification_id / section_id / paragraph_id)"
   * coding 1..1 MS
   * coding.system 1..1 MS
@@ -81,9 +81,9 @@ Description: "Integration profile for medical equipment cards transferred from t
 * extension[creationDate] ^short = "Date the card was created in JihozMed (created_at)"
 
 
-Instance: example-jihozmed-device-colonoscope
-InstanceOf: JihozMedDevice
-Title: "Example JihozMed Device - Video Colonoscope"
+Instance: example-medical-equipment-device-colonoscope
+InstanceOf: MedicalEquipmentDevice
+Title: "Example Medical Equipment Device - Video Colonoscope"
 Description: "Example device card from JihozMed: a video colonoscope bought in 2018 and in operating condition, with its inventory numbers, classification, contract, invoice, price and funding source."
 Usage: #example
 * language = #uz
@@ -108,12 +108,12 @@ Usage: #example
 * name.value = "Videokolonoskop VC-100"
 * name.type = #user-friendly-name
 
-* type[jihozmedClassification] = $device-classification-cs#meq-0003-00006 "Kolonofibroskoplar"
-* type[jihozmedClassification].text = "Endoskopiya asboblari - Kolonofibroskoplar"
+* type[classification] = $device-classification-cs#meq-0003-00006 "Kolonofibroskoplar"
+* type[classification].text = "Endoskopiya asboblari - Kolonofibroskoplar"
 * type[+] = $sct#469849008 "Flexible video colonoscope"
 
 * owner = Reference(Organization/example-organization)
-* location = Reference(Location/example-jihozmed-endoscopy-department)
+* location = Reference(Location/example-medical-equipment-endoscopy-department)
 * property[manufacturerCountry].valueCodeableConcept = $iso-3166#LT
 
 * extension[devicePhoto].valueAttachment.contentType = #image/jpeg
@@ -132,7 +132,7 @@ Usage: #example
 * extension[creationDate].valueDateTime = "2024-03-01T10:15:00+05:00"
 
 
-Instance: example-jihozmed-endoscopy-department
+Instance: example-medical-equipment-endoscopy-department
 InstanceOf: UZCoreLocation
 Title: "Example Location - Endoscopy Department"
 Description: "Endoscopy department of the organization that holds the example JihozMed device; JihozMed names it in responsible_person_department."
