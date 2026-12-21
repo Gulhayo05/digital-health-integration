@@ -4,7 +4,7 @@
 .col-12 th, .col-12 td { overflow-wrap: anywhere; word-break: break-word; vertical-align: top; }
 </style>
 
-This page documents how a medical equipment card (карточка оборудования) from the JihozMed system is represented as FHIR resources.
+This page documents how medical equipment records from the JihozMed system are represented as FHIR resources. JihozMed keeps one accounting record, called a card (карточка оборудования), for each physical piece of equipment, and each card becomes one Device.
 
 ### Overview {#overview}
 

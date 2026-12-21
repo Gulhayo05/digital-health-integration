@@ -6,7 +6,7 @@
 
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-Ushbu sahifa JihozMed tizimidagi tibbiy uskuna kartasi FHIR resurslari sifatida qanday ifodalanishini tavsiflaydi.
+Ushbu sahifa JihozMed tizimidagi tibbiy uskunalar hisobi yozuvlari FHIR resurslari sifatida qanday ifodalanishini tavsiflaydi. JihozMed har bir jismoniy uskuna uchun bitta hisob yozuvini, ya'ni uskuna kartasini yuritadi va har bir karta bitta Device resursiga aylanadi.
 
 ### Umumiy ma'lumot {#overview}
 
