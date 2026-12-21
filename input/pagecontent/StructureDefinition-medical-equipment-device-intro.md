@@ -137,7 +137,7 @@ JihozMed has two faulty states, "needs repair" and "faulty or unusable". Both ar
 
 #### Adding the purchase data
 
-The remaining JihozMed fields go in this guide's extensions. The contract and invoice are complex extensions with a `number` and an optional `document`; the funding source takes a code from the [funding source](ValueSet-funding-source-vs.html) value set, which includes the UZ Core financing source codes. JihozMed converts its own funding source values to these codes before sending, and leaves the extension out when the card has none:
+The remaining JihozMed fields go in this guide's extensions. The contract and invoice are complex extensions with a `number` and an optional `document`; the funding source takes a code from the [funding source](ValueSet-acquisition-funding-source-vs.html) value set, which includes the UZ Core financing source codes. JihozMed converts its own funding source values to these codes before sending, and leaves the extension out when the card has none:
 
 ```json
 {

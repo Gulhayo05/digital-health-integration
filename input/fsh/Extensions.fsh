@@ -105,7 +105,7 @@ Context: InventoryItem, SupplyRequest, Device
 * ^experimental = true
 * value[x] 1..1 MS
 * value[x] only CodeableConcept
-* valueCodeableConcept from FundingSourceVS (required)
+* valueCodeableConcept from AcquisitionFundingSourceVS (required)
 
 Extension: AdmissionOrigin
 Id: admission-origin

@@ -65,5 +65,5 @@ Qo'llab-quvvatlanadigan qidiruv parametrlarining to'liq ro'yxati [CapabilityStat
 
 - [Medical Equipment](medical-equipment.html)
 - [UZ Core Device](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-device.html)
-- [Tibbiy uskunalar tasnifi](ValueSet-device-classification-vs.html) &middot; [Moliyalashtirish manbalari](ValueSet-funding-source-vs.html)
+- [Tibbiy uskunalar tasnifi](ValueSet-device-classification-vs.html) &middot; [Moliyalashtirish manbalari](ValueSet-acquisition-funding-source-vs.html)
 - [Must Support](https://dhp.uz/fhir/core/uz/must-support.html) &middot; [Umumiy ko'rsatmalar](https://dhp.uz/fhir/core/uz/general-guidance.html)

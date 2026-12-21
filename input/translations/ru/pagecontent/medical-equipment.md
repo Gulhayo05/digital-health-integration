@@ -12,7 +12,7 @@
 
 JihozMed - система учёта медицинского оборудования Министерства здравоохранения. Каждая карточка описывает одну единицу оборудования, числящуюся у медицинской организации: её инвентарные номера, наименование, классификацию, производителя, состояние, отделение, которое её использует, и то, как она была приобретена. JihozMed передаёт каждую карточку в компонент Supplies DHP как Device, соответствующий профилю по ссылке ниже, а в остальном - профилям [UZ Core](https://dhp.uz/fhir/core/ru/artifacts.html).
 
-Там, где есть стандартное понятие, оно используется напрямую: HL7 [`device-status`](https://dhp.uz/fhir/core/ru/ValueSet-device-status-vs.html) и [`device-availability-status`](https://dhp.uz/fhir/core/ru/ValueSet-device-availability-status-vs.html) для состояния оборудования, ISO 3166 для стран и ISO 4217 для валюты. Понятия, специфичные для учёта оборудования в Узбекистане, используют локальные кодовые системы с узбекскими, русскими и английскими обозначениями: трёхуровневую [классификацию медицинского оборудования](CodeSystem-device-classification-cs.html) от 28.02.2025 и [источники финансирования](ValueSet-funding-source-vs.html) вместе с кодами источников финансирования UZ Core. Рядом с классификацией можно передать тип оборудования SNOMED CT.
+Там, где есть стандартное понятие, оно используется напрямую: HL7 [`device-status`](https://dhp.uz/fhir/core/ru/ValueSet-device-status-vs.html) и [`device-availability-status`](https://dhp.uz/fhir/core/ru/ValueSet-device-availability-status-vs.html) для состояния оборудования, ISO 3166 для стран и ISO 4217 для валюты. Понятия, специфичные для учёта оборудования в Узбекистане, используют локальные кодовые системы с узбекскими, русскими и английскими обозначениями: трёхуровневую [классификацию медицинского оборудования](CodeSystem-device-classification-cs.html) от 28.02.2025 и [источники финансирования](ValueSet-acquisition-funding-source-vs.html) вместе с кодами источников финансирования UZ Core. Рядом с классификацией можно передать тип оборудования SNOMED CT.
 
 Карточка связывает: само [оборудование](#recording-a-device-device), [отделение](#recording-the-department-location), в котором оно установлено, и [организацию](#supporting-resources), на балансе которой оно числится.
 
@@ -52,7 +52,7 @@ JihozMed - система учёта медицинского оборудова
 | Договор закупки (`contract_number`, `contract_doc`) | - | номер `CN-UZMED-2018-889`, файл PDF | `extension[contractInfo]` |
 | Счёт-фактура (`invoice`, `invoice_doc`) | - | номер `INV-VTM-2018-001`, файл PDF | `extension[invoiceInfo]` |
 | Цена (`equipment_price`) | - | `7431127` UZS | `extension[price]` |
-| Источник финансирования (`funding_source`) | [FundingSourceVS](ValueSet-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00012` (Грант) | `extension[fundingSource]` |
+| Источник финансирования (`funding_source`) | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00012` (Грант) | `extension[fundingSource]` |
 | Дата создания карточки (`created_at`) | - | `2024-03-01T10:15:00+05:00` | `extension[creationDate]` |
 
 UUID карточки JihozMed и её инвентарный номер, статус, классификация и организация-балансодержатель передаются всегда. Дата производства необязательна, потому что она есть не у каждой карточки в JihozMed. Номер UzASBO, наименование в UzASBO и источник финансирования не передаются, если у карточки их нет.
@@ -63,7 +63,7 @@ UUID карточки JihozMed (`doc_id`) - постоянный ключ для
 
 В JihozMed есть два неисправных состояния: "Носоз (таъмир-талаб)" (требует ремонта) и "Носоз ёки яроқсиз" (неисправно или непригодно). Оба передаются как `damaged` в `availabilityStatus`; формулировка JihozMed передаётся в `availabilityStatus.text`.
 
-JihozMed переводит свои значения источника финансирования в коды [FundingSourceVS](ValueSet-funding-source-vs.html) перед отправкой: коды источников финансирования UZ Core, где подходящий есть, и локальные коды [источников финансирования](CodeSystem-funding-source-cs.html) для источников, которых нет в UZ Core.
+JihozMed переводит свои значения источника финансирования в коды [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) перед отправкой: коды источников финансирования UZ Core, где подходящий есть, и локальные коды [источников финансирования](CodeSystem-acquisition-funding-source-cs.html) для источников, которых нет в UZ Core.
 
 JSON шаг за шагом строится на [странице профиля](StructureDefinition-medical-equipment-device.html).
 

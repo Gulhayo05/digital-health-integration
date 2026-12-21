@@ -12,7 +12,7 @@ Ushbu sahifa JihozMed tizimidagi tibbiy uskunalar hisobi yozuvlari FHIR resursla
 
 JihozMed - Sog'liqni saqlash vazirligining tibbiy uskunalar hisobi tizimi. Har bir karta tibbiyot tashkiloti balansidagi bitta uskunani tavsiflaydi: uning inventar raqamlari, nomi, tasnifi, ishlab chiqaruvchisi, holati, undan foydalanadigan bo'lim va u qanday sotib olingani. JihozMed har bir kartani DHP ning Supplies komponentiga quyida havola qilingan profilga, qolgan qismida esa [UZ Core](https://dhp.uz/fhir/core/uz/artifacts.html) profillariga mos Device sifatida yuboradi.
 
-Standart tushuncha mavjud bo'lsa, u to'g'ridan-to'g'ri ishlatiladi: uskuna holati uchun HL7 [`device-status`](https://dhp.uz/fhir/core/uz/ValueSet-device-status-vs.html) va [`device-availability-status`](https://dhp.uz/fhir/core/uz/ValueSet-device-availability-status-vs.html), mamlakatlar uchun ISO 3166 va valyuta uchun ISO 4217. O'zbekistondagi uskunalar hisobiga xos tushunchalar o'zbek, rus va ingliz tillaridagi nomlari bilan lokal kod tizimlaridan foydalanadi: 28.02.2025 dagi uch darajali [tibbiy uskunalar tasnifi](CodeSystem-device-classification-cs.html) va UZ Core moliyalashtirish manbalari kodlari bilan birga [moliyalashtirish manbalari](ValueSet-funding-source-vs.html). Tasnif yonida SNOMED CT uskuna turini yuborish mumkin.
+Standart tushuncha mavjud bo'lsa, u to'g'ridan-to'g'ri ishlatiladi: uskuna holati uchun HL7 [`device-status`](https://dhp.uz/fhir/core/uz/ValueSet-device-status-vs.html) va [`device-availability-status`](https://dhp.uz/fhir/core/uz/ValueSet-device-availability-status-vs.html), mamlakatlar uchun ISO 3166 va valyuta uchun ISO 4217. O'zbekistondagi uskunalar hisobiga xos tushunchalar o'zbek, rus va ingliz tillaridagi nomlari bilan lokal kod tizimlaridan foydalanadi: 28.02.2025 dagi uch darajali [tibbiy uskunalar tasnifi](CodeSystem-device-classification-cs.html) va UZ Core moliyalashtirish manbalari kodlari bilan birga [moliyalashtirish manbalari](ValueSet-acquisition-funding-source-vs.html). Tasnif yonida SNOMED CT uskuna turini yuborish mumkin.
 
 Karta quyidagilarni bog'laydi: [uskuna](#recording-a-device-device)ning o'zi, u o'rnatilgan [bo'lim](#recording-the-department-location) va uni balansida saqlovchi [tashkilot](#supporting-resources).
 
@@ -52,7 +52,7 @@ Misol: [example-medical-equipment-device-colonoscope](Device-example-medical-equ
 | Xarid shartnomasi (`contract_number`, `contract_doc`) | - | raqam `CN-UZMED-2018-889`, PDF fayl | `extension[contractInfo]` |
 | Hisob-faktura (`invoice`, `invoice_doc`) | - | raqam `INV-VTM-2018-001`, PDF fayl | `extension[invoiceInfo]` |
 | Narx (`equipment_price`) | - | `7431127` UZS | `extension[price]` |
-| Moliyalashtirish manbasi (`funding_source`) | [FundingSourceVS](ValueSet-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00012` (Grant) | `extension[fundingSource]` |
+| Moliyalashtirish manbasi (`funding_source`) | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00012` (Grant) | `extension[fundingSource]` |
 | Karta yaratilgan sana (`created_at`) | - | `2024-03-01T10:15:00+05:00` | `extension[creationDate]` |
 
 JihozMed karta UUIDsi va inventar raqami, holat, tasnif hamda balansda saqlovchi tashkilot har doim yuboriladi. Ishlab chiqarilgan sana ixtiyoriy, chunki u JihozMed dagi har bir kartada mavjud emas. Kartada UzASBO raqami, UzASBO dagi nom va moliyalashtirish manbasi bo'lmasa, ular yuborilmaydi.
@@ -63,7 +63,7 @@ JihozMed karta UUIDsi (`doc_id`) inventar raqami o'zgarganda Device ni topish va
 
 JihozMed da ikkita nosoz holat bor: "Nosoz (ta'mir-talab)" va "Nosoz yoki yaroqsiz". Ikkalasi ham `availabilityStatus` da `damaged` sifatida yuboriladi; JihozMed dagi matn `availabilityStatus.text` da uzatiladi.
 
-JihozMed o'zining moliyalashtirish manbasi qiymatlarini yuborishdan oldin [FundingSourceVS](ValueSet-funding-source-vs.html) kodlariga o'tkazadi: mos kod bo'lsa UZ Core moliyalashtirish manbalari kodlariga, UZ Core da yo'q manbalar uchun esa lokal [moliyalashtirish manbalari](CodeSystem-funding-source-cs.html) kodlariga.
+JihozMed o'zining moliyalashtirish manbasi qiymatlarini yuborishdan oldin [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) kodlariga o'tkazadi: mos kod bo'lsa UZ Core moliyalashtirish manbalari kodlariga, UZ Core da yo'q manbalar uchun esa lokal [moliyalashtirish manbalari](CodeSystem-acquisition-funding-source-cs.html) kodlariga.
 
 JSON [profil sahifasida](StructureDefinition-medical-equipment-device.html) bosqichma-bosqich quriladi.
 

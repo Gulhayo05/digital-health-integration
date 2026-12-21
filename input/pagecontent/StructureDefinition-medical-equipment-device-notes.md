@@ -63,5 +63,5 @@ See the [CapabilityStatement](https://dhp.uz/fhir/core/en/CapabilityStatement-DH
 
 - [Medical Equipment](medical-equipment.html)
 - [UZ Core Device](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-device.html)
-- [Medical equipment classification](ValueSet-device-classification-vs.html) &middot; [Funding source](ValueSet-funding-source-vs.html)
+- [Medical equipment classification](ValueSet-device-classification-vs.html) &middot; [Funding source](ValueSet-acquisition-funding-source-vs.html)
 - [Must Support](https://dhp.uz/fhir/core/en/must-support.html) &middot; [General guidance](https://dhp.uz/fhir/core/en/general-guidance.html)

@@ -65,5 +65,5 @@ If-Match: W/"3"   # the ETag from your last read; 412 if it changed since
 
 - [Medical Equipment](medical-equipment.html)
 - [UZ Core Device](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-device.html)
-- [Классификация медицинского оборудования](ValueSet-device-classification-vs.html) &middot; [Источники финансирования](ValueSet-funding-source-vs.html)
+- [Классификация медицинского оборудования](ValueSet-device-classification-vs.html) &middot; [Источники финансирования](ValueSet-acquisition-funding-source-vs.html)
 - [Must Support](https://dhp.uz/fhir/core/ru/must-support.html) &middot; [Общие рекомендации](https://dhp.uz/fhir/core/ru/general-guidance.html)

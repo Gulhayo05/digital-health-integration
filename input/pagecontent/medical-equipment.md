@@ -10,7 +10,7 @@ This page documents how medical equipment records from the JihozMed system are r
 
 JihozMed is the medical equipment accounting system of the Ministry of Health. Each card describes one device held by a healthcare organization: its inventory numbers, name, classification, manufacturer, condition, the department that uses it and how it was bought. JihozMed sends each card to the DHP Supplies component as a Device that conforms to the profile linked below, and to [UZ Core](https://dhp.uz/fhir/core/en/artifacts.html) profiles otherwise.
 
-Where a standard concept exists it is used directly: HL7 [`device-status`](https://dhp.uz/fhir/core/en/ValueSet-device-status-vs.html) and [`device-availability-status`](https://dhp.uz/fhir/core/en/ValueSet-device-availability-status-vs.html) for the state of the device, ISO 3166 for countries and ISO 4217 for the currency. The concepts that are specific to Uzbek equipment accounting use local code systems with Uzbek, Russian and English designations: the three-level [medical equipment classification](CodeSystem-device-classification-cs.html) of 28.02.2025 and the [funding sources](ValueSet-funding-source-vs.html) together with the UZ Core financing source codes. A SNOMED CT device type can be sent next to the classification.
+Where a standard concept exists it is used directly: HL7 [`device-status`](https://dhp.uz/fhir/core/en/ValueSet-device-status-vs.html) and [`device-availability-status`](https://dhp.uz/fhir/core/en/ValueSet-device-availability-status-vs.html) for the state of the device, ISO 3166 for countries and ISO 4217 for the currency. The concepts that are specific to Uzbek equipment accounting use local code systems with Uzbek, Russian and English designations: the three-level [medical equipment classification](CodeSystem-device-classification-cs.html) of 28.02.2025 and the [funding sources](ValueSet-acquisition-funding-source-vs.html) together with the UZ Core financing source codes. A SNOMED CT device type can be sent next to the classification.
 
 A card links together: the [device](#recording-a-device-device) itself, the [department](#recording-the-department-location) where it is installed, and the [organization](#supporting-resources) that holds it on its balance.
 
@@ -50,7 +50,7 @@ Example: [example-medical-equipment-device-colonoscope](Device-example-medical-e
 | Purchase contract (`contract_number`, `contract_doc`) | - | number `CN-UZMED-2018-889`, PDF file | `extension[contractInfo]` |
 | Invoice (`invoice`, `invoice_doc`) | - | number `INV-VTM-2018-001`, PDF file | `extension[invoiceInfo]` |
 | Price (`equipment_price`) | - | `7431127` UZS | `extension[price]` |
-| Funding source (`funding_source`) | [FundingSourceVS](ValueSet-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00012` (Grant) | `extension[fundingSource]` |
+| Funding source (`funding_source`) | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00012` (Grant) | `extension[fundingSource]` |
 | Date the card was created (`created_at`) | - | `2024-03-01T10:15:00+05:00` | `extension[creationDate]` |
 
 The JihozMed card UUID and inventory number, status, classification and holding organization are always sent. The manufacture date is optional, because not every card in JihozMed has one. The UzASBO number, the name registered in UzASBO and the funding source are left out when the card has none.
@@ -61,7 +61,7 @@ The JihozMed card UUID (`doc_id`) is the permanent key for finding and updating 
 
 JihozMed has two faulty states, "needs repair" (Носоз (таъмир-талаб)) and "faulty or unusable" (Носоз ёки яроқсиз). Both are sent as `damaged` in `availabilityStatus`; the JihozMed wording goes in `availabilityStatus.text`.
 
-JihozMed converts its own funding source values to codes from [FundingSourceVS](ValueSet-funding-source-vs.html) before sending: the UZ Core financing source codes where one fits, and the local [funding source](CodeSystem-funding-source-cs.html) codes for the sources UZ Core does not have.
+JihozMed converts its own funding source values to codes from [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) before sending: the UZ Core financing source codes where one fits, and the local [funding source](CodeSystem-acquisition-funding-source-cs.html) codes for the sources UZ Core does not have.
 
 The [profile page](StructureDefinition-medical-equipment-device.html) builds the JSON step by step.
 

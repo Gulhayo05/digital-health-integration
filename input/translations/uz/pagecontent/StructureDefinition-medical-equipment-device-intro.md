@@ -139,7 +139,7 @@ JihozMed da ikkita nosoz holat bor: "Nosoz (ta'mir-talab)" va "Nosoz yoki yaroqs
 
 #### Xarid ma'lumotlarini qo'shish
 
-Qolgan JihozMed maydonlari ushbu qo'llanmaning kengaytmalarida uzatiladi. Shartnoma va hisob-faktura `number` va ixtiyoriy `document` dan iborat murakkab kengaytmalardir; moliyalashtirish manbasi UZ Core moliyalashtirish manbalari kodlarini o'z ichiga olgan [moliyalashtirish manbalari](ValueSet-funding-source-vs.html) qiymatlar to'plamidan kod oladi. JihozMed o'zining moliyalashtirish manbasi qiymatlarini yuborishdan oldin shu kodlarga o'tkazadi va kartada manba bo'lmasa, kengaytmani yubormaydi:
+Qolgan JihozMed maydonlari ushbu qo'llanmaning kengaytmalarida uzatiladi. Shartnoma va hisob-faktura `number` va ixtiyoriy `document` dan iborat murakkab kengaytmalardir; moliyalashtirish manbasi UZ Core moliyalashtirish manbalari kodlarini o'z ichiga olgan [moliyalashtirish manbalari](ValueSet-acquisition-funding-source-vs.html) qiymatlar to'plamidan kod oladi. JihozMed o'zining moliyalashtirish manbasi qiymatlarini yuborishdan oldin shu kodlarga o'tkazadi va kartada manba bo'lmasa, kengaytmani yubormaydi:
 
 ```json
 {

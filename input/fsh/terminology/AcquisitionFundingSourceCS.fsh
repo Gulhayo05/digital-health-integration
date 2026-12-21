@@ -1,8 +1,8 @@
-CodeSystem: FundingSourceCS
-Id: funding-source-cs
-Title: "Funding source"
+CodeSystem: AcquisitionFundingSourceCS
+Id: acquisition-funding-source-cs
+Title: "Acquisition funding source"
 Description: "Sources of funds used to finance the acquisition of medical supplies and products, used in the DMED warehouse and JihozMed integrations"
-* insert OriginalCodeSystemDraft(funding-source-cs)
+* insert OriginalCodeSystemDraft(acquisition-funding-source-cs)
 * ^language = #uz
 
 * #fund-0001-00001 "Xalqaro moliya instituti krediti"
