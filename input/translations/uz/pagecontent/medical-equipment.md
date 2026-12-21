@@ -61,7 +61,7 @@ JihozMed karta UUIDsi (`doc_id`) inventar raqami o'zgarganda Device ni topish va
 
 `type[classification]` JihozMed da tanlangan eng quyi tasnif darajasini, odatda bandni (`meq-0003-*`) o'z ichiga oladi. PET/KT apparatlari `meq-0003-00082` (Pozitron-emission tomograflar (PET)) kodi ostida hisobga olinadi.
 
-JihozMed da ikkita nosoz holat bor: "Nosoz (ta'mir-talab)" va "Nosoz yoki yaroqsiz". Ikkalasi ham `availabilityStatus` da `damaged` sifatida yuboriladi; JihozMed dagi matn `availabilityStatus.text` da uzatiladi.
+JihozMed da uskunaning uchta holati bor. "Ishchi holatda" `availabilityStatus` da `available` va `status` `active` sifatida yuboriladi. "Nosoz (ta'mir-talab)" `damaged` va `status` `active` sifatida yuboriladi, chunki uskuna ta'mirlangunga qadar foydalanishda qoladi. "Nosoz yoki yaroqsiz", shu jumladan hisobdan chiqarilgan uskuna, `damaged` va `status` `inactive` sifatida yuboriladi, chunki uskuna foydalanishdan chiqarilgan. JihozMed dagi matn `availabilityStatus.text` da uzatiladi.
 
 JihozMed o'zining moliyalashtirish manbasi qiymatlarini yuborishdan oldin [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) kodlariga o'tkazadi: mos kod bo'lsa UZ Core moliyalashtirish manbalari kodlariga, UZ Core da yo'q manbalar uchun esa lokal [moliyalashtirish manbalari](CodeSystem-acquisition-funding-source-cs.html) kodlariga.
 

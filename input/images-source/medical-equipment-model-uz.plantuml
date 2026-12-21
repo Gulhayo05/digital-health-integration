@@ -11,6 +11,5 @@ Organization "1" <-- "0..*" MedicalEquipmentDevice : « owner »
 MedicalEquipmentDevice "0..*" --> "0..1" Location : « location »
 Organization "0..1" <-- "0..*" Location : « managingOrganization »
 
-caption \nTashkilot ko'rsatilgan, chunki uskuna uning balansida turadi;\nkarta tibbiyot xodimlari va bemorlarga havola qilmaydi.
 
 @enduml

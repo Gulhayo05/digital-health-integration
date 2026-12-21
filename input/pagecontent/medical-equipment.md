@@ -59,7 +59,7 @@ The JihozMed card UUID (`doc_id`) is the permanent key for finding and updating 
 
 `type[classification]` carries the lowest classification level selected in JihozMed, usually the item (`meq-0003-*`). PET/CT scanners are recorded under `meq-0003-00082` (Positron emission tomography scanners).
 
-JihozMed has two faulty states, "needs repair" (Носоз (таъмир-талаб)) and "faulty or unusable" (Носоз ёки яроқсиз). Both are sent as `damaged` in `availabilityStatus`; the JihozMed wording goes in `availabilityStatus.text`.
+JihozMed has three device states. "In working condition" is sent as `available` in `availabilityStatus` with `status` `active`. "Needs repair" (Носоз (таъмир-талаб)) is sent as `damaged` with `status` `active`, because the device stays in service until it is repaired. "Faulty or unusable" (Носоз ёки яроқсиз), which includes written-off equipment, is sent as `damaged` with `status` `inactive`, because the device is out of service. The JihozMed wording goes in `availabilityStatus.text`.
 
 JihozMed converts its own funding source values to codes from [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) before sending: the UZ Core financing source codes where one fits, and the local [funding source](CodeSystem-acquisition-funding-source-cs.html) codes for the sources UZ Core does not have.
 

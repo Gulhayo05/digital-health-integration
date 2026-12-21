@@ -133,7 +133,7 @@ Add the UzASBO number, the names, the availability status, the manufacturer data
 }
 ```
 
-JihozMed has two faulty states, "needs repair" and "faulty or unusable". Both are sent as `damaged`; the JihozMed wording goes in `availabilityStatus.text` when a receiver needs to tell them apart.
+JihozMed has three device states. "In working condition" is sent as `available` in `availabilityStatus` with `status` `active`. "Needs repair" (Носоз (таъмир-талаб)) is sent as `damaged` with `status` `active`, because the device stays in service until it is repaired. "Faulty or unusable" (Носоз ёки яроқсиз), which includes written-off equipment, is sent as `damaged` with `status` `inactive`, because the device is out of service. The JihozMed wording goes in `availabilityStatus.text`.
 
 #### Adding the purchase data
 

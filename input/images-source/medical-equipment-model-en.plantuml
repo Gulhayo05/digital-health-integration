@@ -11,6 +11,5 @@ Organization "1" <-- "0..*" MedicalEquipmentDevice : « owner »
 MedicalEquipmentDevice "0..*" --> "0..1" Location : « location »
 Organization "0..1" <-- "0..*" Location : « managingOrganization »
 
-caption \nThe organization is shown because it holds the device on its balance;\nthe card references no practitioners or patients.
 
 @enduml

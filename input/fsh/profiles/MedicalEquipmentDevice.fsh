@@ -32,7 +32,8 @@ Description: "Integration profile for medical equipment cards transferred from t
 * displayName ^short = "Equipment name (equipment_name)"
 
 * status 1..1
-* status ^short = "active | inactive | entered-in-error (from JihozMed status)"
+* status ^short = "active | inactive | entered-in-error: inactive when JihozMed marks the device unusable or written off"
+* availabilityStatus ^short = "available | damaged: damaged for both JihozMed faulty states (needs repair, unusable)"
 
 * manufacturer ^short = "Manufacturer company (manufacturer)"
 * manufactureDate 0..1

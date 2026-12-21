@@ -11,6 +11,5 @@ Organization "1" <-- "0..*" MedicalEquipmentDevice : « owner »
 MedicalEquipmentDevice "0..*" --> "0..1" Location : « location »
 Organization "0..1" <-- "0..*" Location : « managingOrganization »
 
-caption \nОрганизация показана, потому что оборудование числится у неё на балансе;\nкарточка не ссылается на медработников и пациентов.
 
 @enduml

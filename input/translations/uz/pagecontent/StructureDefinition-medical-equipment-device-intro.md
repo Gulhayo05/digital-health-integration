@@ -135,7 +135,7 @@ UzASBO raqami, nomlar, yaroqlilik holati, ishlab chiqaruvchi ma'lumotlari, bo'li
 }
 ```
 
-JihozMed da ikkita nosoz holat bor: "Nosoz (ta'mir-talab)" va "Nosoz yoki yaroqsiz". Ikkalasi ham `damaged` sifatida yuboriladi; qabul qiluvchiga ularni farqlash kerak bo'lsa, JihozMed dagi matn `availabilityStatus.text` da uzatiladi.
+JihozMed da uskunaning uchta holati bor. "Ishchi holatda" `availabilityStatus` da `available` va `status` `active` sifatida yuboriladi. "Nosoz (ta'mir-talab)" `damaged` va `status` `active` sifatida yuboriladi, chunki uskuna ta'mirlangunga qadar foydalanishda qoladi. "Nosoz yoki yaroqsiz", shu jumladan hisobdan chiqarilgan uskuna, `damaged` va `status` `inactive` sifatida yuboriladi, chunki uskuna foydalanishdan chiqarilgan. JihozMed dagi matn `availabilityStatus.text` da uzatiladi.
 
 #### Xarid ma'lumotlarini qo'shish
 
