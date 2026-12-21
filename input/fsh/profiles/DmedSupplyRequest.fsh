@@ -1,7 +1,7 @@
 Profile: DMEDSupplyRequest
 Parent: UZCoreSupplyRequest
-Id: dmed-supply-request
-Title: "DMED SupplyRequest Profile"
+Id: dmed-supplyrequest
+Title: "DMED SupplyRequest"
 Description: "Integration profile for department requisition line items (1 resource per requested line) in DMED."
 * ^status = #draft
 * ^experimental = true

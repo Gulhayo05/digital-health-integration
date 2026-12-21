@@ -1,7 +1,7 @@
 Profile: DMEDInventoryItem
 Parent: UZCoreInventoryItem
-Id: dmed-inventory-item
-Title: "DMED InventoryItem Profile"
+Id: dmed-inventoryitem
+Title: "DMED InventoryItem"
 Description: "Integration profile for warehouse lot tracking, serials, expiries, funding sources, and traceability in DMED."
 * ^status = #draft
 * ^experimental = true

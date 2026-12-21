@@ -1,7 +1,7 @@
 Profile: DMEDInventoryReport
 Parent: UZCoreInventoryReport
-Id: dmed-inventory-report
-Title: "DMED InventoryReport Profile"
+Id: dmed-inventoryreport
+Title: "DMED InventoryReport"
 Description: "Integration profile for absolute post-operation balance snapshot (countType = #snapshot) in DMED."
 * ^status = #draft
 * ^experimental = true

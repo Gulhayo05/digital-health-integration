@@ -1,7 +1,7 @@
 Profile: DMEDSupplyDelivery
 Parent: UZCoreSupplyDelivery
-Id: dmed-supply-delivery
-Title: "DMED SupplyDelivery Profile"
+Id: dmed-supplydelivery
+Title: "DMED SupplyDelivery"
 Description: "Integration profile for physical transfer of goods between warehouses and returns in DMED."
 * ^status = #draft
 * ^experimental = true
