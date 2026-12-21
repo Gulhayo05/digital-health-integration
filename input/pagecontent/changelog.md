@@ -4,6 +4,10 @@
 
 [Eligibility Part Revision](StructureDefinition-eligibility-part-revision.html) is a new internal extension that the DHP preferential hospitalization service writes on the resources it builds, one mark per source data part, so that the Form 066 document is built only from up-to-date resources. Other systems should not set it and can ignore it.
 
+<!-- Needs the UZ Core release with UZCoreEvidenceRequestTask (uzinfocom-org/digital-health-ig) -->
+
+[Public Health Evidence Request Task](StructureDefinition-public-health-evidence-request-task.html) records an evidence collection request that a Ministry of Health employee creates in the PHR administration panel from confirmed cases or specimen test results, with [completed](Task-example-public-health-evidence-request.html) and [created in error](Task-example-public-health-evidence-request-cancelled.html) examples. A cancelled request or a request created in error must state the reason.
+
 ### Version 0.15.0
 
 #### Added

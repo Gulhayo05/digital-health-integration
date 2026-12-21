@@ -4,6 +4,10 @@
 
 Yangi ichki [Eligibility Part Revision](StructureDefinition-eligibility-part-revision.html) kengaytmasi qo'shildi: DHP imtiyozli gospitalizatsiya servisi uni o'zi yig'gan resurslarga har bir manba ma'lumotlar qismi uchun bitta belgi sifatida qo'yadi, shunda 066-shakl hujjati faqat dolzarb resurslardan yig'iladi. Boshqa tizimlar uni qo'ymasligi kerak va uni e'tiborsiz qoldirishi mumkin.
 
+<!-- Needs the UZ Core release with UZCoreEvidenceRequestTask (uzinfocom-org/digital-health-ig) -->
+
+[Public Health Evidence Request Task](StructureDefinition-public-health-evidence-request-task.html) Sog'liqni saqlash vazirligi xodimi PHR boshqaruv panelida tasdiqlangan holatlar yoki namuna tadqiqoti natijalari bo'yicha yaratadigan dalil yig'ish so'rovini qayd etadi; misollar: [bajarilgan](Task-example-public-health-evidence-request.html) va [xato yaratilgan](Task-example-public-health-evidence-request-cancelled.html). Bekor qilingan va xato yaratilgan so'rovda sabab ko'rsatilishi shart.
+
 ### Versiya 0.15.0
 
 #### Qo'shildi
