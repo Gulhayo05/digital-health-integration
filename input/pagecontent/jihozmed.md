@@ -26,8 +26,9 @@ Example: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-co
 
 | Information to record | Value set | Example code | Stored in |
 | :--- | :--- | :--- | :--- |
-| JihozMed inventory number (`inventory_number`) | [NamingSystem](NamingSystem-jihozmed-inventory-number-system.html) | system `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed`, value `10001922` | `identifier` |
-| UzASBO inventory number (`inventory_number_uzasbo`) | [NamingSystem](NamingSystem-uzasbo-inventory-number-system.html) | system `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo`, value `22122230006286` | `identifier` |
+| JihozMed inventory number (`inventory_number`) | [NamingSystem](NamingSystem-jihozmed-inventory-number-system.html) | system `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed`, value `10001922` | `identifier[jihozmed]` |
+| JihozMed card UUID (`doc_id`) | [NamingSystem](NamingSystem-jihozmed-card-uuid-system.html) | system `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid`, value `550e8400-e29b-41d4-a716-446655440000` | `identifier[jihozmedUuid]` |
+| UzASBO inventory number (`inventory_number_uzasbo`) | [NamingSystem](NamingSystem-uzasbo-inventory-number-system.html) | system `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo`, value `22122230006286` | `identifier[uzasbo]` |
 | Equipment name (`equipment_name`) | - | `Videokolonoskop` | `displayName` |
 | Name registered in UzASBO (`equipment_name_uzasbo`) | [DeviceNameTypeVS](https://dhp.uz/fhir/core/en/ValueSet-device-name-type-vs.html) | `Videokolonoskop VC-100`, type `user-friendly-name` | `name.value`, `name.type` |
 | Status of the card | [DeviceStatusVS](https://dhp.uz/fhir/core/en/ValueSet-device-status-vs.html) | `active` | `status` |
@@ -52,9 +53,9 @@ Example: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-co
 | Funding source (`funding_source`) | [FundingSourceVS](ValueSet-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00012` (Grant) | `extension[fundingSource]` |
 | Date the card was created (`created_at`) | - | `2024-03-01T10:15:00+05:00` | `extension[creationDate]` |
 
-The JihozMed inventory number, status, classification and holding organization are always sent. The manufacture date is optional, because not every card in JihozMed has one. The UzASBO number, the name registered in UzASBO and the funding source are left out when the card has none.
+The JihozMed card UUID and inventory number, status, classification and holding organization are always sent. The manufacture date is optional, because not every card in JihozMed has one. The UzASBO number, the name registered in UzASBO and the funding source are left out when the card has none.
 
-The JihozMed inventory number is the main identifier of the device and the UzASBO inventory number the second one; each has its own system, and the UzASBO number is left out when it is empty. The [profile page](StructureDefinition-jihozmed-device.html#identifier-slices) explains the slices.
+The JihozMed card UUID (`doc_id`) is the permanent key for finding and updating a Device when the inventory number changes. The JihozMed inventory number remains a separate identifier, and the UzASBO inventory number is included when available; each uses its own system. Leave out the UzASBO number when it is empty. The [profile page](StructureDefinition-jihozmed-device.html#identifier-slices) explains the slices.
 
 `type[jihozmedClassification]` carries the lowest classification level selected in JihozMed, usually the item (`meq-0003-*`). PET/CT scanners are recorded under `meq-0003-00082` (Positron emission tomography scanners).
 

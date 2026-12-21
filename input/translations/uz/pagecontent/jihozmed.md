@@ -28,8 +28,9 @@ Misol: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-colo
 
 | Qayd etiladigan ma'lumot | Ma'lumotnoma | Misol kodi | Qayerda saqlanadi |
 | :--- | :--- | :--- | :--- |
-| JihozMed inventar raqami (`inventory_number`) | [NamingSystem](NamingSystem-jihozmed-inventory-number-system.html) | tizim `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed`, qiymat `10001922` | `identifier` |
-| UzASBO inventar raqami (`inventory_number_uzasbo`) | [NamingSystem](NamingSystem-uzasbo-inventory-number-system.html) | tizim `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo`, qiymat `22122230006286` | `identifier` |
+| JihozMed inventar raqami (`inventory_number`) | [NamingSystem](NamingSystem-jihozmed-inventory-number-system.html) | tizim `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed`, qiymat `10001922` | `identifier[jihozmed]` |
+| JihozMed karta UUIDsi (`doc_id`) | [NamingSystem](NamingSystem-jihozmed-card-uuid-system.html) | tizim `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid`, qiymat `550e8400-e29b-41d4-a716-446655440000` | `identifier[jihozmedUuid]` |
+| UzASBO inventar raqami (`inventory_number_uzasbo`) | [NamingSystem](NamingSystem-uzasbo-inventory-number-system.html) | tizim `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo`, qiymat `22122230006286` | `identifier[uzasbo]` |
 | Uskuna nomi (`equipment_name`) | - | `Videokolonoskop` | `displayName` |
 | UzASBO da ro'yxatga olingan nom (`equipment_name_uzasbo`) | [DeviceNameTypeVS](https://dhp.uz/fhir/core/uz/ValueSet-device-name-type-vs.html) | `Videokolonoskop VC-100`, tur `user-friendly-name` | `name.value`, `name.type` |
 | Karta holati | [DeviceStatusVS](https://dhp.uz/fhir/core/uz/ValueSet-device-status-vs.html) | `active` | `status` |
@@ -54,9 +55,9 @@ Misol: [example-jihozmed-device-colonoscope](Device-example-jihozmed-device-colo
 | Moliyalashtirish manbasi (`funding_source`) | [FundingSourceVS](ValueSet-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00012` (Grant) | `extension[fundingSource]` |
 | Karta yaratilgan sana (`created_at`) | - | `2024-03-01T10:15:00+05:00` | `extension[creationDate]` |
 
-JihozMed inventar raqami, holat, tasnif va balansda saqlovchi tashkilot har doim yuboriladi. Ishlab chiqarilgan sana ixtiyoriy, chunki u JihozMed dagi har bir kartada mavjud emas. Kartada UzASBO raqami, UzASBO dagi nom va moliyalashtirish manbasi bo'lmasa, ular yuborilmaydi.
+JihozMed karta UUIDsi va inventar raqami, holat, tasnif hamda balansda saqlovchi tashkilot har doim yuboriladi. Ishlab chiqarilgan sana ixtiyoriy, chunki u JihozMed dagi har bir kartada mavjud emas. Kartada UzASBO raqami, UzASBO dagi nom va moliyalashtirish manbasi bo'lmasa, ular yuborilmaydi.
 
-JihozMed inventar raqami uskunaning asosiy identifikatori, UzASBO inventar raqami esa ikkinchisi; har birining o'z tizimi bor, bo'sh UzASBO raqami yuborilmaydi. Kesimlar [profil sahifasida](StructureDefinition-jihozmed-device.html#identifier-slices) tushuntirilgan.
+JihozMed karta UUIDsi (`doc_id`) inventar raqami o'zgarganda Device ni topish va yangilash uchun doimiy kalitdir. JihozMed inventar raqami alohida identifikator bo'lib qoladi; UzASBO inventar raqami mavjud bo'lsa, u ham o'z tizimi bilan yuboriladi. Bo'sh UzASBO raqami yuborilmaydi. Kesimlar [profil sahifasida](StructureDefinition-jihozmed-device.html#identifier-slices) tushuntirilgan.
 
 `type[jihozmedClassification]` JihozMed da tanlangan eng quyi tasnif darajasini, odatda bandni (`meq-0003-*`) o'z ichiga oladi. PET/KT apparatlari `meq-0003-00082` (Pozitron-emission tomograflar (PET)) kodi ostida hisobga olinadi.
 

@@ -2,7 +2,7 @@
 
 JihozMed Device передаёт одну карточку медицинского оборудования из системы учёта оборудования JihozMed в компонент Supplies DHP, на основе [UZ Core Device](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-device.html). Карточка называет оборудование, классифицирует его, указывает, на балансе какой организации оно числится и какое отделение его использует, и описывает, как оно было приобретено. Она ссылается на организацию-балансодержателя ([Organization](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-organization.html)) в `owner` и на отделение ([Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html)) в `location`. Как каждое поле JihozMed сопоставляется с профилем, показано на странице [JihozMed](jihozmed.html).
 
-Оборудование - справочная сущность: прежде чем создавать его, найдите его по инвентарному номеру JihozMed (см. [Поиск существующего Device](#finding)) и обновите найденную карточку, а не создавайте вторую.
+Оборудование - справочная сущность: прежде чем создавать его, найдите его по постоянному UUID карточки JihozMed (`doc_id`) (см. [Поиск существующего Device](#finding)) и обновите найденную карточку, а не создавайте вторую. UUID не меняется при изменении инвентарного номера.
 
 ### Обязательные элементы и элементы Must Support
 
@@ -10,7 +10,7 @@ JihozMed Device передаёт одну карточку медицинско�
 
 #### Каждый JihozMed Device обязан содержать
 
-Каждое оборудование имеет инвентарный номер JihozMed с его типом и системой организации-балансодержателя, статус, ровно один код [классификации медицинского оборудования](CodeSystem-device-classification-cs.html) JihozMed в `type` и организацию, на балансе которой оно числится, в `owner`. У базового Device R5 собственных обязательных элементов нет.
+Каждое оборудование имеет UUID карточки JihozMed (`doc_id`) и инвентарный номер JihozMed, каждый со своей системой, статус, ровно один код [классификации медицинского оборудования](CodeSystem-device-classification-cs.html) JihozMed в `type` и организацию, на балансе которой оно числится, в `owner`. У базового Device R5 собственных обязательных элементов нет.
 
 #### Каждый JihozMed Device должен поддерживать
 
@@ -27,10 +27,17 @@ JihozMed Device передаёт одну карточку медицинско�
 
 ### Поиск существующего Device {#finding}
 
-Ищите по инвентарному номеру JihozMed, основному идентификатору карточки оборудования; поиск возвращает не более одного оборудования:
+Сначала ищите по постоянному UUID карточки JihozMed (`doc_id`); он не меняется при изменении инвентарного номера:
+
+```
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid%7C550e8400-e29b-41d4-a716-446655440000
+```
+
+При необходимости можно также искать по текущему инвентарному номеру JihozMed или UzASBO:
 
 ```
 GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed%7C10001922
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo%7C22122230006286
 ```
 
 Чтобы получить список оборудования организации, ищите по `organization`; чтобы найти оборудование одного вида, ищите по коду классификации в `type`:
@@ -46,7 +53,7 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
 
 #### Минимальное оборудование
 
-Профиль требует инвентарный номер JihozMed, `status`, один код классификации и `owner`, а каждый ресурс указывает свой профиль в `meta.profile`:
+Профиль требует UUID карточки JihozMed, инвентарный номер JihozMed, `status`, один код классификации и `owner`, а каждый ресурс указывает свой профиль в `meta.profile`:
 
 ```json
 {
@@ -55,6 +62,9 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
+  }, {
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid",
+    "value": "550e8400-e29b-41d4-a716-446655440000"
   } ],
   "status": "active",
   "type": [ { "coding": [ {
@@ -69,14 +79,15 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
 
 #### Идентификаторы {#identifier-slices}
 
-Карточка передаёт два идентификатора, каждый со своей системой. UZ Core Device разделяет `identifier` на срезы по `system`, и профиль добавляет к ним два среза:
+Карточка передаёт постоянный UUID и инвентарный номер JihozMed, каждый со своей системой. Инвентарный номер UzASBO необязателен. UZ Core Device разделяет `identifier` на срезы по `system`, и профиль добавляет три среза:
 
 | Срез | Кардинальность | Система | Поле JihozMed |
 | :--- | :--- | :--- | :--- |
 | `jihozmed` | 1..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed` | `inventory_number` |
+| `jihozmedUuid` | 1..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid` | `doc_id` |
 | `uzasbo` | 0..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo` | `inventory_number_uzasbo` |
 
-Обе системы описаны в NamingSystem [JihozMed](NamingSystem-jihozmed-inventory-number-system.html) и [UzASBO](NamingSystem-uzasbo-inventory-number-system.html). Значение передаётся как текст. Не передавайте срез `uzasbo`, если у карточки нет номера UzASBO; не отправляйте пустое значение.
+Системы описаны в NamingSystem [инвентарного номера JihozMed](NamingSystem-jihozmed-inventory-number-system.html), [UUID карточки JihozMed](NamingSystem-jihozmed-card-uuid-system.html) и [UzASBO](NamingSystem-uzasbo-inventory-number-system.html). Значения передаются как текст. Не передавайте срез `uzasbo`, если у карточки нет номера UzASBO; не отправляйте пустое значение.
 
 #### Добавление сведений об оборудовании
 
@@ -89,6 +100,9 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
+  }, {
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid",
+    "value": "550e8400-e29b-41d4-a716-446655440000"
   }, {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo",
     "value": "22122230006286"
@@ -162,6 +176,9 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
+  }, {
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid",
+    "value": "550e8400-e29b-41d4-a716-446655440000"
   } ],
   "status": "active",
   "type": [ { "coding": [ {

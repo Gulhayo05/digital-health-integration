@@ -28,8 +28,9 @@ JihozMed - система учёта медицинского оборудова
 
 | Записываемая информация | Справочник | Пример кода | Где хранится |
 | :--- | :--- | :--- | :--- |
-| Инвентарный номер JihozMed (`inventory_number`) | [NamingSystem](NamingSystem-jihozmed-inventory-number-system.html) | система `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed`, значение `10001922` | `identifier` |
-| Инвентарный номер UzASBO (`inventory_number_uzasbo`) | [NamingSystem](NamingSystem-uzasbo-inventory-number-system.html) | система `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo`, значение `22122230006286` | `identifier` |
+| Инвентарный номер JihozMed (`inventory_number`) | [NamingSystem](NamingSystem-jihozmed-inventory-number-system.html) | система `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed`, значение `10001922` | `identifier[jihozmed]` |
+| UUID карточки JihozMed (`doc_id`) | [NamingSystem](NamingSystem-jihozmed-card-uuid-system.html) | система `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid`, значение `550e8400-e29b-41d4-a716-446655440000` | `identifier[jihozmedUuid]` |
+| Инвентарный номер UzASBO (`inventory_number_uzasbo`) | [NamingSystem](NamingSystem-uzasbo-inventory-number-system.html) | система `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo`, значение `22122230006286` | `identifier[uzasbo]` |
 | Наименование оборудования (`equipment_name`) | - | `Videokolonoskop` | `displayName` |
 | Наименование в UzASBO (`equipment_name_uzasbo`) | [DeviceNameTypeVS](https://dhp.uz/fhir/core/ru/ValueSet-device-name-type-vs.html) | `Videokolonoskop VC-100`, тип `user-friendly-name` | `name.value`, `name.type` |
 | Статус карточки | [DeviceStatusVS](https://dhp.uz/fhir/core/ru/ValueSet-device-status-vs.html) | `active` | `status` |
@@ -54,9 +55,9 @@ JihozMed - система учёта медицинского оборудова
 | Источник финансирования (`funding_source`) | [FundingSourceVS](ValueSet-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00012` (Грант) | `extension[fundingSource]` |
 | Дата создания карточки (`created_at`) | - | `2024-03-01T10:15:00+05:00` | `extension[creationDate]` |
 
-Инвентарный номер JihozMed, статус, классификация и организация-балансодержатель передаются всегда. Дата производства необязательна, потому что она есть не у каждой карточки в JihozMed. Номер UzASBO, наименование в UzASBO и источник финансирования не передаются, если у карточки их нет.
+UUID карточки JihozMed и её инвентарный номер, статус, классификация и организация-балансодержатель передаются всегда. Дата производства необязательна, потому что она есть не у каждой карточки в JihozMed. Номер UzASBO, наименование в UzASBO и источник финансирования не передаются, если у карточки их нет.
 
-Инвентарный номер JihozMed - основной идентификатор оборудования, инвентарный номер UzASBO - второй; у каждого своя система, а пустой номер UzASBO не передаётся. Срезы описаны на [странице профиля](StructureDefinition-jihozmed-device.html#identifier-slices).
+UUID карточки JihozMed (`doc_id`) - постоянный ключ для поиска и обновления Device при изменении инвентарного номера. Инвентарный номер JihozMed остаётся отдельным идентификатором; инвентарный номер UzASBO также передаётся при наличии, у каждого своя система. Пустой номер UzASBO не передаётся. Срезы описаны на [странице профиля](StructureDefinition-jihozmed-device.html#identifier-slices).
 
 `type[jihozmedClassification]` содержит самый нижний уровень классификации, выбранный в JihozMed, обычно позицию (`meq-0003-*`). ПЭТ/КТ учитываются под кодом `meq-0003-00082` (Позитронно-эмиссионные томографы (ПЭТ)).
 

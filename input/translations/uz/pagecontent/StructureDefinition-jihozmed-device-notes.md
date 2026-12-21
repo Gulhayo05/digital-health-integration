@@ -10,9 +10,10 @@ Ushbu profil uchun keng tarqalgan API o'zaro ta'sirlari. Profil Device asosida q
 GET [base]/Device/[id]
 ```
 
-**Uskunalarni topish** (JihozMed yoki UzASBO inventar raqami, balansda saqlovchi tashkilot, bo'lim, tasnif, seriya raqami bo'yicha)
+**Uskunalarni topish** (JihozMed karta UUIDsi (`doc_id`), JihozMed yoki UzASBO inventar raqami, balansda saqlovchi tashkilot, bo'lim, tasnif, seriya raqami bo'yicha)
 
 ```
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid%7C550e8400-e29b-41d4-a716-446655440000
 GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed%7C10001922
 GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo%7C22122230006286
 GET [base]/Device?organization=Organization/[id]&status=active
@@ -34,6 +35,14 @@ POST [base]/Device
     {
       "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
       "value": "10001922"
+    },
+    {
+      "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo",
+      "value": "22122230006286"
     }
   ],
   "status": "active",
@@ -41,7 +50,7 @@ POST [base]/Device
 }
 ```
 
-Avval balansda saqlovchi tashkilot tizimidagi JihozMed inventar raqami bo'yicha qidiring va hech narsa topilmasagina uskunani yarating. DHP serveri hozircha o'z CapabilityStatement ida Device uchun `create` ni e'lon qilmaydi, shuning uchun ishga tushirishdan oldin buni DHP jamoasi bilan aniqlang.
+Avval doimiy JihozMed karta UUIDsi bo'yicha qidiring va hech narsa topilmasagina uskunani yarating. Inventar raqami o'zgarganda UUID o'zgarmaydi. DHP serveri hozircha o'z CapabilityStatement ida Device uchun `create` ni e'lon qilmaydi, shuning uchun ishga tushirishdan oldin buni DHP jamoasi bilan aniqlang.
 
 **Yangilash** (masalan, karta JihozMed da o'zgarganda yoki uskuna `damaged` deb belgilanganda) - to'liq resursni PUT qiling:
 

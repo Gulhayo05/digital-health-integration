@@ -8,9 +8,10 @@ Common API interactions for this profile. It is built on Device, so use the Devi
 GET [base]/Device/[id]
 ```
 
-**Find devices** (by JihozMed or UzASBO inventory number, holding organization, department, classification, serial number)
+**Find devices** (by JihozMed card UUID (`doc_id`), JihozMed or UzASBO inventory number, holding organization, department, classification, serial number)
 
 ```
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid%7C550e8400-e29b-41d4-a716-446655440000
 GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed%7C10001922
 GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo%7C22122230006286
 GET [base]/Device?organization=Organization/[id]&status=active
@@ -32,6 +33,14 @@ POST [base]/Device
     {
       "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
       "value": "10001922"
+    },
+    {
+      "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo",
+      "value": "22122230006286"
     }
   ],
   "status": "active",
@@ -39,7 +48,7 @@ POST [base]/Device
 }
 ```
 
-Search by the JihozMed inventory number, in the system of the holding organization, first, and create the device only if none is found. The DHP server does not yet declare `create` for Device in its CapabilityStatement, so check with the DHP team before going live.
+Search by the permanent JihozMed card UUID first, and create the device only if none is found. The UUID stays the same when the inventory number changes. The DHP server does not yet declare `create` for Device in its CapabilityStatement, so check with the DHP team before going live.
 
 **Update** (for example, when the card changes in JihozMed or the device is marked `damaged`) - PUT the full resource back:
 

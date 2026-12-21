@@ -2,7 +2,7 @@
 
 JihozMed Device [UZ Core Device](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-device.html) asosida bitta tibbiy uskuna kartasini JihozMed uskunalar hisobi tizimidan DHP ning Supplies komponentiga uzatadi. Karta uskunani nomlaydi, tasniflaydi, u qaysi tashkilot balansida turishi va qaysi bo'lim undan foydalanishini ko'rsatadi hamda u qanday sotib olinganini qayd etadi. U `owner` da balansda saqlovchi [Organization](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-organization.html) ga va `location` da bo'lim [Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html) iga havola qiladi. JihozMed ning har bir maydoni unga qanday moslanishi [JihozMed](jihozmed.html) sahifasida ko'rsatilgan.
 
-Uskuna ma'lumotnoma obyektidir: uni yaratishdan oldin JihozMed inventar raqami bo'yicha qidiring ([Mavjud Device ni topish](#finding) ga qarang) va ikkinchisini yaratish o'rniga topilgan kartani yangilang.
+Uskuna ma'lumotnoma obyektidir: uni yaratishdan oldin JihozMed karta UUIDsi (`doc_id`) bo'yicha qidiring ([Mavjud Device ni topish](#finding) ga qarang) va ikkinchisini yaratish o'rniga topilgan kartani yangilang. UUID inventar raqami o'zgarganda ham o'zgarmaydi.
 
 ### Majburiy va Must Support ma'lumot elementlari
 
@@ -10,7 +10,7 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir JihozMed Device quyidagilarga ega bo'lishi shart
 
-Har bir uskunada turi va balansda saqlovchi tashkilot tizimi bilan JihozMed inventar raqami, holat, `type` da JihozMed [tibbiy uskunalar tasnifi](CodeSystem-device-classification-cs.html) dan aynan bitta kod va `owner` da uni balansida saqlovchi tashkilot bo'ladi. Bazaviy R5 Device ning o'zida majburiy elementlar yo'q.
+Har bir uskunada JihozMed karta UUIDsi (`doc_id`) va JihozMed inventar raqami, har biri o'z tizimi bilan, holat, `type` da JihozMed [tibbiy uskunalar tasnifi](CodeSystem-device-classification-cs.html) dan aynan bitta kod va `owner` da uni balansida saqlovchi tashkilot bo'ladi. Bazaviy R5 Device ning o'zida majburiy elementlar yo'q.
 
 #### Har bir JihozMed Device quyidagilarni qo'llab-quvvatlashi shart
 
@@ -27,10 +27,17 @@ Har bir uskunada turi va balansda saqlovchi tashkilot tizimi bilan JihozMed inve
 
 ### Mavjud Device ni topish {#finding}
 
-Uskuna kartasining asosiy identifikatori bo'lgan JihozMed inventar raqami bo'yicha qidiring; qidiruv ko'pi bilan bitta uskunani qaytaradi:
+Avval doimiy JihozMed karta UUIDsi (`doc_id`) bo'yicha qidiring; inventar raqami o'zgarganda ham UUID o'zgarmaydi:
+
+```
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid%7C550e8400-e29b-41d4-a716-446655440000
+```
+
+Zarur bo'lsa, joriy JihozMed yoki UzASBO inventar raqami bo'yicha ham qidirish mumkin:
 
 ```
 GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed%7C10001922
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo%7C22122230006286
 ```
 
 Tashkilot balansidagi uskunalar ro'yxatini olish uchun `organization` bo'yicha, bir turdagi uskunalarni topish uchun `type` dagi tasnif kodi bo'yicha qidiring:
@@ -46,7 +53,7 @@ To'liq namunaviy nusxa - [videokolonoskop namunasi](Device-example-jihozmed-devi
 
 #### Eng kichik uskuna
 
-Profil JihozMed inventar raqami, `status`, bitta tasnif kodi va `owner` ni talab qiladi, har bir resurs esa o'z profilini `meta.profile` da ko'rsatadi:
+Profil JihozMed karta UUIDsi, JihozMed inventar raqami, `status`, bitta tasnif kodi va `owner` ni talab qiladi, har bir resurs esa o'z profilini `meta.profile` da ko'rsatadi:
 
 ```json
 {
@@ -55,6 +62,9 @@ Profil JihozMed inventar raqami, `status`, bitta tasnif kodi va `owner` ni talab
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
+  }, {
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid",
+    "value": "550e8400-e29b-41d4-a716-446655440000"
   } ],
   "status": "active",
   "type": [ { "coding": [ {
@@ -69,14 +79,15 @@ Profil JihozMed inventar raqami, `status`, bitta tasnif kodi va `owner` ni talab
 
 #### Identifikatorlar {#identifier-slices}
 
-Karta ikkita identifikatorni, har birini o'z tizimi bilan yuboradi. UZ Core Device `identifier` ni `system` bo'yicha kesimlarga ajratadi va profil unga ikkita kesim qo'shadi:
+Karta doimiy UUID va JihozMed inventar raqamini, har birini o'z tizimi bilan yuboradi. UzASBO inventar raqami ixtiyoriy. UZ Core Device `identifier` ni `system` bo'yicha kesimlarga ajratadi va profil unga uchta kesim qo'shadi:
 
 | Kesim | Kardinallik | Tizim | JihozMed maydoni |
 | :--- | :--- | :--- | :--- |
 | `jihozmed` | 1..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed` | `inventory_number` |
+| `jihozmedUuid` | 1..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid` | `doc_id` |
 | `uzasbo` | 0..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo` | `inventory_number_uzasbo` |
 
-Ikkala tizim [JihozMed](NamingSystem-jihozmed-inventory-number-system.html) va [UzASBO](NamingSystem-uzasbo-inventory-number-system.html) NamingSystem larida tavsiflangan. Qiymat matn sifatida yuboriladi. Kartada UzASBO raqami bo'lmasa, `uzasbo` kesimini yubormang; bo'sh qiymat yubormang.
+Tizimlar [JihozMed inventar raqami](NamingSystem-jihozmed-inventory-number-system.html), [JihozMed karta UUIDsi](NamingSystem-jihozmed-card-uuid-system.html) va [UzASBO](NamingSystem-uzasbo-inventory-number-system.html) NamingSystem larida tavsiflangan. Qiymatlar matn sifatida yuboriladi. Kartada UzASBO raqami bo'lmasa, `uzasbo` kesimini yubormang; bo'sh qiymat yubormang.
 
 #### Uskuna ma'lumotlarini qo'shish
 
@@ -89,6 +100,9 @@ UzASBO raqami, nomlar, yaroqlilik holati, ishlab chiqaruvchi ma'lumotlari, bo'li
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
+  }, {
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid",
+    "value": "550e8400-e29b-41d4-a716-446655440000"
   }, {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo",
     "value": "22122230006286"
@@ -162,6 +176,9 @@ Qolgan JihozMed maydonlari ushbu qo'llanmaning kengaytmalarida uzatiladi. Shartn
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
+  }, {
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid",
+    "value": "550e8400-e29b-41d4-a716-446655440000"
   } ],
   "status": "active",
   "type": [ { "coding": [ {

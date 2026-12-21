@@ -494,6 +494,24 @@ Usage: #definition
 * uniqueId[=].value = $jihozmed-inventory-number
 * uniqueId[=].preferred = true
 
+Instance: jihozmed-card-uuid-system
+InstanceOf: NamingSystem
+Description: "Identifier system for device card UUIDs assigned by the JihozMed system"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/jihozmed-card-uuid-system"
+* name = "UzbekistanJihozMedCardUUID"
+* status = #active
+* kind = #identifier
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* date = "2026-12-18"
+* description = "UUID that the JihozMed medical equipment accounting system assigns to each device card. It does not change when the inventory number changes."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Device.identifier[jihozmedUuid] of the JihozMed Device profile"
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $jihozmed-card-uuid
+* uniqueId[=].preferred = true
+
 Instance: uzasbo-inventory-number-system
 InstanceOf: NamingSystem
 Description: "Identifier system for device inventory numbers registered in the UzASBO accounting system"

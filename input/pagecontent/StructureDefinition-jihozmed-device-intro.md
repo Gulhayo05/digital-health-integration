@@ -1,6 +1,6 @@
 JihozMed Device carries one medical equipment card from the JihozMed equipment accounting system to the DHP Supplies component, based on [UZ Core Device](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-device.html). The card names the device, classifies it, says which organization holds it on its balance and which department uses it, and records how it was bought. It references the holding [Organization](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-organization.html) in `owner` and the department [Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html) in `location`. See [JihozMed](jihozmed.html) for how each JihozMed field maps onto it.
 
-A device is a reference entity: before creating one, search for it by its JihozMed inventory number (see [Finding an existing Device](#finding)) and update the card you find instead of creating a second one.
+A device is a reference entity: before creating one, search for it by its permanent JihozMed card UUID (`doc_id`) (see [Finding an existing Device](#finding)) and update the card you find instead of creating a second one. The UUID does not change when the inventory number changes.
 
 ### Mandatory and Must Support data elements
 
@@ -8,7 +8,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each JihozMed Device Must Have
 
-Each device has its JihozMed inventory number with its type and the system of the holding organization, a status, exactly one code from the JihozMed [medical equipment classification](CodeSystem-device-classification-cs.html) in `type`, and the organization that holds it on its balance in `owner`. The base R5 Device has no required elements of its own.
+Each device has its JihozMed card UUID (`doc_id`) and JihozMed inventory number, each with its own system, a status, exactly one code from the JihozMed [medical equipment classification](CodeSystem-device-classification-cs.html) in `type`, and the organization that holds it on its balance in `owner`. The base R5 Device has no required elements of its own.
 
 #### Each JihozMed Device Must Support
 
@@ -25,10 +25,17 @@ Each device has its JihozMed inventory number with its type and the system of th
 
 ### Finding an existing Device {#finding}
 
-Search by the JihozMed inventory number, the main identifier of the device card; the search returns at most one device:
+Search by the permanent JihozMed card UUID (`doc_id`) first; it does not change when the inventory number changes:
+
+```
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid%7C550e8400-e29b-41d4-a716-446655440000
+```
+
+You can also search by the current JihozMed or UzASBO inventory number:
 
 ```
 GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed%7C10001922
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo%7C22122230006286
 ```
 
 To list the devices an organization holds, search by `organization`; to find the devices of one kind, search by the classification code in `type`:
@@ -44,7 +51,7 @@ The complete reference instance is the [video colonoscope example](Device-exampl
 
 #### The smallest device
 
-The profile requires the JihozMed inventory number, `status`, one classification code and `owner`, and every resource names its profile in `meta.profile`:
+The profile requires the JihozMed card UUID, JihozMed inventory number, `status`, one classification code and `owner`, and every resource names its profile in `meta.profile`:
 
 ```json
 {
@@ -53,6 +60,9 @@ The profile requires the JihozMed inventory number, `status`, one classification
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
+  }, {
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid",
+    "value": "550e8400-e29b-41d4-a716-446655440000"
   } ],
   "status": "active",
   "type": [ { "coding": [ {
@@ -67,14 +77,15 @@ The profile requires the JihozMed inventory number, `status`, one classification
 
 #### Identifiers {#identifier-slices}
 
-The card sends two identifiers, each with its own system. UZ Core Device slices `identifier` by `system`, and the profile adds two slices to that slicing:
+The card sends a permanent UUID and a JihozMed inventory number, each with its own system. The UzASBO inventory number is optional. UZ Core Device slices `identifier` by `system`, and the profile adds these three slices:
 
 | Slice | Cardinality | System | JihozMed field |
 | :--- | :--- | :--- | :--- |
 | `jihozmed` | 1..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed` | `inventory_number` |
+| `jihozmedUuid` | 1..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid` | `doc_id` |
 | `uzasbo` | 0..1 | `https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo` | `inventory_number_uzasbo` |
 
-The [JihozMed](NamingSystem-jihozmed-inventory-number-system.html) and [UzASBO](NamingSystem-uzasbo-inventory-number-system.html) NamingSystems describe both systems. The value is sent as text. Leave out the `uzasbo` slice when the card has no UzASBO number; do not send an empty value.
+The [JihozMed inventory number](NamingSystem-jihozmed-inventory-number-system.html), [JihozMed card UUID](NamingSystem-jihozmed-card-uuid-system.html) and [UzASBO](NamingSystem-uzasbo-inventory-number-system.html) NamingSystems describe these systems. Values are sent as text. Leave out the `uzasbo` slice when the card has no UzASBO number; do not send an empty value.
 
 #### Adding the device details
 
@@ -87,6 +98,9 @@ Add the UzASBO number, the names, the availability status, the manufacturer data
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
+  }, {
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid",
+    "value": "550e8400-e29b-41d4-a716-446655440000"
   }, {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo",
     "value": "22122230006286"
@@ -160,6 +174,9 @@ The remaining JihozMed fields go in this guide's extensions. The contract and in
   "identifier": [ {
     "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
     "value": "10001922"
+  }, {
+    "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid",
+    "value": "550e8400-e29b-41d4-a716-446655440000"
   } ],
   "status": "active",
   "type": [ { "coding": [ {

@@ -7,15 +7,21 @@ Description: "Integration profile for medical equipment cards transferred from t
 * ^experimental = true
 * ^publisher = "DHP Integration"
 
-// identifier is sliced by system in UZ Core Device; the two inventory number slices are added to that slicing.
+// identifier is sliced by system in UZ Core Device; JihozMed adds its card UUID and both inventory numbers.
 * identifier 1..* MS
 * identifier contains
     jihozmed 1..1 MS and
+    jihozmedUuid 1..1 MS and
     uzasbo 0..1 MS
 * identifier[jihozmed]
-  * ^short = "JihozMed inventory number (inventory_number), the main identifier"
+  * ^short = "JihozMed inventory number (inventory_number), which may change"
   * system 1..1 MS
   * system = $jihozmed-inventory-number
+  * value 1..1 MS
+* identifier[jihozmedUuid]
+  * ^short = "JihozMed card UUID (doc_id), the permanent key for finding and updating the Device"
+  * system 1..1 MS
+  * system = $jihozmed-card-uuid
   * value 1..1 MS
 * identifier[uzasbo]
   * ^short = "UzASBO inventory number (inventory_number_uzasbo); not sent when empty"
@@ -84,6 +90,8 @@ Usage: #example
 
 * identifier[jihozmed].system = $jihozmed-inventory-number
 * identifier[jihozmed].value = "10001922"
+* identifier[jihozmedUuid].system = $jihozmed-card-uuid
+* identifier[jihozmedUuid].value = "550e8400-e29b-41d4-a716-446655440000"
 * identifier[uzasbo].system = $uzasbo-inventory-number
 * identifier[uzasbo].value = "22122230006286"
 

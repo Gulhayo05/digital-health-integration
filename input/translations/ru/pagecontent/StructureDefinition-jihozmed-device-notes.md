@@ -10,9 +10,10 @@
 GET [base]/Device/[id]
 ```
 
-**Поиск оборудования** (по инвентарному номеру JihozMed или UzASBO, организации-балансодержателю, отделению, классификации, серийному номеру)
+**Поиск оборудования** (по UUID карточки JihozMed (`doc_id`), инвентарному номеру JihozMed или UzASBO, организации-балансодержателю, отделению, классификации, серийному номеру)
 
 ```
+GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid%7C550e8400-e29b-41d4-a716-446655440000
 GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed%7C10001922
 GET [base]/Device?identifier=https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo%7C22122230006286
 GET [base]/Device?organization=Organization/[id]&status=active
@@ -34,6 +35,14 @@ POST [base]/Device
     {
       "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed",
       "value": "10001922"
+    },
+    {
+      "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    {
+      "system": "https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo",
+      "value": "22122230006286"
     }
   ],
   "status": "active",
@@ -41,7 +50,7 @@ POST [base]/Device
 }
 ```
 
-Сначала ищите по инвентарному номеру JihozMed в системе организации-балансодержателя и создавайте оборудование, только если ничего не найдено. Сервер DHP пока не объявляет `create` для Device в своём CapabilityStatement, поэтому перед запуском уточните это у команды DHP.
+Сначала ищите по постоянному UUID карточки JihozMed и создавайте оборудование, только если ничего не найдено. UUID не меняется при изменении инвентарного номера. Сервер DHP пока не объявляет `create` для Device в своём CapabilityStatement, поэтому перед запуском уточните это у команды DHP.
 
 **Обновление** (например, когда карточка меняется в JihozMed или оборудование отмечено как `damaged`) - отправьте ресурс целиком через PUT:
 
