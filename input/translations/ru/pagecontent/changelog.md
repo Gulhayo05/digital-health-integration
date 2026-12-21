@@ -4,6 +4,8 @@
 
 [DMED InventoryItem](StructureDefinition-dmed-inventoryitem.html), [InventoryReport](StructureDefinition-dmed-inventoryreport.html), [SupplyRequest](StructureDefinition-dmed-supplyrequest.html) и [SupplyDelivery](StructureDefinition-dmed-supplydelivery.html) передают складские данные DMED Sklad: партии с их складом и источником финансирования, снимки остатков после каждой операции, строки требований отделений и перемещения или возвраты между складами. Партии ссылаются на лекарственные средства из реестра Фармкомитета, уже загруженные в DHP. Количества указываются в [единицах упаковки](ValueSet-unit-of-package-vs.html) DMED. Каждый отчёт об остатках идентифицируется транзакцией DMED в новой системе имён [номеров отчётов об остатках](NamingSystem-uzb-inventory-report-number.html).
 
+Новое внутреннее расширение [Eligibility Part Revision](StructureDefinition-eligibility-part-revision.html): сервис льготной госпитализации DHP ставит его на собранные им ресурсы, по одной метке на каждую часть исходных данных, чтобы документ формы 066 собирался только из актуальных ресурсов. Другим системам не нужно его ставить, и его можно не учитывать.
+
 ### Версия 0.15.0
 
 #### Добавлено

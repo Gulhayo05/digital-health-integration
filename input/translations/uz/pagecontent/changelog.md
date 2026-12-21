@@ -4,6 +4,8 @@
 
 [DMED InventoryItem](StructureDefinition-dmed-inventoryitem.html), [InventoryReport](StructureDefinition-dmed-inventoryreport.html), [SupplyRequest](StructureDefinition-dmed-supplyrequest.html) va [SupplyDelivery](StructureDefinition-dmed-supplydelivery.html) DMED Sklad ombor ma'lumotlarini uzatadi: ombori va moliyalashtirish manbasi ko'rsatilgan partiyalar, har bir operatsiyadan keyingi qoldiq snapshotlari, bo'lim talabnomalari qatorlari hamda omborlar o'rtasidagi ko'chirish va qaytarishlar. Partiyalar DHP'ga allaqachon yuklangan Farmqo'mita reyestridagi dori vositalariga havola qiladi. Miqdorlar DMED [qadoq birliklari](ValueSet-unit-of-package-vs.html)da beriladi. Har bir qoldiq hisoboti yangi [qoldiq hisoboti raqamlari](NamingSystem-uzb-inventory-report-number.html) nomlar tizimida DMED tranzaksiyasi bilan identifikatsiya qilinadi.
 
+Yangi ichki [Eligibility Part Revision](StructureDefinition-eligibility-part-revision.html) kengaytmasi qo'shildi: DHP imtiyozli gospitalizatsiya servisi uni o'zi yig'gan resurslarga har bir manba ma'lumotlar qismi uchun bitta belgi sifatida qo'yadi, shunda 066-shakl hujjati faqat dolzarb resurslardan yig'iladi. Boshqa tizimlar uni qo'ymasligi kerak va uni e'tiborsiz qoldirishi mumkin.
+
 ### Versiya 0.15.0
 
 #### Qo'shildi
