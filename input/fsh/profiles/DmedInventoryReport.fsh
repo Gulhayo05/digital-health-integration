@@ -52,5 +52,5 @@ Usage: #example
   * location = Reference(Location/example-location-2)
   * item[0]
     * item.reference = Reference(InventoryItem/example-dmed-inventory-item-lot)
-    * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
+    * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
     * quantity.value = 120

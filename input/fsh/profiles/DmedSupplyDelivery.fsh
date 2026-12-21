@@ -44,7 +44,7 @@ Usage: #example
 
 * suppliedItem[0]
   * itemReference = Reference(InventoryItem/example-dmed-inventory-item-lot)
-  * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
+  * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
   * quantity.value = 40
 
 * occurrenceDateTime = "2026-10-28T14:30:00Z"
@@ -69,7 +69,7 @@ Usage: #example
 
 * suppliedItem[0]
   * itemReference = Reference(InventoryItem/example-dmed-inventory-item-lot)
-  * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
+  * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
   * quantity.value = 5
   * extension[returnReason].valueString = "Damaged ampoules found on receipt"
 

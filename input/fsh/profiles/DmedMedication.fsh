@@ -34,9 +34,9 @@ Usage: #example
 * ingredient[0]
   * item.concept.text = "Диклофенак натрия"
   * strengthRatio
-    * numerator = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
+    * numerator = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
     * numerator.value = 75
-    * denominator = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
+    * denominator = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
     * denominator.value = 1
 
 * marketingAuthorizationHolder = Reference(Organization/example-organization)

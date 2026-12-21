@@ -41,9 +41,9 @@ Usage: #example
 
 * netContent.value = 10
 
-* baseUnit = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
+* baseUnit = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
 
-* extension[fundingSource].valueCodeableConcept = $financing-source-cs#fnncl-0001-00004 "Byudjet"
+* extension[fundingSource].valueCodeableConcept = $financing-source-cs#fnncl-0001-00004 "Budget"
 
 * responsibleOrganization[0]
   * organization = Reference(Organization/example-organization)

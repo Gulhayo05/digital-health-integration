@@ -50,7 +50,7 @@ Usage: #example
 
 * item.reference = Reference(Medication/example-neomycin-atc-medication)
 
-* quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
+* quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
 * quantity.value = 50
 
-* extension[fundingSource].valueCodeableConcept = $financing-source-cs#fnncl-0001-00004 "Byudjet"
+* extension[fundingSource].valueCodeableConcept = $financing-source-cs#fnncl-0001-00004 "Budget"
