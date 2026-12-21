@@ -3,15 +3,14 @@ Parent: UZCoreInventoryItem
 Id: dmed-inventory-item
 Title: "DMED InventoryItem Profile"
 Description: "Integration profile for warehouse lot tracking, serials, expiries, funding sources, and traceability in DMED."
-* ^status = #active
+* ^status = #draft
 * ^experimental = true
-* ^publisher = "DHP Integration"
 
 * identifier[inventoryItem] 1..1
 * identifier[inventoryItem].value 1..1
-* identifier[inventoryItem].value ^short = "DMED warehouse_stocks.uuid"
+* identifier[inventoryItem].value ^short = "Stock lot UUID assigned by the warehouse system"
 
-* instance.location ^short = "Warehouse holding the lot (warehouse_stocks.warehouse_uuid)"
+* instance.location ^short = "Warehouse holding the lot"
 
 * productReference only Reference(UZCoreMedication or UZCoreDevice)
 
@@ -42,9 +41,9 @@ Usage: #example
 
 * netContent.value = 10
 
-* baseUnit = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
+* baseUnit = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
 
-* extension[fundingSource].valueCodeableConcept = $financing-source-cs#fnncl-0001-00004 "Budget"
+* extension[fundingSource].valueCodeableConcept = $financing-source-cs#fnncl-0001-00004 "Byudjet"
 
 * responsibleOrganization[0]
   * organization = Reference(Organization/example-organization)

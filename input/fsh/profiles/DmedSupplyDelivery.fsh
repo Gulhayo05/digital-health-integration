@@ -3,14 +3,13 @@ Parent: UZCoreSupplyDelivery
 Id: dmed-supply-delivery
 Title: "DMED SupplyDelivery Profile"
 Description: "Integration profile for physical transfer of goods between warehouses and returns in DMED."
-* ^status = #active
+* ^status = #draft
 * ^experimental = true
-* ^publisher = "DHP Integration"
 
 
 * identifier[delivery] ^short = "Unique identifier of the transfer or return document"
 * identifier[delivery].value 1..1
-* identifier[delivery].value ^short = "DMED transactions.uuid"
+* identifier[delivery].value ^short = "Transfer or return transaction UUID"
 
 * suppliedItem
   * itemReference only Reference(UZCoreInventoryItem)
@@ -45,7 +44,7 @@ Usage: #example
 
 * suppliedItem[0]
   * itemReference = Reference(InventoryItem/example-dmed-inventory-item-lot)
-  * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
+  * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
   * quantity.value = 40
 
 * occurrenceDateTime = "2026-10-28T14:30:00Z"
@@ -70,7 +69,7 @@ Usage: #example
 
 * suppliedItem[0]
   * itemReference = Reference(InventoryItem/example-dmed-inventory-item-lot)
-  * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
+  * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
   * quantity.value = 5
   * extension[returnReason].valueString = "Damaged ampoules found on receipt"
 

@@ -437,7 +437,7 @@ Usage: #definition
 * publisher = "Uzinfocom"
 * responsible = "Ministry of Health of the Republic of Uzbekistan"
 * date = "2026-11-18"
-* description = "Naming system for warehouse transaction identifiers assigned by the warehouse information system (e.g., DMED transactions.uuid) to inventory reports."
+* description = "Naming system for warehouse transaction identifiers assigned by the warehouse information system to inventory reports."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
 * usage = "Used in InventoryReport.identifier.system to identify the warehouse transaction that produced the inventory report. Values must be unique across participating systems within this namespace; UUIDs are recommended."
 * uniqueId[0].type = #uri

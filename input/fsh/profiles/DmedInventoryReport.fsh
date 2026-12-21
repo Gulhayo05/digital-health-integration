@@ -3,9 +3,8 @@ Parent: UZCoreInventoryReport
 Id: dmed-inventory-report
 Title: "DMED InventoryReport Profile"
 Description: "Integration profile for absolute post-operation balance snapshot (countType = #snapshot) in DMED."
-* ^status = #active
+* ^status = #draft
 * ^experimental = true
-* ^publisher = "DHP Integration"
 
 * identifier ^slicing.discriminator.type = #value
 * identifier ^slicing.discriminator.path = "system"
@@ -16,7 +15,7 @@ Description: "Integration profile for absolute post-operation balance snapshot (
 * identifier[inventoryReport].system 1..1 MS
 * identifier[inventoryReport].system = $inventory-report-number
 * identifier[inventoryReport].value 1..1 MS
-* identifier[inventoryReport].value ^short = "DMED transactions.uuid"
+* identifier[inventoryReport].value ^short = "Warehouse transaction UUID"
 
 * reporter only Reference(UZCorePractitioner)
 * reporter ^short = "Warehouse manager or nurse who executed transaction"
@@ -53,5 +52,5 @@ Usage: #example
   * location = Reference(Location/example-location-2)
   * item[0]
     * item.reference = Reference(InventoryItem/example-dmed-inventory-item-lot)
-    * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
+    * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
     * quantity.value = 120

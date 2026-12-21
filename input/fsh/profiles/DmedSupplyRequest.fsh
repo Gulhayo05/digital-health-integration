@@ -3,15 +3,14 @@ Parent: UZCoreSupplyRequest
 Id: dmed-supply-request
 Title: "DMED SupplyRequest Profile"
 Description: "Integration profile for department requisition line items (1 resource per requested line) in DMED."
-* ^status = #active
+* ^status = #draft
 * ^experimental = true
-* ^publisher = "DHP Integration"
 
 * identifier[request] ^short = "Unique identifier of the requisition line"
 * identifier[request].value 1..1
-* identifier[request].value ^short = "DMED transaction_details.uuid"
+* identifier[request].value ^short = "Requisition line UUID"
 
-* extension[groupIdentifier].valueIdentifier.value ^short = "\"DMED-\" + DMED transactions.document_number"
+* extension[groupIdentifier].valueIdentifier.value ^short = "Requisition document number"
 
 * requester only Reference(UZCorePractitioner)
 
@@ -51,7 +50,7 @@ Usage: #example
 
 * item.reference = Reference(Medication/example-neomycin-atc-medication)
 
-* quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
+* quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
 * quantity.value = 50
 
-* extension[fundingSource].valueCodeableConcept = $financing-source-cs#fnncl-0001-00004 "Budget"
+* extension[fundingSource].valueCodeableConcept = $financing-source-cs#fnncl-0001-00004 "Byudjet"

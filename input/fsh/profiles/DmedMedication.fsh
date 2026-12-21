@@ -2,13 +2,12 @@ Profile: DMEDMedication
 Parent: UZCoreMedication
 Id: dmed-medication
 Title: "DMED Medication Profile"
-Description: "Medicinal products from the Pharmcommittee registry (medication_type = drug) transferred from DMED Sklad."
-* ^status = #active
+Description: "Medicinal products from the Pharmaceutical Committee registry transferred from DMED Sklad."
+* ^status = #draft
 * ^experimental = true
-* ^publisher = "DHP Integration"
 
-* identifier[uzpharmBoxGroupID].value ^short = "DMED medication_drug_trade_names.uzpharminfo_id"
-* identifier[globalTradeItemID].value ^short = "DMED medication_drug_trade_names.GTIN"
+* identifier[uzpharmBoxGroupID].value ^short = "uzpharminfo.uz box group ID"
+* identifier[globalTradeItemID].value ^short = "GTIN of the package"
 
 * doseForm from DMEDPrescriptionDoseFormVS (extensible)
 
@@ -24,20 +23,20 @@ Usage: #example
 * status = #active
 
 * identifier[uzpharmBoxGroupID].value = "48213"
-* identifier[globalTradeItemID].value = "04780001234567"
+* identifier[globalTradeItemID].value = "04780001234562"
 
 * code
   * text = "ДИКЛОФЕНАК 75 мг/3 мл"
-  * coding = $medical-product-classification#M01AB05
+  * coding = $atc#M01AB05 "diclofenac"
 
 * doseForm = DMEDPrescriptionDoseFormCS#51 "Раствор для инъекций"
 
 * ingredient[0]
   * item.concept.text = "Диклофенак натрия"
   * strengthRatio
-    * numerator = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
+    * numerator = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
     * numerator.value = 75
-    * denominator = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
+    * denominator = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampula"
     * denominator.value = 1
 
 * marketingAuthorizationHolder = Reference(Organization/example-organization)
