@@ -5,7 +5,6 @@ Title: "Medical Equipment Device"
 Description: "Integration profile for medical equipment cards transferred from the JihozMed system to the DHP Supplies component."
 * ^status = #draft
 * ^experimental = true
-* ^publisher = "DHP Integration"
 
 // identifier is sliced by system in UZ Core Device; JihozMed adds its card UUID and both inventory numbers.
 * identifier 1..* MS
