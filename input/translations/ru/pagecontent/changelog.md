@@ -2,11 +2,11 @@
 
 #### Добавлено
 
-Новое внутреннее расширение [Eligibility Part Revision](StructureDefinition-eligibility-part-revision.html): сервис льготной госпитализации DHP ставит его на собранные им ресурсы, по одной метке на каждую часть исходных данных, чтобы документ формы 066 собирался только из актуальных ресурсов. Другим системам не нужно его ставить, и его можно не учитывать.
-
 <!-- Needs the UZ Core release with UZCoreEvidenceRequestTask (uzinfocom-org/digital-health-ig) -->
 
-[Public Health Evidence Request Task](StructureDefinition-public-health-evidence-request-task.html) фиксирует запрос на сбор доказательств, который сотрудник Минздрава создаёт в административной панели PHR по подтверждённым случаям или результатам исследований проб; примеры: [выполненный](Task-example-public-health-evidence-request.html) и [созданный ошибочно](Task-example-public-health-evidence-request-cancelled.html). Отменённый запрос и запрос, созданный ошибочно, должны содержать причину.
+[Public Health Evidence Request Task](StructureDefinition-public-health-evidence-request-task.html) фиксирует запрос на сбор доказательств, который сотрудник Минздрава создаёт в административной панели PHR по подтверждённым случаям или результатам исследований проб; примеры: [выполненный](Task-example-public-health-evidence-request.html) и [созданный ошибочно](Task-example-public-health-evidence-request-entered-in-error.html). Отменённый запрос и запрос, созданный ошибочно, должны содержать причину.
+
+Новое внутреннее расширение [Eligibility Part Revision](StructureDefinition-eligibility-part-revision.html): сервис льготной госпитализации DHP ставит его на собранные им ресурсы, по одной метке на каждую часть исходных данных, чтобы документ формы 066 собирался только из актуальных ресурсов. Другим системам не нужно его ставить, и его можно не учитывать.
 
 ### Версия 0.15.0
 

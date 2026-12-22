@@ -16,7 +16,7 @@ POST [base]/Task
 Content-Type: application/fhir+json
 ```
 
-Mark as completed or cancel: read the request, change `status`, set `lastModified` to the date, and add `note` or `statusReason`, and send it back:
+Mark as completed or cancel: read the request, change `status`, set `lastModified` to the date, add `note` or `statusReason`, and send it back:
 
 ```http
 PUT [base]/Task/[id]

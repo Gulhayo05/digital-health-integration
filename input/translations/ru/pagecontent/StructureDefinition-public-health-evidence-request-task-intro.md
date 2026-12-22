@@ -74,6 +74,6 @@ Must Support означает, что система должна заполня
 }
 ```
 
-Полные примеры: [выполненный запрос](Task-example-public-health-evidence-request.html), [запрос, созданный ошибочно](Task-example-public-health-evidence-request-cancelled.html).
+Полные примеры: [выполненный запрос](Task-example-public-health-evidence-request.html), [запрос, созданный ошибочно](Task-example-public-health-evidence-request-entered-in-error.html).
 
 Чтение и обновление запросов — в разделе [Quick Start](#quick-start).

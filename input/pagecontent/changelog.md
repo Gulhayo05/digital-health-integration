@@ -6,7 +6,7 @@
 
 <!-- Needs the UZ Core release with UZCoreEvidenceRequestTask (uzinfocom-org/digital-health-ig) -->
 
-[Public Health Evidence Request Task](StructureDefinition-public-health-evidence-request-task.html) records an evidence collection request that a Ministry of Health employee creates in the PHR administration panel from confirmed cases or specimen test results, with [completed](Task-example-public-health-evidence-request.html) and [created in error](Task-example-public-health-evidence-request-cancelled.html) examples. A cancelled request or a request created in error must state the reason.
+[Public Health Evidence Request Task](StructureDefinition-public-health-evidence-request-task.html) records an evidence collection request that a Ministry of Health employee creates in the PHR administration panel from confirmed cases or specimen test results, with [completed](Task-example-public-health-evidence-request.html) and [created in error](Task-example-public-health-evidence-request-entered-in-error.html) examples. A cancelled request or a request created in error must state the reason.
 
 ### Version 0.15.0
 

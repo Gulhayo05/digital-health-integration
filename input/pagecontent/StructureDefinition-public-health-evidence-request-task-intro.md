@@ -1,4 +1,4 @@
-Public Health Evidence Request Task records a request to collect evidence that a Ministry of Health employee creates in the PHR administration panel. The employee selects confirmed cases ([Condition](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-condition.html)) or specimen test results ([Observation](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-observation.html)), states the subject and description, and later marks the request as completed or cancels it. The request has no assignees, deadlines or execution control, sends no notifications, and is never deleted: it stays in the list with its status. The profile is based on [UZ Core Task Evidence Request](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-evidence-request-task.html).
+Public Health Evidence Request Task records a request to collect evidence that a Ministry of Health employee creates in the PHR administration panel. The employee selects confirmed cases ([Condition](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-condition.html)) or specimen test results ([Observation](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-observation.html)), states the title and description, and later marks the request as completed or cancels it. The request has no assignees, deadlines or execution control, sends no notifications, and is never deleted: it stays in the list with its status. The profile is based on [UZ Core Task Evidence Request](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-evidence-request-task.html).
 
 ### Mandatory and Must Support data elements
 
@@ -6,7 +6,7 @@ Must Support means the system must populate the element when the data is availab
 
 #### Each Task Must Have
 
-Each request requires a status, the intent `order`, the evidence collection request code, the subject and description, the date the request was created, and at least one basis: a confirmed case or a specimen test result. A cancelled request or a request created in error must state the reason.
+Each request requires a status, the intent `order`, the evidence collection request code, the title and description, the date the request was created, and at least one basis: a confirmed case or a specimen test result. A cancelled request or a request created in error must state the reason.
 
 #### Each Task Must Support
 
@@ -72,6 +72,6 @@ When the request turns out to be a duplicate or to have a wrong basis, the emplo
 }
 ```
 
-Full examples: [completed request](Task-example-public-health-evidence-request.html), [request created in error](Task-example-public-health-evidence-request-cancelled.html).
+Full examples: [completed request](Task-example-public-health-evidence-request.html), [request created in error](Task-example-public-health-evidence-request-entered-in-error.html).
 
 See the [Quick Start](#quick-start) for reading and updating requests.

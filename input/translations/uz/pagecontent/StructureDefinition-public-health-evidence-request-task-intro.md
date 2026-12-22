@@ -74,6 +74,6 @@ So'rov takroriy yoki noto'g'ri asos bilan yaratilgan bo'lsa, xodim uni xato yara
 }
 ```
 
-To'liq misollar: [bajarilgan so'rov](Task-example-public-health-evidence-request.html), [xato yaratilgan so'rov](Task-example-public-health-evidence-request-cancelled.html).
+To'liq misollar: [bajarilgan so'rov](Task-example-public-health-evidence-request.html), [xato yaratilgan so'rov](Task-example-public-health-evidence-request-entered-in-error.html).
 
 So'rovlarni o'qish va yangilash — [Quick Start](#quick-start) bo'limida.

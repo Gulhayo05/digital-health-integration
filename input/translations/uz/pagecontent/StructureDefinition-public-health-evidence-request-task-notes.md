@@ -18,7 +18,7 @@ POST [base]/Task
 Content-Type: application/fhir+json
 ```
 
-Bajarildi deb belgilash yoki bekor qilish: so'rovni o'qing, `status`ni o'zgartiring, `lastModified`ga sanani yozing va `note` yoki `statusReason` qo'shing va qayta yuboring:
+Bajarildi deb belgilash yoki bekor qilish: so'rovni o'qing, `status`ni o'zgartiring, `lastModified`ga sanani yozing, `note` yoki `statusReason` qo'shing va qayta yuboring:
 
 ```http
 PUT [base]/Task/[id]

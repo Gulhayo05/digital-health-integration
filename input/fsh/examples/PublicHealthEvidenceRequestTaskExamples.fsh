@@ -40,7 +40,7 @@ Usage: #example
 * input[basis][=].valueReference = Reference(Condition/example-public-health-case)
 * note[0].text = "Namunalar olindi, natijalar LIS SESda"
 
-Instance: example-public-health-evidence-request-cancelled
+Instance: example-public-health-evidence-request-entered-in-error
 InstanceOf: PublicHealthEvidenceRequestTask
 Title: "Example Public Health Evidence Request Task - Created In Error"
 Description: "Evidence collection request cancelled because it duplicated another request; the request is kept with its status."

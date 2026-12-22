@@ -1,4 +1,4 @@
-Invariant: public-health-task-1
+Invariant: pher-1
 Description: "A cancelled or entered-in-error evidence request must state the reason"
 Severity: #error
 Expression: "(status = 'cancelled' or status = 'entered-in-error') implies statusReason.exists()"
@@ -18,4 +18,4 @@ Description: "Evidence collection request that a Ministry of Health employee cre
 
 * statusReason ^short = "Reason the request was cancelled: no longer needed or created in error"
 
-* obeys public-health-task-1
+* obeys pher-1

@@ -18,7 +18,7 @@ POST [base]/Task
 Content-Type: application/fhir+json
 ```
 
-Отметка о выполнении или отмена: прочитайте запрос, измените `status`, укажите дату в `lastModified` и добавьте `note` или `statusReason` и отправьте обратно:
+Отметка о выполнении или отмена: прочитайте запрос, измените `status`, укажите дату в `lastModified`, добавьте `note` или `statusReason` и отправьте обратно:
 
 ```http
 PUT [base]/Task/[id]
