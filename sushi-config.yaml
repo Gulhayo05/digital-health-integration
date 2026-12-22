@@ -134,6 +134,8 @@ pages:
     title: Psychiatry
   cancer.md:
     title: Cancer
+  dmed-warehouse.md:
+    title: DMED Warehouse
   hepatitis.md:
     title: Hepatitis
   prescription.md:

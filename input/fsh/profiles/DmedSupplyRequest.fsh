@@ -32,23 +32,23 @@ Description: "Integration profile for department requisition line items (1 resou
 Instance: example-dmed-supply-request-line1
 InstanceOf: DMEDSupplyRequest
 Title: "Example DMED SupplyRequest - Line Item 1"
-Description: "Example department supply requisition line item for medication."
+Description: "Surgery department requisition line for 50 ampoules of diclofenac from the central pharmacy warehouse, completed when the department received the transfer of 40."
 Usage: #example
 
-* status = #active
+* status = #completed
 
-* identifier[request].value = "019a4b75-6e10-7bd0-96da-b49b87531024"
+* identifier[request].value = "019a4b70-1a2b-7c3d-8e4f-5a6b7c8d9e01"
 * extension[groupIdentifier].valueIdentifier.value = "DMED-REQ-2026-00412"
 
 * authoredOn = "2026-10-28T09:15:00Z"
 
 * requester = Reference(Practitioner/example-practitioner)
 
-* deliverFrom = Reference(Location/example-location-1)
+* deliverFrom = Reference(Location/example-dmed-central-warehouse)
 
-* deliverTo = Reference(Location/example-location-2)
+* deliverTo = Reference(Location/example-dmed-department-warehouse)
 
-* item.reference = Reference(Medication/example-neomycin-atc-medication)
+* item.reference = Reference(Medication/example-dmed-medication-diclofenac)
 
 * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
 * quantity.value = 50

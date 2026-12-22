@@ -17,6 +17,9 @@ Description: "Integration profile for absolute post-operation balance snapshot (
 * identifier[inventoryReport].value 1..1 MS
 * identifier[inventoryReport].value ^short = "Warehouse transaction UUID"
 
+* countType = #snapshot
+* countType ^short = "Always snapshot: the balance after the operation, never the change"
+
 * reporter only Reference(UZCorePractitioner)
 * reporter ^short = "Warehouse manager or nurse who executed transaction"
 
@@ -36,11 +39,13 @@ Description: "Integration profile for absolute post-operation balance snapshot (
 Instance: example-dmed-inventory-report-snapshot
 InstanceOf: DMEDInventoryReport
 Title: "Example DMED InventoryReport - Snapshot"
-Description: "Example snapshot inventory report of warehouse stock balances after transaction execution."
+Description: "Balance of the central pharmacy lot after 40 ampoules were transferred to the surgery department warehouse."
 Usage: #example
 
 * status = #active
 * countType = #snapshot
+* operationType = $inventory-operation-type-cs#invop-0001-00002 "Subtraction"
+* operationTypeReason = $inventory-operation-reason-cs#invrs-0001-00006 "Transfer out"
 
 * identifier[inventoryReport].value = "019a4b75-6e10-7bd0-96da-b49b87531024"
 
@@ -49,7 +54,7 @@ Usage: #example
 * reporter = Reference(Practitioner/example-practitioner)
 
 * inventoryListing[0]
-  * location = Reference(Location/example-location-2)
+  * location = Reference(Location/example-dmed-central-warehouse)
   * item[0]
     * item.reference = Reference(InventoryItem/example-dmed-inventory-item-lot)
     * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"

@@ -32,10 +32,10 @@ Usage: #example
 * status = #active
 * identifier[inventoryItem].value = "b9f84812-4011-47ac-a15e-5ce82d90eef1"
 
-* productReference = Reference(Medication/example-medication)
+* productReference = Reference(Medication/example-dmed-medication-diclofenac)
 
 * instance
-  * location = Reference(Location/example-location-1)
+  * location = Reference(Location/example-dmed-central-warehouse)
   * lotNumber = "SER2026-09"
   * expiry = "2028-12-31"
 

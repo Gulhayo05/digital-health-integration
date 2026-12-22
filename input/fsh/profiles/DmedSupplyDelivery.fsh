@@ -33,14 +33,14 @@ Description: "Integration profile for physical transfer of goods between warehou
 Instance: example-dmed-supply-delivery-transfer
 InstanceOf: DMEDSupplyDelivery
 Title: "Example DMED SupplyDelivery - Transfer"
-Description: "Example physical supply delivery fulfillment for requested medication."
+Description: "Transfer of 40 ampoules from the central pharmacy warehouse to the surgery department warehouse, which completes the requisition line for 50: DMED does not deliver the remaining 10 later."
 Usage: #example
 
 * status = #completed
 
 * identifier[delivery].value = "019a4b75-6e10-7bd0-96da-b49b87531024"
 
-* basedOn[0] = Reference(example-dmed-supply-request-line1)
+* basedOn[0] = Reference(SupplyRequest/example-dmed-supply-request-line1)
 
 * suppliedItem[0]
   * itemReference = Reference(InventoryItem/example-dmed-inventory-item-lot)
@@ -49,9 +49,9 @@ Usage: #example
 
 * occurrenceDateTime = "2026-10-28T14:30:00Z"
 
-* extension[deliverFrom].valueReference = Reference(Location/example-location-1)
+* extension[deliverFrom].valueReference = Reference(Location/example-dmed-central-warehouse)
 
-* destination = Reference(Location/example-location-2)
+* destination = Reference(Location/example-dmed-department-warehouse)
 
 * supplier = Reference(Organization/example-organization)
 
@@ -68,16 +68,16 @@ Usage: #example
 * identifier[delivery].value = "019a4b80-2c41-7d10-8e3a-3f6b1c2d9a51"
 
 * suppliedItem[0]
-  * itemReference = Reference(InventoryItem/example-dmed-inventory-item-lot)
+  * itemReference = Reference(InventoryItem/example-dmed-inventory-item-department-lot)
   * quantity = UnitOfPrimaryPackageCS#pac-0001-00002 "Ampoule"
   * quantity.value = 5
   * extension[returnReason].valueString = "Damaged ampoules found on receipt"
 
 * occurrenceDateTime = "2026-10-29T10:00:00Z"
 
-* extension[deliverFrom].valueReference = Reference(Location/example-location-2)
+* extension[deliverFrom].valueReference = Reference(Location/example-dmed-department-warehouse)
 
-* destination = Reference(Location/example-location-1)
+* destination = Reference(Location/example-dmed-central-warehouse)
 
 * supplier = Reference(Organization/example-organization)
 
