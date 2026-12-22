@@ -163,7 +163,6 @@ Alias: $screening-patient-id = https://dhp.uz/fhir/core/sid/pid/uz/screening
 Alias: $screening-practitioner-id = https://dhp.uz/fhir/core/sid/pro/uz/screening
 Alias: $screening-program-type-id = https://dhp.uz/fhir/core/sid/prg/uz/program
 Alias: $inventory-report-number = https://dhp.uz/fhir/core/sid/doc/uz/inventory-report
-Alias: $financing-source-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/financing-source-cs
 Alias: $nationality-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/nationality-cs
 Alias: $doc-typecodes = http://hl7.org/fhir/ValueSet/doc-typecodes
 Alias: $mimetypes = http://hl7.org/fhir/ValueSet/mimetypes
@@ -349,8 +348,24 @@ Alias: $flag-category = http://terminology.hl7.org/CodeSystem/flag-category
 Alias: $workflow-reason = http://hl7.org/fhir/StructureDefinition/workflow-reason
 Alias: $workflow-statusReason = http://hl7.org/fhir/StructureDefinition/workflow-statusReason
 
+// Public health laboratory
+Alias: $sanitary-sampling-act-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sampling-act
+Alias: $sanitary-sample-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample
+Alias: $sanitary-lab-accession-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-accession
+Alias: $sanitary-lab-result-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-result
+Alias: $sanitary-lab-report-number = https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-report
+
 // Ambulance
 Alias: $ambulance-call-card-number = https://dhp.uz/fhir/core/sid/doc/uz/ambulance-call-card
 Alias: $encounter-reason-use-ambulance-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-reason-use-ambulance-cs
 Alias: $encounter-subject-status-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-subject-status-cs
 Alias: $encounter-type-ambulance-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/encounter-type-ambulance-cs
+
+// JihozMed
+Alias: $device-availability-status = http://hl7.org/fhir/device-availability-status
+Alias: $device-classification-cs = https://terminology.dhp.uz/fhir/integrations/CodeSystem/device-classification-cs
+Alias: $financing-source-cs = https://terminology.dhp.uz/fhir/core/CodeSystem/financing-source-cs
+Alias: $iso-3166-2-vs = https://terminology.dhp.uz/fhir/core/ValueSet/iso-3166-2-vs
+Alias: $jihozmed-card-uuid = https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed-uuid
+Alias: $jihozmed-inventory-number = https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed
+Alias: $uzasbo-inventory-number = https://dhp.uz/fhir/core/sid/prd/uz/device/uzasbo

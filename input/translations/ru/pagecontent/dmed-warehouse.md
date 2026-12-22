@@ -12,7 +12,7 @@
 
 DMED Sklad ведёт учёт лекарственных средств клиники на центральном аптечном складе и на складах отделений. Каждая складская операция - поступление от поставщика, требование отделения, перемещение между складами, возврат, использование на пациентах или списание - передаётся в DHP в виде отдельных атомарных ресурсов FHIR. Ресурсы соответствуют профилям DMED, указанным в каждом разделе, а в остальных случаях - профилям [UZ Core](https://dhp.uz/fhir/core/ru/artifacts.html).
 
-Само лекарственное средство идентифицируется по идентификатору группы упаковок uzpharminfo.uz и GTIN и кодируется по ATC, поэтому оно совпадает с реестром Фармакологического комитета. Статусы, тип операции и причина операции используют системы кодов UZ Core. Лекарственные формы DMED и единицы упаковки, в которых DMED считает остатки (ампула, флакон, блистер, коробка и т. д.), специфичны для DMED и используют локальные коды: [DMEDPrescriptionDoseFormVS](ValueSet-dmed-prescription-dose-form-vs.html) и [UnitOfPackageVS](ValueSet-unit-of-package-vs.html), который берёт единицы первичной упаковки из [UnitOfPrimaryPackageCS](CodeSystem-unit-of-primary-package-cs.html), а вторичной - из [UnitOfSecondaryPackageCS](CodeSystem-unit-of-secondary-package-cs.html). Источник финансирования партии использует источники финансирования UZ Core.
+Само лекарственное средство идентифицируется по идентификатору группы упаковок uzpharminfo.uz и GTIN и кодируется по ATC, поэтому оно совпадает с реестром Фармакологического комитета. Статусы, тип операции и причина операции используют системы кодов UZ Core. Лекарственные формы DMED и единицы упаковки, в которых DMED считает остатки (ампула, флакон, блистер, коробка и т. д.), специфичны для DMED и используют локальные коды: [DMEDPrescriptionDoseFormVS](ValueSet-dmed-prescription-dose-form-vs.html) и [UnitOfPackageVS](ValueSet-unit-of-package-vs.html), который берёт единицы первичной упаковки из [UnitOfPrimaryPackageCS](CodeSystem-unit-of-primary-package-cs.html), а вторичной - из [UnitOfSecondaryPackageCS](CodeSystem-unit-of-secondary-package-cs.html). Источник финансирования партии использует [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) - источники финансирования UZ Core и локальные источники финансирования закупок, общие с интеграцией JihozMed.
 
 Типичная запись связывает воедино: [лекарственное средство](#registering-a-medicine), по одной [партии](#recording-a-stock-lot) на каждую партию и склад, [остаток](#reporting-stock-balances) после каждой операции, [строки требования](#requesting-stock) отделения и [перемещения и возвраты](#transferring-stock) между складами. Каждая партия, остаток и перемещение указывают свой [склад](#supporting-resources). В разделе [Сценарии](#use-cases) для каждой складской операции перечислены ресурсы, которые нужно передать.
 
@@ -57,10 +57,10 @@ DMED Sklad ведёт учёт лекарственных средств кли�
 | Срок годности | - | `2028-12-31` | `instance.expiry` |
 | Единица упаковки | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `unit-of-primary-package-cs#pac-0001-00002` (Ампула) | `baseUnit` |
 | Количество единиц в упаковке | - | `10` | `netContent.value` |
-| Источник финансирования | [FinancingSourceVS](https://dhp.uz/fhir/core/ValueSet-financing-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Бюджет) | `extension[fundingSource]` |
+| Источник финансирования | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Бюджет) | `extension[fundingSource]` |
 | Ответственная организация | [InventoryItemResponsibleOrganizationRoleVS](https://dhp.uz/fhir/core/ValueSet-inventoryitem-responsible-organization-role-vs.html) | `inventoryitem-responsible-organization-role-cs#other` (Другое), со ссылкой на [Organization](#supporting-resources) | `responsibleOrganization.role`, `responsibleOrganization.organization` |
 
-Источник финансирования привязан с силой required: передавайте один из источников финансирования UZ Core. Когда партия полностью израсходована или списана, передайте остаток `0` и установите `status` InventoryItem в `inactive`.
+Источник финансирования привязан с силой required: передавайте код из AcquisitionFundingSourceVS. Когда партия полностью израсходована или списана, передайте остаток `0` и установите `status` InventoryItem в `inactive`.
 
 ### Передача остатков (InventoryReport) {#reporting-stock-balances}
 
@@ -100,7 +100,7 @@ DMED Sklad ведёт учёт лекарственных средств кли�
 | Статус | [SupplyRequestStatusVS](https://dhp.uz/fhir/core/ValueSet-supply-request-status-vs.html) | `completed` | `status` |
 | Запрашиваемое лекарственное средство | - | ссылка на [DMEDMedication](#registering-a-medicine) | `item.reference` |
 | Запрашиваемое количество | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `50` `unit-of-primary-package-cs#pac-0001-00002` (Ампула) | `quantity` |
-| Источник финансирования | [FinancingSourceVS](https://dhp.uz/fhir/core/ValueSet-financing-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Бюджет) | `extension[fundingSource]` |
+| Источник финансирования | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Бюджет) | `extension[fundingSource]` |
 | Дата требования | - | `2026-10-28T09:15:00Z` | `authoredOn` |
 | Запрашивающий сотрудник | - | ссылка на [Practitioner](#supporting-resources) | `requester` |
 | Склад, к которому обращено требование | - | ссылка на [Location](#supporting-resources) | `deliverFrom` |

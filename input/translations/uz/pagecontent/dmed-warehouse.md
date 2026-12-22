@@ -12,7 +12,7 @@ Ushbu sahifada klinika ombor tizimi DMED Sklad partiyalar, qoldiqlar, bo'lim tal
 
 DMED Sklad klinikaning markaziy dorixona omboridagi va bo'lim omborlaridagi dori vositalarini hisobga oladi. Har bir ombor operatsiyasi - yetkazib beruvchidan kirim, bo'lim talabnomasi, omborlar o'rtasida ko'chirish, qaytarish, bemorlarda ishlatish yoki hisobdan chiqarish - DHP'ga alohida, atomar FHIR resurslari sifatida uzatiladi. Resurslar har bir bo'limda ko'rsatilgan DMED profillariga, qolgan hollarda esa [UZ Core](https://dhp.uz/fhir/core/uz/artifacts.html) profillariga mos keladi.
 
-Dori vositasining o'zi uzpharminfo.uz qadoqlar guruhi identifikatori va GTIN bo'yicha aniqlanadi hamda ATC bo'yicha kodlanadi, shuning uchun u Farmatsevtika qo'mitasi reyestriga mos keladi. Statuslar, operatsiya turi va operatsiya sababi UZ Core kod tizimlaridan foydalanadi. DMED dori shakllari va DMED qoldiqni hisoblaydigan qadoq birliklari (ampula, flakon, blister, quti va hokazo) DMED'ga xos bo'lib, mahalliy kodlardan foydalanadi: [DMEDPrescriptionDoseFormVS](ValueSet-dmed-prescription-dose-form-vs.html) va [UnitOfPackageVS](ValueSet-unit-of-package-vs.html); ikkinchisi birlamchi qadoq birliklarini [UnitOfPrimaryPackageCS](CodeSystem-unit-of-primary-package-cs.html)dan, ikkilamchilarini esa [UnitOfSecondaryPackageCS](CodeSystem-unit-of-secondary-package-cs.html)dan oladi. Partiyaning moliyalashtirish manbasi UZ Core moliyalashtirish manbalaridan foydalanadi.
+Dori vositasining o'zi uzpharminfo.uz qadoqlar guruhi identifikatori va GTIN bo'yicha aniqlanadi hamda ATC bo'yicha kodlanadi, shuning uchun u Farmatsevtika qo'mitasi reyestriga mos keladi. Statuslar, operatsiya turi va operatsiya sababi UZ Core kod tizimlaridan foydalanadi. DMED dori shakllari va DMED qoldiqni hisoblaydigan qadoq birliklari (ampula, flakon, blister, quti va hokazo) DMED'ga xos bo'lib, mahalliy kodlardan foydalanadi: [DMEDPrescriptionDoseFormVS](ValueSet-dmed-prescription-dose-form-vs.html) va [UnitOfPackageVS](ValueSet-unit-of-package-vs.html); ikkinchisi birlamchi qadoq birliklarini [UnitOfPrimaryPackageCS](CodeSystem-unit-of-primary-package-cs.html)dan, ikkilamchilarini esa [UnitOfSecondaryPackageCS](CodeSystem-unit-of-secondary-package-cs.html)dan oladi. Partiyaning moliyalashtirish manbasi [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html)dan foydalanadi: UZ Core moliyalashtirish manbalari va JihozMed integratsiyasi bilan umumiy bo'lgan mahalliy xarid moliyalashtirish manbalari.
 
 Odatiy yozuv quyidagilarni bog'laydi: [dori vositasi](#registering-a-medicine), har bir partiya va ombor uchun bitta [partiya yozuvi](#recording-a-stock-lot), har bir operatsiyadan keyingi [qoldiq](#reporting-stock-balances), bo'lim tuzgan [talabnoma qatorlari](#requesting-stock) va zaxirani omborlar o'rtasida ko'chiradigan [ko'chirish va qaytarishlar](#transferring-stock). Har bir partiya, qoldiq va ko'chirish o'zi tegishli bo'lgan [omborni](#supporting-resources) ko'rsatadi. [Foydalanish holatlari](#use-cases) bo'limida har bir ombor operatsiyasi uchun qaysi resurslarni yuborish kerakligi keltirilgan.
 
@@ -57,10 +57,10 @@ Misollar: [example-dmed-inventory-item-lot](InventoryItem-example-dmed-inventory
 | Yaroqlilik muddati | - | `2028-12-31` | `instance.expiry` |
 | Qadoq birligi | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `unit-of-primary-package-cs#pac-0001-00002` (Ampula) | `baseUnit` |
 | Qadoqdagi birliklar soni | - | `10` | `netContent.value` |
-| Moliyalashtirish manbasi | [FinancingSourceVS](https://dhp.uz/fhir/core/ValueSet-financing-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Byudjet) | `extension[fundingSource]` |
+| Moliyalashtirish manbasi | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Byudjet) | `extension[fundingSource]` |
 | Mas'ul tashkilot | [InventoryItemResponsibleOrganizationRoleVS](https://dhp.uz/fhir/core/ValueSet-inventoryitem-responsible-organization-role-vs.html) | `inventoryitem-responsible-organization-role-cs#other` (Boshqa), [Organization](#supporting-resources)ga havola bilan | `responsibleOrganization.role`, `responsibleOrganization.organization` |
 
-Moliyalashtirish manbasi required kuchi bilan bog'langan: UZ Core moliyalashtirish manbalaridan birini yuboring. Partiya to'liq ishlatilganda yoki hisobdan chiqarilganda `0` qoldiq yuboring va InventoryItem `status`ini `inactive` qiling.
+Moliyalashtirish manbasi required kuchi bilan bog'langan: AcquisitionFundingSourceVS'dan kod yuboring. Partiya to'liq ishlatilganda yoki hisobdan chiqarilganda `0` qoldiq yuboring va InventoryItem `status`ini `inactive` qiling.
 
 ### Qoldiqlarni yuborish (InventoryReport) {#reporting-stock-balances}
 
@@ -100,7 +100,7 @@ Misol: [example-dmed-supply-request-line1](SupplyRequest-example-dmed-supply-req
 | Status | [SupplyRequestStatusVS](https://dhp.uz/fhir/core/ValueSet-supply-request-status-vs.html) | `completed` | `status` |
 | So'ralgan dori vositasi | - | [DMEDMedication](#registering-a-medicine)ga havola | `item.reference` |
 | So'ralgan miqdor | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `50` `unit-of-primary-package-cs#pac-0001-00002` (Ampula) | `quantity` |
-| Moliyalashtirish manbasi | [FinancingSourceVS](https://dhp.uz/fhir/core/ValueSet-financing-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Byudjet) | `extension[fundingSource]` |
+| Moliyalashtirish manbasi | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Byudjet) | `extension[fundingSource]` |
 | So'ralgan sana | - | `2026-10-28T09:15:00Z` | `authoredOn` |
 | So'rovchi xodim | - | [Practitioner](#supporting-resources)ga havola | `requester` |
 | Talabnoma yo'llangan ombor | - | [Location](#supporting-resources)ga havola | `deliverFrom` |

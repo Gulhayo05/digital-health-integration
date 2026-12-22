@@ -10,7 +10,7 @@ This page documents how DMED Sklad, the clinic warehouse system, sends stock lot
 
 DMED Sklad keeps the medicines a clinic holds in its central pharmacy warehouse and in its department warehouses. Every warehouse operation - a receipt from a supplier, a department requisition, a transfer between warehouses, a return, a use on patients or a write-off - is sent to the DHP as individual, atomic FHIR resources. Resources conform to the DMED profiles linked in each section, and to [UZ Core](https://dhp.uz/fhir/core/en/artifacts.html) profiles otherwise.
 
-The medicine itself is identified by its uzpharminfo.uz box group ID and its GTIN and coded with ATC, so it matches the Pharmaceutical Committee registry. Statuses, the operation type and the operation reason use the UZ Core code systems. The DMED dose forms and the package units in which DMED counts stock (ampoule, vial, blister, box and so on) are specific to DMED and use local codes: [DMEDPrescriptionDoseFormVS](ValueSet-dmed-prescription-dose-form-vs.html) and [UnitOfPackageVS](ValueSet-unit-of-package-vs.html), which takes the primary package units from [UnitOfPrimaryPackageCS](CodeSystem-unit-of-primary-package-cs.html) and the secondary ones from [UnitOfSecondaryPackageCS](CodeSystem-unit-of-secondary-package-cs.html). The funding source of a lot uses the UZ Core financing sources.
+The medicine itself is identified by its uzpharminfo.uz box group ID and its GTIN and coded with ATC, so it matches the Pharmaceutical Committee registry. Statuses, the operation type and the operation reason use the UZ Core code systems. The DMED dose forms and the package units in which DMED counts stock (ampoule, vial, blister, box and so on) are specific to DMED and use local codes: [DMEDPrescriptionDoseFormVS](ValueSet-dmed-prescription-dose-form-vs.html) and [UnitOfPackageVS](ValueSet-unit-of-package-vs.html), which takes the primary package units from [UnitOfPrimaryPackageCS](CodeSystem-unit-of-primary-package-cs.html) and the secondary ones from [UnitOfSecondaryPackageCS](CodeSystem-unit-of-secondary-package-cs.html). The funding source of a lot uses [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html), the UZ Core financing sources plus local acquisition funding sources, shared with the JihozMed integration.
 
 A typical record links together: the [medicine](#registering-a-medicine), one [stock lot](#recording-a-stock-lot) per lot and warehouse, a [stock balance](#reporting-stock-balances) after every operation, the [requisition lines](#requesting-stock) a department raises, and the [transfers and returns](#transferring-stock) that move stock between warehouses. Every lot, balance and transfer names the [warehouse](#supporting-resources) it belongs to. [Use cases](#use-cases) lists, for each warehouse operation, which resources to send.
 
@@ -55,10 +55,10 @@ Examples: [example-dmed-inventory-item-lot](InventoryItem-example-dmed-inventory
 | Expiry date | - | `2028-12-31` | `instance.expiry` |
 | Package unit | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `unit-of-primary-package-cs#pac-0001-00002` (Ampoule) | `baseUnit` |
 | Units per package | - | `10` | `netContent.value` |
-| Funding source | [FinancingSourceVS](https://dhp.uz/fhir/core/ValueSet-financing-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Budget) | `extension[fundingSource]` |
+| Funding source | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Budget) | `extension[fundingSource]` |
 | Responsible organization | [InventoryItemResponsibleOrganizationRoleVS](https://dhp.uz/fhir/core/ValueSet-inventoryitem-responsible-organization-role-vs.html) | `inventoryitem-responsible-organization-role-cs#other` (Other), with a reference to [Organization](#supporting-resources) | `responsibleOrganization.role`, `responsibleOrganization.organization` |
 
-The funding source is a required binding: send one of the UZ Core financing sources. When a lot is used up or written off completely, send a balance of `0` and set the InventoryItem `status` to `inactive`.
+The funding source is a required binding: send a code from AcquisitionFundingSourceVS. When a lot is used up or written off completely, send a balance of `0` and set the InventoryItem `status` to `inactive`.
 
 ### Reporting stock balances (InventoryReport) {#reporting-stock-balances}
 
@@ -98,7 +98,7 @@ Example: [example-dmed-supply-request-line1](SupplyRequest-example-dmed-supply-r
 | Status | [SupplyRequestStatusVS](https://dhp.uz/fhir/core/ValueSet-supply-request-status-vs.html) | `completed` | `status` |
 | Requested medicine | - | reference to [DMEDMedication](#registering-a-medicine) | `item.reference` |
 | Requested quantity | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `50` `unit-of-primary-package-cs#pac-0001-00002` (Ampoule) | `quantity` |
-| Funding source | [FinancingSourceVS](https://dhp.uz/fhir/core/ValueSet-financing-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Budget) | `extension[fundingSource]` |
+| Funding source | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Budget) | `extension[fundingSource]` |
 | Requested on | - | `2026-10-28T09:15:00Z` | `authoredOn` |
 | Requesting clinician | - | reference to [Practitioner](#supporting-resources) | `requester` |
 | Warehouse asked to supply | - | reference to [Location](#supporting-resources) | `deliverFrom` |
