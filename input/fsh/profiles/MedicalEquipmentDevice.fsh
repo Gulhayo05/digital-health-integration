@@ -62,30 +62,22 @@ Description: "Integration profile for medical equipment cards transferred from t
 * property[manufacturerCountry] ^short = "Country of the manufacturer company (manufacturer_country)"
 
 * extension contains
-    DevicePhoto named devicePhoto 0..* and
     DeviceCountryOfOrigin named countryOfOrigin 0..1 MS and
     DeviceInstallationDate named installationDate 0..1 MS and
     DeviceWarrantyDate named warrantyDate 0..1 MS and
-    DeviceContract named contractInfo 0..1 MS and
-    DeviceInvoice named invoiceInfo 0..1 MS and
     DevicePrice named price 0..1 MS and
-    FundingSourceExtension named fundingSource 0..1 MS and
-    DeviceCreationDate named creationDate 0..1 MS
-* extension[devicePhoto] ^short = "Device photo (images)"
+    FundingSourceExtension named fundingSource 0..1 MS
 * extension[countryOfOrigin] ^short = "Country of manufacture (manufacture_country)"
 * extension[installationDate] ^short = "Installation date (installation_date)"
 * extension[warrantyDate] ^short = "Warranty end date (warranty_period)"
-* extension[contractInfo] ^short = "Purchase contract (contract_number, contract_doc)"
-* extension[invoiceInfo] ^short = "Invoice (invoice, invoice_doc)"
 * extension[price] ^short = "Equipment price in UZS (equipment_price)"
 * extension[fundingSource] ^short = "Funding source (funding_source); not sent when empty"
-* extension[creationDate] ^short = "Date the card was created in JihozMed (created_at)"
 
 
 Instance: example-medical-equipment-device-colonoscope
 InstanceOf: MedicalEquipmentDevice
 Title: "Example Medical Equipment Device - Video Colonoscope"
-Description: "Example device card from JihozMed: a video colonoscope bought in 2018 and in operating condition, with its inventory numbers, classification, contract, invoice, price and funding source."
+Description: "Example device card from JihozMed: a video colonoscope bought in 2018 and in operating condition, with its inventory numbers, classification, price and funding source."
 Usage: #example
 * language = #uz
 
@@ -117,20 +109,11 @@ Usage: #example
 * location = Reference(Location/example-medical-equipment-endoscopy-department)
 * property[manufacturerCountry].valueCodeableConcept = $iso-3166#LT
 
-* extension[devicePhoto].valueAttachment.contentType = #image/jpeg
-* extension[devicePhoto].valueAttachment.url = "https://example.org/jihozmed/images/10001922.jpg"
 * extension[countryOfOrigin].valueCodeableConcept = $iso-3166#LT
 * extension[installationDate].valueDateTime = "2018-05-10"
 * extension[warrantyDate].valueDateTime = "2023-01-01"
-* extension[contractInfo].extension[number].valueString = "CN-UZMED-2018-889"
-* extension[contractInfo].extension[document].valueAttachment.contentType = #application/pdf
-* extension[contractInfo].extension[document].valueAttachment.url = "https://example.org/jihozmed/contracts/CN-UZMED-2018-889.pdf"
-* extension[invoiceInfo].extension[number].valueString = "INV-VTM-2018-001"
-* extension[invoiceInfo].extension[document].valueAttachment.contentType = #application/pdf
-* extension[invoiceInfo].extension[document].valueAttachment.url = "https://example.org/jihozmed/invoices/INV-VTM-2018-001.pdf"
 * extension[price].valueMoney.value = 7431127
 * extension[fundingSource].valueCodeableConcept = $financing-source-cs#fnncl-0001-00012 "Grant"
-* extension[creationDate].valueDateTime = "2024-03-01T10:15:00+05:00"
 
 
 Instance: example-medical-equipment-endoscopy-department

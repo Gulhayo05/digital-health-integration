@@ -31,56 +31,6 @@ Context: Device
 * value[x] 1..1
 * value[x] only dateTime
 
-Extension: DeviceCreationDate
-Id: device-creation-date
-Title: "Device Creation Date"
-Description: "Date and time the device record was created in the source system."
-Context: Device
-* ^status = #draft
-* ^experimental = true
-* value[x] 1..1
-* value[x] only dateTime
-
-Extension: DevicePhoto
-Id: device-photo
-Title: "Device Photo"
-Description: "Photo of the device."
-Context: Device
-* ^status = #draft
-* ^experimental = true
-* value[x] 1..1
-* value[x] only Attachment
-
-Extension: DeviceContract
-Id: device-contract
-Title: "Device Contract"
-Description: "Purchase contract of the device: contract number and the attached contract file."
-Context: Device
-* ^status = #draft
-* ^experimental = true
-* extension contains
-    number 1..1 MS and
-    document 0..1
-* extension[number] ^short = "Contract number"
-* extension[number].value[x] only string
-* extension[document] ^short = "Contract file (PDF or Word)"
-* extension[document].value[x] only Attachment
-
-Extension: DeviceInvoice
-Id: device-invoice
-Title: "Device Invoice"
-Description: "Invoice for the device: invoice number and the attached electronic invoice file."
-Context: Device
-* ^status = #draft
-* ^experimental = true
-* extension contains
-    number 1..1 MS and
-    document 0..1
-* extension[number] ^short = "Invoice number"
-* extension[number].value[x] only string
-* extension[document] ^short = "Electronic invoice file"
-* extension[document].value[x] only Attachment
-
 Extension: DevicePrice
 Id: device-price
 Title: "Device Price"

@@ -19,9 +19,7 @@ Each device has its JihozMed card UUID (`doc_id`) and JihozMed inventory number,
 - the department where the device is installed;
 - the country of the manufacturer company and the country of manufacture;
 - the installation date and warranty end date;
-- the purchase contract and invoice, each with a number and an optional file;
-- the price in Uzbek soum and the funding source;
-- the date the card was created in JihozMed.
+- the price in Uzbek soum and the funding source.
 
 ### Finding an existing Device {#finding}
 
@@ -137,7 +135,7 @@ JihozMed has three device states. "In working condition" is sent as `available` 
 
 #### Adding the purchase data
 
-The remaining JihozMed fields go in this guide's extensions. The contract and invoice are complex extensions with a `number` and an optional `document`; the funding source takes a code from the [funding source](ValueSet-acquisition-funding-source-vs.html) value set, which includes the UZ Core financing source codes. JihozMed converts its own funding source values to these codes before sending, and leaves the extension out when the card has none:
+The remaining JihozMed fields go in this guide's extensions. The funding source takes a code from the [funding source](ValueSet-acquisition-funding-source-vs.html) value set, which includes the UZ Core financing source codes. JihozMed converts its own funding source values to these codes before sending, and leaves the extension out when the card has none:
 
 ```json
 {
@@ -150,17 +148,8 @@ The remaining JihozMed fields go in this guide's extensions. The contract and in
     "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-installation-date",
     "valueDateTime": "2018-05-10"
   }, {
-    "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-contract",
-    "extension": [ {
-      "url": "number",
-      "valueString": "CN-UZMED-2018-889"
-    }, {
-      "url": "document",
-      "valueAttachment": {
-        "contentType": "application/pdf",
-        "url": "https://example.org/jihozmed/contracts/CN-UZMED-2018-889.pdf"
-      }
-    } ]
+    "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-warranty-date",
+    "valueDateTime": "2023-01-01"
   }, {
     "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-price",
     "valueMoney": { "value": 7431127, "currency": "UZS" }
@@ -187,6 +176,6 @@ The remaining JihozMed fields go in this guide's extensions. The contract and in
 }
 ```
 
-The price is always in Uzbek soum (`UZS`), and zero is allowed. The photo, warranty end date, invoice and card creation date follow the same pattern; the [example](Device-example-medical-equipment-device-colonoscope.html) shows all of them.
+The price is always in Uzbek soum (`UZS`), and zero is allowed. The [example](Device-example-medical-equipment-device-colonoscope.html) shows a complete card.
 
 See [Quick Start](#quick-start).

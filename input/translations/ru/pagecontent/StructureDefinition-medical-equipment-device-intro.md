@@ -21,9 +21,7 @@ Medical Equipment Device передаёт одну карточку медици
 - отделение, в котором установлено оборудование;
 - страну компании-производителя и страну производства;
 - дату установки и дату окончания гарантии;
-- договор закупки и счёт-фактуру, каждый с номером и необязательным файлом;
-- цену в узбекских сумах и источник финансирования;
-- дату создания карточки в JihozMed.
+- цену в узбекских сумах и источник финансирования.
 
 ### Поиск существующего Device {#finding}
 
@@ -139,7 +137,7 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
 
 #### Добавление данных о закупке
 
-Остальные поля JihozMed передаются в расширениях этого руководства. Договор и счёт-фактура - составные расширения с `number` и необязательным `document`; источник финансирования берёт код из набора значений [источников финансирования](ValueSet-acquisition-funding-source-vs.html), который включает коды источников финансирования UZ Core. JihozMed переводит свои значения источника финансирования в эти коды перед отправкой и не передаёт расширение, если у карточки его нет:
+Остальные поля JihozMed передаются в расширениях этого руководства. Источник финансирования берёт код из набора значений [источников финансирования](ValueSet-acquisition-funding-source-vs.html), который включает коды источников финансирования UZ Core. JihozMed переводит свои значения источника финансирования в эти коды перед отправкой и не передаёт расширение, если у карточки его нет:
 
 ```json
 {
@@ -152,17 +150,8 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
     "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-installation-date",
     "valueDateTime": "2018-05-10"
   }, {
-    "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-contract",
-    "extension": [ {
-      "url": "number",
-      "valueString": "CN-UZMED-2018-889"
-    }, {
-      "url": "document",
-      "valueAttachment": {
-        "contentType": "application/pdf",
-        "url": "https://example.org/jihozmed/contracts/CN-UZMED-2018-889.pdf"
-      }
-    } ]
+    "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-warranty-date",
+    "valueDateTime": "2023-01-01"
   }, {
     "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-price",
     "valueMoney": { "value": 7431127, "currency": "UZS" }
@@ -189,6 +178,6 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
 }
 ```
 
-Цена всегда указывается в узбекских сумах (`UZS`), нулевое значение допустимо. Фото, дата окончания гарантии, счёт-фактура и дата создания карточки передаются так же; все они показаны в [примере](Device-example-medical-equipment-device-colonoscope.html).
+Цена всегда указывается в узбекских сумах (`UZS`), нулевое значение допустимо. Полная карточка показана в [примере](Device-example-medical-equipment-device-colonoscope.html).
 
 См. [Быстрый старт](#quick-start).

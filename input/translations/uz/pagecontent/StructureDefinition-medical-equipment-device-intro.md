@@ -21,9 +21,7 @@ Har bir uskunada JihozMed karta UUIDsi (`doc_id`) va JihozMed inventar raqami, h
 - uskuna o'rnatilgan bo'lim;
 - ishlab chiqaruvchi kompaniya mamlakati va ishlab chiqarilgan mamlakat;
 - o'rnatilgan sana va kafolat tugash sanasi;
-- har biri raqam va ixtiyoriy fayl bilan xarid shartnomasi va hisob-faktura;
-- o'zbek so'midagi narx va moliyalashtirish manbasi;
-- kartaning JihozMed da yaratilgan sanasi.
+- o'zbek so'midagi narx va moliyalashtirish manbasi.
 
 ### Mavjud Device ni topish {#finding}
 
@@ -139,7 +137,7 @@ JihozMed da uskunaning uchta holati bor. "Ishchi holatda" `availabilityStatus` d
 
 #### Xarid ma'lumotlarini qo'shish
 
-Qolgan JihozMed maydonlari ushbu qo'llanmaning kengaytmalarida uzatiladi. Shartnoma va hisob-faktura `number` va ixtiyoriy `document` dan iborat murakkab kengaytmalardir; moliyalashtirish manbasi UZ Core moliyalashtirish manbalari kodlarini o'z ichiga olgan [moliyalashtirish manbalari](ValueSet-acquisition-funding-source-vs.html) qiymatlar to'plamidan kod oladi. JihozMed o'zining moliyalashtirish manbasi qiymatlarini yuborishdan oldin shu kodlarga o'tkazadi va kartada manba bo'lmasa, kengaytmani yubormaydi:
+Qolgan JihozMed maydonlari ushbu qo'llanmaning kengaytmalarida uzatiladi. Moliyalashtirish manbasi UZ Core moliyalashtirish manbalari kodlarini o'z ichiga olgan [moliyalashtirish manbalari](ValueSet-acquisition-funding-source-vs.html) qiymatlar to'plamidan kod oladi. JihozMed o'zining moliyalashtirish manbasi qiymatlarini yuborishdan oldin shu kodlarga o'tkazadi va kartada manba bo'lmasa, kengaytmani yubormaydi:
 
 ```json
 {
@@ -152,17 +150,8 @@ Qolgan JihozMed maydonlari ushbu qo'llanmaning kengaytmalarida uzatiladi. Shartn
     "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-installation-date",
     "valueDateTime": "2018-05-10"
   }, {
-    "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-contract",
-    "extension": [ {
-      "url": "number",
-      "valueString": "CN-UZMED-2018-889"
-    }, {
-      "url": "document",
-      "valueAttachment": {
-        "contentType": "application/pdf",
-        "url": "https://example.org/jihozmed/contracts/CN-UZMED-2018-889.pdf"
-      }
-    } ]
+    "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-warranty-date",
+    "valueDateTime": "2023-01-01"
   }, {
     "url": "https://dhp.uz/fhir/integrations/StructureDefinition/device-price",
     "valueMoney": { "value": 7431127, "currency": "UZS" }
@@ -189,6 +178,6 @@ Qolgan JihozMed maydonlari ushbu qo'llanmaning kengaytmalarida uzatiladi. Shartn
 }
 ```
 
-Narx har doim o'zbek so'mida (`UZS`) ko'rsatiladi, nol qiymatga ruxsat beriladi. Fotosurat, kafolat tugash sanasi, hisob-faktura va karta yaratilgan sana xuddi shunday uzatiladi; ularning barchasi [namunada](Device-example-medical-equipment-device-colonoscope.html) ko'rsatilgan.
+Narx har doim o'zbek so'mida (`UZS`) ko'rsatiladi, nol qiymatga ruxsat beriladi. To'liq karta [namunada](Device-example-medical-equipment-device-colonoscope.html) ko'rsatilgan.
 
 [Tezkor boshlash](#quick-start) ga qarang.

@@ -46,16 +46,12 @@ JihozMed - система учёта медицинского оборудова
 | Отделение (`responsible_person_department`) | - | ссылка на [Location](#recording-the-department-location) | `location` |
 | Страна компании-производителя (`manufacturer_country`) | [ISO 3166](https://dhp.uz/fhir/core/ru/ValueSet-iso-3166-2-vs.html) | `urn:iso:std:iso:3166#LT` | `property[manufacturerCountry].valueCodeableConcept` |
 | Страна производства (`manufacture_country`) | [ISO 3166](https://dhp.uz/fhir/core/ru/ValueSet-iso-3166-2-vs.html) | `urn:iso:std:iso:3166#LT` | `extension[countryOfOrigin]` |
-| Фото (`images`) | - | JPEG по адресу `https://example.org/jihozmed/images/10001922.jpg` | `extension[devicePhoto]` |
 | Дата установки (`installation_date`) | - | `2018-05-10` | `extension[installationDate]` |
 | Дата окончания гарантии (`warranty_period`) | - | `2023-01-01` | `extension[warrantyDate]` |
-| Договор закупки (`contract_number`, `contract_doc`) | - | номер `CN-UZMED-2018-889`, файл PDF | `extension[contractInfo]` |
-| Счёт-фактура (`invoice`, `invoice_doc`) | - | номер `INV-VTM-2018-001`, файл PDF | `extension[invoiceInfo]` |
 | Цена (`equipment_price`) | - | `7431127` UZS | `extension[price]` |
 | Источник финансирования (`funding_source`) | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00012` (Грант) | `extension[fundingSource]` |
-| Дата создания карточки (`created_at`) | - | `2024-03-01T10:15:00+05:00` | `extension[creationDate]` |
 
-UUID карточки JihozMed и её инвентарный номер, статус, классификация и организация-балансодержатель передаются всегда. Дата производства необязательна, потому что она есть не у каждой карточки в JihozMed. Номер UzASBO, наименование в UzASBO и источник финансирования не передаются, если у карточки их нет.
+UUID карточки JihozMed и её инвентарный номер, статус, классификация и организация-балансодержатель передаются всегда. Дата производства необязательна, потому что она есть не у каждой карточки в JihozMed. Номер UzASBO, наименование в UzASBO и источник финансирования не передаются, если у карточки их нет. Фото (`images`), договор, счёт-фактура и дата создания карточки (`created_at`) не передаются, потому что они не нужны ни в одном сценарии Supplies.
 
 UUID карточки JihozMed (`doc_id`) - постоянный ключ для поиска и обновления Device при изменении инвентарного номера. Инвентарный номер JihozMed остаётся отдельным идентификатором; инвентарный номер UzASBO также передаётся при наличии, у каждого своя система. Пустой номер UzASBO не передаётся. Срезы описаны на [странице профиля](StructureDefinition-medical-equipment-device.html#identifier-slices).
 

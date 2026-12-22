@@ -44,16 +44,12 @@ Example: [example-medical-equipment-device-colonoscope](Device-example-medical-e
 | Department (`responsible_person_department`) | - | reference to [Location](#recording-the-department-location) | `location` |
 | Country of the manufacturer company (`manufacturer_country`) | [ISO 3166](https://dhp.uz/fhir/core/en/ValueSet-iso-3166-2-vs.html) | `urn:iso:std:iso:3166#LT` | `property[manufacturerCountry].valueCodeableConcept` |
 | Country of manufacture (`manufacture_country`) | [ISO 3166](https://dhp.uz/fhir/core/en/ValueSet-iso-3166-2-vs.html) | `urn:iso:std:iso:3166#LT` | `extension[countryOfOrigin]` |
-| Photo (`images`) | - | JPEG at `https://example.org/jihozmed/images/10001922.jpg` | `extension[devicePhoto]` |
 | Installation date (`installation_date`) | - | `2018-05-10` | `extension[installationDate]` |
 | Warranty end date (`warranty_period`) | - | `2023-01-01` | `extension[warrantyDate]` |
-| Purchase contract (`contract_number`, `contract_doc`) | - | number `CN-UZMED-2018-889`, PDF file | `extension[contractInfo]` |
-| Invoice (`invoice`, `invoice_doc`) | - | number `INV-VTM-2018-001`, PDF file | `extension[invoiceInfo]` |
 | Price (`equipment_price`) | - | `7431127` UZS | `extension[price]` |
 | Funding source (`funding_source`) | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00012` (Grant) | `extension[fundingSource]` |
-| Date the card was created (`created_at`) | - | `2024-03-01T10:15:00+05:00` | `extension[creationDate]` |
 
-The JihozMed card UUID and inventory number, status, classification and holding organization are always sent. The manufacture date is optional, because not every card in JihozMed has one. The UzASBO number, the name registered in UzASBO and the funding source are left out when the card has none.
+The JihozMed card UUID and inventory number, status, classification and holding organization are always sent. The manufacture date is optional, because not every card in JihozMed has one. The UzASBO number, the name registered in UzASBO and the funding source are left out when the card has none. The photo (`images`), contract, invoice and card creation date (`created_at`) are not sent, because no Supplies use case needs them.
 
 The JihozMed card UUID (`doc_id`) is the permanent key for finding and updating a Device when the inventory number changes. The JihozMed inventory number remains a separate identifier, and the UzASBO inventory number is included when available; each uses its own system. Leave out the UzASBO number when it is empty. The [profile page](StructureDefinition-medical-equipment-device.html#identifier-slices) explains the slices.
 

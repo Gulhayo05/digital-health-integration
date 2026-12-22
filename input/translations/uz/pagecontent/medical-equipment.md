@@ -46,16 +46,12 @@ Misol: [example-medical-equipment-device-colonoscope](Device-example-medical-equ
 | Bo'lim (`responsible_person_department`) | - | [Location](#recording-the-department-location) ga havola | `location` |
 | Ishlab chiqaruvchi kompaniya mamlakati (`manufacturer_country`) | [ISO 3166](https://dhp.uz/fhir/core/uz/ValueSet-iso-3166-2-vs.html) | `urn:iso:std:iso:3166#LT` | `property[manufacturerCountry].valueCodeableConcept` |
 | Ishlab chiqarilgan mamlakat (`manufacture_country`) | [ISO 3166](https://dhp.uz/fhir/core/uz/ValueSet-iso-3166-2-vs.html) | `urn:iso:std:iso:3166#LT` | `extension[countryOfOrigin]` |
-| Fotosurat (`images`) | - | `https://example.org/jihozmed/images/10001922.jpg` dagi JPEG | `extension[devicePhoto]` |
 | O'rnatilgan sana (`installation_date`) | - | `2018-05-10` | `extension[installationDate]` |
 | Kafolat tugash sanasi (`warranty_period`) | - | `2023-01-01` | `extension[warrantyDate]` |
-| Xarid shartnomasi (`contract_number`, `contract_doc`) | - | raqam `CN-UZMED-2018-889`, PDF fayl | `extension[contractInfo]` |
-| Hisob-faktura (`invoice`, `invoice_doc`) | - | raqam `INV-VTM-2018-001`, PDF fayl | `extension[invoiceInfo]` |
 | Narx (`equipment_price`) | - | `7431127` UZS | `extension[price]` |
 | Moliyalashtirish manbasi (`funding_source`) | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00012` (Grant) | `extension[fundingSource]` |
-| Karta yaratilgan sana (`created_at`) | - | `2024-03-01T10:15:00+05:00` | `extension[creationDate]` |
 
-JihozMed karta UUIDsi va inventar raqami, holat, tasnif hamda balansda saqlovchi tashkilot har doim yuboriladi. Ishlab chiqarilgan sana ixtiyoriy, chunki u JihozMed dagi har bir kartada mavjud emas. Kartada UzASBO raqami, UzASBO dagi nom va moliyalashtirish manbasi bo'lmasa, ular yuborilmaydi.
+JihozMed karta UUIDsi va inventar raqami, holat, tasnif hamda balansda saqlovchi tashkilot har doim yuboriladi. Ishlab chiqarilgan sana ixtiyoriy, chunki u JihozMed dagi har bir kartada mavjud emas. Kartada UzASBO raqami, UzASBO dagi nom va moliyalashtirish manbasi bo'lmasa, ular yuborilmaydi. Fotosurat (`images`), shartnoma, hisob-faktura va karta yaratilgan sana (`created_at`) yuborilmaydi, chunki ular Supplies ning hech bir ssenariysida kerak emas.
 
 JihozMed karta UUIDsi (`doc_id`) inventar raqami o'zgarganda Device ni topish va yangilash uchun doimiy kalitdir. JihozMed inventar raqami alohida identifikator bo'lib qoladi; UzASBO inventar raqami mavjud bo'lsa, u ham o'z tizimi bilan yuboriladi. Bo'sh UzASBO raqami yuborilmaydi. Kesimlar [profil sahifasida](StructureDefinition-medical-equipment-device.html#identifier-slices) tushuntirilgan.
 
