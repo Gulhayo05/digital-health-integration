@@ -61,6 +61,7 @@ Description: "Integration profile for medical equipment cards transferred from t
 
 * property[manufacturerCountry] ^short = "Country of the manufacturer company (manufacturer_country)"
 
+// CORE-RELEASE #228
 * extension contains
     DeviceCountryOfOrigin named countryOfOrigin 0..1 MS and
     DeviceInstallationDate named installationDate 0..1 MS and
@@ -109,6 +110,7 @@ Usage: #example
 * location = Reference(Location/example-medical-equipment-endoscopy-department)
 * property[manufacturerCountry].valueCodeableConcept = $iso-3166#LT
 
+// CORE-RELEASE #228
 * extension[countryOfOrigin].valueCodeableConcept = $iso-3166#LT
 * extension[installationDate].valueDateTime = "2018-05-10"
 * extension[warrantyDate].valueDateTime = "2023-01-01"

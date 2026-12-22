@@ -26,6 +26,8 @@ JihozMed - система учёта медицинского оборудова
 
 Пример: [example-medical-equipment-device-colonoscope](Device-example-medical-equipment-device-colonoscope.html)
 
+<!-- CORE-RELEASE #228 -->
+
 | Записываемая информация | Справочник | Пример кода | Где хранится |
 | :--- | :--- | :--- | :--- |
 | Инвентарный номер JihozMed (`inventory_number`) | [NamingSystem](NamingSystem-jihozmed-inventory-number-system.html) | система `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed`, значение `10001922` | `identifier[jihozmed]` |

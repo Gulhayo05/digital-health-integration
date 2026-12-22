@@ -137,6 +137,8 @@ JihozMed has three device states. "In working condition" is sent as `available` 
 
 The remaining JihozMed fields go in this guide's extensions. The funding source takes a code from the [funding source](ValueSet-acquisition-funding-source-vs.html) value set, which includes the UZ Core financing source codes. JihozMed converts its own funding source values to these codes before sending, and leaves the extension out when the card has none:
 
+<!-- CORE-RELEASE #228 -->
+
 ```json
 {
   "resourceType": "Device",

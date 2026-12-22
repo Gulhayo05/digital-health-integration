@@ -1,5 +1,6 @@
 // ===================== Device (JihozMed integration) =====================
 
+// CORE-RELEASE #228
 Extension: DeviceCountryOfOrigin
 Id: device-country-of-origin
 Title: "Device Country of Origin"

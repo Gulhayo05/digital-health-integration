@@ -139,6 +139,8 @@ GET [base]/Device?type=https://terminology.dhp.uz/fhir/integrations/CodeSystem/d
 
 Остальные поля JihozMed передаются в расширениях этого руководства. Источник финансирования берёт код из набора значений [источников финансирования](ValueSet-acquisition-funding-source-vs.html), который включает коды источников финансирования UZ Core. JihozMed переводит свои значения источника финансирования в эти коды перед отправкой и не передаёт расширение, если у карточки его нет:
 
+<!-- CORE-RELEASE #228 -->
+
 ```json
 {
   "resourceType": "Device",

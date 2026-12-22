@@ -24,6 +24,8 @@ Profile: [MedicalEquipmentDevice](StructureDefinition-medical-equipment-device.h
 
 Example: [example-medical-equipment-device-colonoscope](Device-example-medical-equipment-device-colonoscope.html)
 
+<!-- CORE-RELEASE #228 -->
+
 | Information to record | Value set | Example code | Stored in |
 | :--- | :--- | :--- | :--- |
 | JihozMed inventory number (`inventory_number`) | [NamingSystem](NamingSystem-jihozmed-inventory-number-system.html) | system `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed`, value `10001922` | `identifier[jihozmed]` |

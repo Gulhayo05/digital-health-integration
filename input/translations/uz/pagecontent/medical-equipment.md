@@ -26,6 +26,8 @@ Profil: [MedicalEquipmentDevice](StructureDefinition-medical-equipment-device.ht
 
 Misol: [example-medical-equipment-device-colonoscope](Device-example-medical-equipment-device-colonoscope.html)
 
+<!-- CORE-RELEASE #228 -->
+
 | Qayd etiladigan ma'lumot | Ma'lumotnoma | Misol kodi | Qayerda saqlanadi |
 | :--- | :--- | :--- | :--- |
 | JihozMed inventar raqami (`inventory_number`) | [NamingSystem](NamingSystem-jihozmed-inventory-number-system.html) | tizim `https://dhp.uz/fhir/core/sid/prd/uz/device/jihozmed`, qiymat `10001922` | `identifier[jihozmed]` |

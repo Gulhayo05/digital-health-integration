@@ -139,6 +139,8 @@ JihozMed da uskunaning uchta holati bor. "Ishchi holatda" `availabilityStatus` d
 
 Qolgan JihozMed maydonlari ushbu qo'llanmaning kengaytmalarida uzatiladi. Moliyalashtirish manbasi UZ Core moliyalashtirish manbalari kodlarini o'z ichiga olgan [moliyalashtirish manbalari](ValueSet-acquisition-funding-source-vs.html) qiymatlar to'plamidan kod oladi. JihozMed o'zining moliyalashtirish manbasi qiymatlarini yuborishdan oldin shu kodlarga o'tkazadi va kartada manba bo'lmasa, kengaytmani yubormaydi:
 
+<!-- CORE-RELEASE #228 -->
+
 ```json
 {
   "resourceType": "Device",
