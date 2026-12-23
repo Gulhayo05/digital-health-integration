@@ -854,7 +854,7 @@ Description: "Secondary package types (units of secondary package) in the DMED s
   * ^designation[=].value = "поддон пластиковый обтянутый полиэтиленом"
   * ^designation[+].language = #en
   * ^designation[=].value = "plastic tray covered with polyethylene"
-* #spac-0001-00171 "yopiq plastik поддон"
+* #spac-0001-00171 "yopiq plastik poddon"
   * ^designation[0].language = #ru
   * ^designation[=].value = "поддон пластиковый закрытый"
   * ^designation[+].language = #en

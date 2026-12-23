@@ -67,7 +67,7 @@ Context: SupplyDelivery.suppliedItem
 * ^status = #draft
 * ^experimental = true
 * value[x] only string
-* value[x] 0..1 MS
+* value[x] 1..1 MS
 
 Extension: AdmissionOrigin
 Id: admission-origin

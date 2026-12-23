@@ -12,7 +12,7 @@
 
 DMED Sklad ведёт учёт лекарственных средств клиники на центральном аптечном складе и на складах отделений. Каждая складская операция - поступление от поставщика, требование отделения, перемещение между складами, возврат, использование на пациентах или списание - передаётся в DHP в виде отдельных атомарных ресурсов FHIR. Ресурсы соответствуют профилям DMED, указанным в каждом разделе, а в остальных случаях - профилям [UZ Core](https://dhp.uz/fhir/core/ru/artifacts.html).
 
-Само лекарственное средство идентифицируется по идентификатору группы упаковок uzpharminfo.uz и GTIN и кодируется по ATC. Зарегистрированные лекарственные средства можно найти по названию, номеру регистрации или коду ATC в открытом [реестре лекарственных средств](https://uzpharm-control.uz/registry/drugs). Статусы, тип операции и причина операции используют системы кодов UZ Core. Лекарственные формы DMED и единицы упаковки, в которых DMED считает остатки (ампула, флакон, блистер, коробка и т. д.), специфичны для DMED и используют локальные коды: [DMEDPrescriptionDoseFormVS](ValueSet-dmed-prescription-dose-form-vs.html) и [UnitOfPackageVS](ValueSet-unit-of-package-vs.html), который берёт единицы первичной упаковки из [UnitOfPrimaryPackageCS](CodeSystem-unit-of-primary-package-cs.html), а вторичной - из [UnitOfSecondaryPackageCS](CodeSystem-unit-of-secondary-package-cs.html). Источник финансирования партии использует [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) - источники финансирования UZ Core и локальные источники финансирования закупок, общие с интеграцией [Medical Equipment](medical-equipment.html).
+Само лекарственное средство идентифицируется по идентификатору группы упаковок uzpharminfo.uz и GTIN и кодируется по ATC. Зарегистрированные лекарственные средства можно найти по названию, номеру регистрации или коду ATC в открытом [реестре лекарственных средств](https://uzpharm-control.uz/registry/drugs). Статусы, лекарственная форма, тип операции и причина операции используют системы кодов UZ Core. Единицы упаковки, в которых DMED считает остатки (ампула, флакон, блистер, коробка и т. д.), специфичны для DMED и используют локальные коды: [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) берёт единицы первичной упаковки из [UnitOfPrimaryPackageCS](CodeSystem-unit-of-primary-package-cs.html), а вторичной - из [UnitOfSecondaryPackageCS](CodeSystem-unit-of-secondary-package-cs.html), а [UnitOfPackageToSNOMEDCM](ConceptMap-unit-of-package-to-snomed-cm.html) сопоставляет их с SNOMED CT. Источник финансирования партии использует [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) - источники финансирования UZ Core и локальные источники финансирования закупок, общие с интеграцией [Medical Equipment](medical-equipment.html).
 
 Типичная запись связывает воедино: [лекарственное средство](#registering-a-medicine), по одной [партии](#recording-a-stock-lot) на каждую партию и склад, [остаток](#reporting-stock-balances) после каждой операции, [строки требования](#requesting-stock) отделения и [перемещения и возвраты](#transferring-stock) между складами. Каждая партия, остаток и перемещение указывают свой [склад](#supporting-resources). В разделе [Сценарии](#use-cases) для каждой складской операции перечислены ресурсы, которые нужно передать.
 
@@ -22,7 +22,7 @@ DMED Sklad ведёт учёт лекарственных средств кли�
 
 Лекарственный препарат в том виде, в каком он зарегистрирован Фармацевтическим комитетом. Передайте его один раз и ссылайтесь на него из каждой партии и строки требования; если препарат уже есть в DHP, ссылайтесь на существующий Medication, а не передавайте новый.
 
-Профиль: [DMEDMedication](StructureDefinition-dmed-medication.html)
+Профиль: [UZCoreMedication](https://dhp.uz/fhir/core/StructureDefinition-uz-core-medication.html)
 
 Пример: [example-dmed-medication-diclofenac](Medication-example-dmed-medication-diclofenac.html)
 
@@ -32,12 +32,12 @@ DMED Sklad ведёт учёт лекарственных средств кли�
 | GTIN упаковки | - | `04780001234562` (`system` зафиксирован как `https://mobile-api.aslbelgisi.uz/gtin`) | `identifier[globalTradeItemID]` |
 | Статус | [MedicationStatusVS](https://dhp.uz/fhir/core/ValueSet-medication-status-vs.html) | `active` | `status` |
 | Лекарственное средство (ATC) | [MedicationClassificationVS](https://dhp.uz/fhir/core/ValueSet-medication-classification-vs.html) | `ATC#M01AB05` (diclofenac), торговое название `ДИКЛОФЕНАК 75 мг/3 мл` в `code.text` | `code` |
-| Лекарственная форма | [DMEDPrescriptionDoseFormVS](ValueSet-dmed-prescription-dose-form-vs.html) | `dmed-prescription-dose-form-cs#51` (Раствор для инъекций) | `doseForm` |
+| Лекарственная форма | [MedicationDoseFormVS](https://dhp.uz/fhir/core/ValueSet-medication-doseform-vs.html) | `medication-doseform-cs#SOL123` (раствор для инъекций) | `doseForm` |
 | Действующее вещество | - | `Диклофенак натрия` | `ingredient.item.concept.text` |
-| Дозировка | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `75` на `1`, оба в `unit-of-primary-package-cs#pac-0001-00002` (Ампула) | `ingredient.strengthRatio.numerator`, `ingredient.strengthRatio.denominator` |
+| Дозировка | [MedicationTotalVolumeUnitsVS](https://dhp.uz/fhir/core/ValueSet-medication-total-volume-units-vs.html) | `75` `mg` на `3` `mL`, обе единицы UCUM | `ingredient.strengthRatio.numerator`, `ingredient.strengthRatio.denominator` |
 | Держатель регистрационного удостоверения | - | ссылка на [Organization](#supporting-resources) | `marketingAuthorizationHolder` |
 
-Лекарственные формы DMED привязаны с силой extensible и содержат русские названия, которые показывает DMED. [DMEDPrescriptionDoseFormToMedicationDoseformCM](ConceptMap-dmed-prescription-dose-form-to-medication-doseform-cm.html) сопоставляет их с лекарственными формами UZ Core.
+Передавайте лекарственную форму кодом UZ Core: [DMEDPrescriptionDoseFormToMedicationDoseformCM](ConceptMap-dmed-prescription-dose-form-to-medication-doseform-cm.html) указывает его для каждой лекарственной формы DMED.
 
 ### Учёт партии (InventoryItem) {#recording-a-stock-lot}
 
@@ -51,7 +51,7 @@ DMED Sklad ведёт учёт лекарственных средств кли�
 | :--- | :--- | :--- | :--- |
 | Идентификатор партии | - | `b9f84812-4011-47ac-a15e-5ce82d90eef1` (обязателен; `system` зафиксирован как `https://dhp.uz/fhir/core/sid/doc/uz/inventory-item`) | `identifier[inventoryItem]` |
 | Статус | [InventoryItemStatusVS](https://dhp.uz/fhir/core/ValueSet-inventoryitem-status-vs.html) | `active` | `status` |
-| Лекарственное средство | - | ссылка на [DMEDMedication](#registering-a-medicine) | `productReference` |
+| Лекарственное средство | - | ссылка на [Medication](#registering-a-medicine) | `productReference` |
 | Склад, на котором хранится партия | - | ссылка на [Location](#supporting-resources) | `instance.location` |
 | Номер серии | - | `SER2026-09` | `instance.lotNumber` |
 | Срок годности | - | `2028-12-31` | `instance.expiry` |
@@ -98,7 +98,7 @@ DMED Sklad ведёт учёт лекарственных средств кли�
 | Идентификатор строки требования | - | `019a4b70-1a2b-7c3d-8e4f-5a6b7c8d9e01` (`system` зафиксирован как `https://dhp.uz/fhir/core/sid/doc/uz/supply-request`, `system` и `value` обязательны, если элемент передаётся) | `identifier[request]` |
 | Номер документа-требования | - | `DMED-REQ-2026-00412` (`system` зафиксирован как `https://dhp.uz/fhir/core/sid/doc/uz/supply-group`, `system` и `value` обязательны, если элемент передаётся) | `extension[groupIdentifier]` |
 | Статус | [SupplyRequestStatusVS](https://dhp.uz/fhir/core/ValueSet-supply-request-status-vs.html) | `completed` | `status` |
-| Запрашиваемое лекарственное средство | - | ссылка на [DMEDMedication](#registering-a-medicine) | `item.reference` |
+| Запрашиваемое лекарственное средство | - | ссылка на [Medication](#registering-a-medicine) | `item.reference` |
 | Запрашиваемое количество | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `50` `unit-of-primary-package-cs#pac-0001-00002` (Ампула) | `quantity` |
 | Источник финансирования | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Бюджет) | `extension[fundingSource]` |
 | Дата требования | - | `2026-10-28T09:15:00Z` | `authoredOn` |

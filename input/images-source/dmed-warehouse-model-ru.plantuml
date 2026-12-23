@@ -3,15 +3,15 @@ hide circle
 hide empty members
 title Как связаны складские записи DMED
 
-class DMEDMedication [[StructureDefinition-dmed-medication.html{Открыть профиль DMEDMedication}]] #E8F0FE
+class Medication [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-medication.html{Открыть профиль UZ Core Medication}]]
 class DMEDInventoryItem [[StructureDefinition-dmed-inventoryitem.html{Открыть профиль DMEDInventoryItem}]] #E8F0FE
 class DMEDInventoryReport [[StructureDefinition-dmed-inventoryreport.html{Открыть профиль DMEDInventoryReport}]] #E8F0FE
 class DMEDSupplyRequest [[StructureDefinition-dmed-supplyrequest.html{Открыть профиль DMEDSupplyRequest}]] #E8F0FE
 class DMEDSupplyDelivery [[StructureDefinition-dmed-supplydelivery.html{Открыть профиль DMEDSupplyDelivery}]] #E8F0FE
 class Location [[https://dhp.uz/fhir/core/StructureDefinition-uz-core-location.html{Открыть профиль UZ Core Location}]]
 
-DMEDMedication "0..1" <-- "0..*" DMEDInventoryItem : « productReference »
-DMEDMedication "0..1" <-- "0..*" DMEDSupplyRequest : « item »
+Medication "0..1" <-- "0..*" DMEDInventoryItem : « productReference »
+Medication "0..1" <-- "0..*" DMEDSupplyRequest : « item »
 DMEDInventoryItem "0..*" <-- "0..*" DMEDInventoryReport : « inventoryListing.item.item »
 DMEDInventoryItem "0..1" <-- "0..*" DMEDSupplyDelivery : « suppliedItem.itemReference »
 DMEDSupplyRequest "0..*" <-- "0..*" DMEDSupplyDelivery : « basedOn »

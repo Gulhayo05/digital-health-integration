@@ -10,7 +10,7 @@ This page documents how DMED Sklad, the clinic warehouse system, sends stock lot
 
 DMED Sklad keeps the medicines a clinic holds in its central pharmacy warehouse and in its department warehouses. Every warehouse operation - a receipt from a supplier, a department requisition, a transfer between warehouses, a return, a use on patients or a write-off - is sent to the DHP as individual, atomic FHIR resources. Resources conform to the DMED profiles linked in each section, and to [UZ Core](https://dhp.uz/fhir/core/en/artifacts.html) profiles otherwise.
 
-The medicine itself is identified by its uzpharminfo.uz box group ID and its GTIN and coded with ATC. Registered medicines can be looked up by name, registration number or ATC code in the public [register of medicines](https://uzpharm-control.uz/registry/drugs). Statuses, the operation type and the operation reason use the UZ Core code systems. The DMED dose forms and the package units in which DMED counts stock (ampoule, vial, blister, box and so on) are specific to DMED and use local codes: [DMEDPrescriptionDoseFormVS](ValueSet-dmed-prescription-dose-form-vs.html) and [UnitOfPackageVS](ValueSet-unit-of-package-vs.html), which takes the primary package units from [UnitOfPrimaryPackageCS](CodeSystem-unit-of-primary-package-cs.html) and the secondary ones from [UnitOfSecondaryPackageCS](CodeSystem-unit-of-secondary-package-cs.html). The funding source of a lot uses [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html), the UZ Core financing sources plus local acquisition funding sources, shared with the [Medical Equipment](medical-equipment.html) integration.
+The medicine itself is identified by its uzpharminfo.uz box group ID and its GTIN and coded with ATC. Registered medicines can be looked up by name, registration number or ATC code in the public [register of medicines](https://uzpharm-control.uz/registry/drugs). Statuses, the dose form, the operation type and the operation reason use the UZ Core code systems. The package units in which DMED counts stock (ampoule, vial, blister, box and so on) are specific to DMED and use local codes: [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) takes the primary package units from [UnitOfPrimaryPackageCS](CodeSystem-unit-of-primary-package-cs.html) and the secondary ones from [UnitOfSecondaryPackageCS](CodeSystem-unit-of-secondary-package-cs.html), and [UnitOfPackageToSNOMEDCM](ConceptMap-unit-of-package-to-snomed-cm.html) maps them to SNOMED CT. The funding source of a lot uses [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html), the UZ Core financing sources plus local acquisition funding sources, shared with the [Medical Equipment](medical-equipment.html) integration.
 
 A typical record links together: the [medicine](#registering-a-medicine), one [stock lot](#recording-a-stock-lot) per lot and warehouse, a [stock balance](#reporting-stock-balances) after every operation, the [requisition lines](#requesting-stock) a department raises, and the [transfers and returns](#transferring-stock) that move stock between warehouses. Every lot, balance and transfer names the [warehouse](#supporting-resources) it belongs to. [Use cases](#use-cases) lists, for each warehouse operation, which resources to send.
 
@@ -20,7 +20,7 @@ A typical record links together: the [medicine](#registering-a-medicine), one [s
 
 The medicinal product as registered by the Pharmaceutical Committee. Send it once and reference it from every lot and requisition line; if the product is already in the DHP, reference the existing Medication instead of sending a new one.
 
-Profile: [DMEDMedication](StructureDefinition-dmed-medication.html)
+Profile: [UZCoreMedication](https://dhp.uz/fhir/core/StructureDefinition-uz-core-medication.html)
 
 Example: [example-dmed-medication-diclofenac](Medication-example-dmed-medication-diclofenac.html)
 
@@ -30,12 +30,12 @@ Example: [example-dmed-medication-diclofenac](Medication-example-dmed-medication
 | GTIN of the package | - | `04780001234562` (`system` fixed to `https://mobile-api.aslbelgisi.uz/gtin`) | `identifier[globalTradeItemID]` |
 | Status | [MedicationStatusVS](https://dhp.uz/fhir/core/ValueSet-medication-status-vs.html) | `active` | `status` |
 | Medicine (ATC) | [MedicationClassificationVS](https://dhp.uz/fhir/core/ValueSet-medication-classification-vs.html) | `ATC#M01AB05` (diclofenac), with the trade name `ДИКЛОФЕНАК 75 мг/3 мл` in `code.text` | `code` |
-| Dose form | [DMEDPrescriptionDoseFormVS](ValueSet-dmed-prescription-dose-form-vs.html) | `dmed-prescription-dose-form-cs#51` (Раствор для инъекций) | `doseForm` |
+| Dose form | [MedicationDoseFormVS](https://dhp.uz/fhir/core/ValueSet-medication-doseform-vs.html) | `medication-doseform-cs#SOL123` (solution for injection) | `doseForm` |
 | Active ingredient | - | `Диклофенак натрия` | `ingredient.item.concept.text` |
-| Strength | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `75` per `1`, both in `unit-of-primary-package-cs#pac-0001-00002` (Ampoule) | `ingredient.strengthRatio.numerator`, `ingredient.strengthRatio.denominator` |
+| Strength | [MedicationTotalVolumeUnitsVS](https://dhp.uz/fhir/core/ValueSet-medication-total-volume-units-vs.html) | `75` `mg` per `3` `mL`, both UCUM units | `ingredient.strengthRatio.numerator`, `ingredient.strengthRatio.denominator` |
 | Marketing authorization holder | - | reference to [Organization](#supporting-resources) | `marketingAuthorizationHolder` |
 
-The DMED dose forms are bound extensibly and carry the Russian names DMED shows. [DMEDPrescriptionDoseFormToMedicationDoseformCM](ConceptMap-dmed-prescription-dose-form-to-medication-doseform-cm.html) maps them to the UZ Core dose forms.
+Send the dose form as a UZ Core code: [DMEDPrescriptionDoseFormToMedicationDoseformCM](ConceptMap-dmed-prescription-dose-form-to-medication-doseform-cm.html) gives it for each DMED dose form.
 
 ### Recording a stock lot (InventoryItem) {#recording-a-stock-lot}
 
@@ -49,7 +49,7 @@ Examples: [example-dmed-inventory-item-lot](InventoryItem-example-dmed-inventory
 | :--- | :--- | :--- | :--- |
 | Stock lot identifier | - | `b9f84812-4011-47ac-a15e-5ce82d90eef1` (required; `system` fixed to `https://dhp.uz/fhir/core/sid/doc/uz/inventory-item`) | `identifier[inventoryItem]` |
 | Status | [InventoryItemStatusVS](https://dhp.uz/fhir/core/ValueSet-inventoryitem-status-vs.html) | `active` | `status` |
-| Medicine | - | reference to [DMEDMedication](#registering-a-medicine) | `productReference` |
+| Medicine | - | reference to [Medication](#registering-a-medicine) | `productReference` |
 | Warehouse holding the lot | - | reference to [Location](#supporting-resources) | `instance.location` |
 | Lot number | - | `SER2026-09` | `instance.lotNumber` |
 | Expiry date | - | `2028-12-31` | `instance.expiry` |
@@ -96,7 +96,7 @@ Example: [example-dmed-supply-request-line1](SupplyRequest-example-dmed-supply-r
 | Requisition line identifier | - | `019a4b70-1a2b-7c3d-8e4f-5a6b7c8d9e01` (`system` fixed to `https://dhp.uz/fhir/core/sid/doc/uz/supply-request`, `system` and `value` both required when present) | `identifier[request]` |
 | Requisition document number | - | `DMED-REQ-2026-00412` (`system` fixed to `https://dhp.uz/fhir/core/sid/doc/uz/supply-group`, `system` and `value` both required when present) | `extension[groupIdentifier]` |
 | Status | [SupplyRequestStatusVS](https://dhp.uz/fhir/core/ValueSet-supply-request-status-vs.html) | `completed` | `status` |
-| Requested medicine | - | reference to [DMEDMedication](#registering-a-medicine) | `item.reference` |
+| Requested medicine | - | reference to [Medication](#registering-a-medicine) | `item.reference` |
 | Requested quantity | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `50` `unit-of-primary-package-cs#pac-0001-00002` (Ampoule) | `quantity` |
 | Funding source | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Budget) | `extension[fundingSource]` |
 | Requested on | - | `2026-10-28T09:15:00Z` | `authoredOn` |

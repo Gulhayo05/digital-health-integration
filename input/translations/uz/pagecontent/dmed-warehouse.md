@@ -12,7 +12,7 @@ Ushbu sahifada klinika ombor tizimi DMED Sklad partiyalar, qoldiqlar, bo'lim tal
 
 DMED Sklad klinikaning markaziy dorixona omboridagi va bo'lim omborlaridagi dori vositalarini hisobga oladi. Har bir ombor operatsiyasi - yetkazib beruvchidan kirim, bo'lim talabnomasi, omborlar o'rtasida ko'chirish, qaytarish, bemorlarda ishlatish yoki hisobdan chiqarish - DHP'ga alohida, atomar FHIR resurslari sifatida uzatiladi. Resurslar har bir bo'limda ko'rsatilgan DMED profillariga, qolgan hollarda esa [UZ Core](https://dhp.uz/fhir/core/uz/artifacts.html) profillariga mos keladi.
 
-Dori vositasining o'zi uzpharminfo.uz qadoqlar guruhi identifikatori va GTIN bo'yicha aniqlanadi hamda ATC bo'yicha kodlanadi. Ro'yxatdan o'tgan dori vositalarini nomi, ro'yxat raqami yoki ATC kodi bo'yicha ochiq [dori vositalari reyestridan](https://uzpharm-control.uz/registry/drugs) topish mumkin. Statuslar, operatsiya turi va operatsiya sababi UZ Core kod tizimlaridan foydalanadi. DMED dori shakllari va DMED qoldiqni hisoblaydigan qadoq birliklari (ampula, flakon, blister, quti va hokazo) DMED'ga xos bo'lib, mahalliy kodlardan foydalanadi: [DMEDPrescriptionDoseFormVS](ValueSet-dmed-prescription-dose-form-vs.html) va [UnitOfPackageVS](ValueSet-unit-of-package-vs.html); ikkinchisi birlamchi qadoq birliklarini [UnitOfPrimaryPackageCS](CodeSystem-unit-of-primary-package-cs.html)dan, ikkilamchilarini esa [UnitOfSecondaryPackageCS](CodeSystem-unit-of-secondary-package-cs.html)dan oladi. Partiyaning moliyalashtirish manbasi [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html)dan foydalanadi: UZ Core moliyalashtirish manbalari va [Medical Equipment](medical-equipment.html) integratsiyasi bilan umumiy bo'lgan mahalliy xarid moliyalashtirish manbalari.
+Dori vositasining o'zi uzpharminfo.uz qadoqlar guruhi identifikatori va GTIN bo'yicha aniqlanadi hamda ATC bo'yicha kodlanadi. Ro'yxatdan o'tgan dori vositalarini nomi, ro'yxat raqami yoki ATC kodi bo'yicha ochiq [dori vositalari reyestridan](https://uzpharm-control.uz/registry/drugs) topish mumkin. Statuslar, dori shakli, operatsiya turi va operatsiya sababi UZ Core kod tizimlaridan foydalanadi. DMED qoldiqni hisoblaydigan qadoq birliklari (ampula, flakon, blister, quti va hokazo) DMED'ga xos bo'lib, mahalliy kodlardan foydalanadi: [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) birlamchi qadoq birliklarini [UnitOfPrimaryPackageCS](CodeSystem-unit-of-primary-package-cs.html)dan, ikkilamchilarini esa [UnitOfSecondaryPackageCS](CodeSystem-unit-of-secondary-package-cs.html)dan oladi, [UnitOfPackageToSNOMEDCM](ConceptMap-unit-of-package-to-snomed-cm.html) esa ularni SNOMED CT bilan moslashtiradi. Partiyaning moliyalashtirish manbasi [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html)dan foydalanadi: UZ Core moliyalashtirish manbalari va [Medical Equipment](medical-equipment.html) integratsiyasi bilan umumiy bo'lgan mahalliy xarid moliyalashtirish manbalari.
 
 Odatiy yozuv quyidagilarni bog'laydi: [dori vositasi](#registering-a-medicine), har bir partiya va ombor uchun bitta [partiya yozuvi](#recording-a-stock-lot), har bir operatsiyadan keyingi [qoldiq](#reporting-stock-balances), bo'lim tuzgan [talabnoma qatorlari](#requesting-stock) va zaxirani omborlar o'rtasida ko'chiradigan [ko'chirish va qaytarishlar](#transferring-stock). Har bir partiya, qoldiq va ko'chirish o'zi tegishli bo'lgan [omborni](#supporting-resources) ko'rsatadi. [Foydalanish holatlari](#use-cases) bo'limida har bir ombor operatsiyasi uchun qaysi resurslarni yuborish kerakligi keltirilgan.
 
@@ -22,7 +22,7 @@ Odatiy yozuv quyidagilarni bog'laydi: [dori vositasi](#registering-a-medicine), 
 
 Farmatsevtika qo'mitasi tomonidan ro'yxatga olingan dori preparati. Uni bir marta yuboring va har bir partiya hamda talabnoma qatoridan unga havola qiling; agar preparat DHP'da allaqachon mavjud bo'lsa, yangisini yubormasdan mavjud Medication'ga havola qiling.
 
-Profil: [DMEDMedication](StructureDefinition-dmed-medication.html)
+Profil: [UZCoreMedication](https://dhp.uz/fhir/core/StructureDefinition-uz-core-medication.html)
 
 Misol: [example-dmed-medication-diclofenac](Medication-example-dmed-medication-diclofenac.html)
 
@@ -32,12 +32,12 @@ Misol: [example-dmed-medication-diclofenac](Medication-example-dmed-medication-d
 | Qadoq GTIN'i | - | `04780001234562` (`system` `https://mobile-api.aslbelgisi.uz/gtin` sifatida belgilangan) | `identifier[globalTradeItemID]` |
 | Status | [MedicationStatusVS](https://dhp.uz/fhir/core/ValueSet-medication-status-vs.html) | `active` | `status` |
 | Dori vositasi (ATC) | [MedicationClassificationVS](https://dhp.uz/fhir/core/ValueSet-medication-classification-vs.html) | `ATC#M01AB05` (diclofenac), savdo nomi `ДИКЛОФЕНАК 75 мг/3 мл` `code.text`da | `code` |
-| Dori shakli | [DMEDPrescriptionDoseFormVS](ValueSet-dmed-prescription-dose-form-vs.html) | `dmed-prescription-dose-form-cs#51` (Раствор для инъекций) | `doseForm` |
+| Dori shakli | [MedicationDoseFormVS](https://dhp.uz/fhir/core/ValueSet-medication-doseform-vs.html) | `medication-doseform-cs#SOL123` (inyeksiya uchun eritma) | `doseForm` |
 | Faol modda | - | `Диклофенак натрия` | `ingredient.item.concept.text` |
-| Dozasi | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `1` ga `75`, ikkalasi ham `unit-of-primary-package-cs#pac-0001-00002` (Ampula) | `ingredient.strengthRatio.numerator`, `ingredient.strengthRatio.denominator` |
+| Dozasi | [MedicationTotalVolumeUnitsVS](https://dhp.uz/fhir/core/ValueSet-medication-total-volume-units-vs.html) | `3` `mL` ga `75` `mg`, ikkalasi ham UCUM birligi | `ingredient.strengthRatio.numerator`, `ingredient.strengthRatio.denominator` |
 | Ro'yxatdan o'tkazish guvohnomasi egasi | - | [Organization](#supporting-resources)ga havola | `marketingAuthorizationHolder` |
 
-DMED dori shakllari extensible kuchi bilan bog'langan va DMED ko'rsatadigan ruscha nomlarga ega. [DMEDPrescriptionDoseFormToMedicationDoseformCM](ConceptMap-dmed-prescription-dose-form-to-medication-doseform-cm.html) ularni UZ Core dori shakllariga moslashtiradi.
+Dori shaklini UZ Core kodi bilan yuboring: [DMEDPrescriptionDoseFormToMedicationDoseformCM](ConceptMap-dmed-prescription-dose-form-to-medication-doseform-cm.html) uni har bir DMED dori shakli uchun ko'rsatadi.
 
 ### Partiyani hisobga olish (InventoryItem) {#recording-a-stock-lot}
 
@@ -51,7 +51,7 @@ Misollar: [example-dmed-inventory-item-lot](InventoryItem-example-dmed-inventory
 | :--- | :--- | :--- | :--- |
 | Partiya identifikatori | - | `b9f84812-4011-47ac-a15e-5ce82d90eef1` (majburiy; `system` `https://dhp.uz/fhir/core/sid/doc/uz/inventory-item` sifatida belgilangan) | `identifier[inventoryItem]` |
 | Status | [InventoryItemStatusVS](https://dhp.uz/fhir/core/ValueSet-inventoryitem-status-vs.html) | `active` | `status` |
-| Dori vositasi | - | [DMEDMedication](#registering-a-medicine)ga havola | `productReference` |
+| Dori vositasi | - | [Medication](#registering-a-medicine)ga havola | `productReference` |
 | Partiya saqlanayotgan ombor | - | [Location](#supporting-resources)ga havola | `instance.location` |
 | Seriya raqami | - | `SER2026-09` | `instance.lotNumber` |
 | Yaroqlilik muddati | - | `2028-12-31` | `instance.expiry` |
@@ -98,7 +98,7 @@ Misol: [example-dmed-supply-request-line1](SupplyRequest-example-dmed-supply-req
 | Talabnoma qatori identifikatori | - | `019a4b70-1a2b-7c3d-8e4f-5a6b7c8d9e01` (`system` `https://dhp.uz/fhir/core/sid/doc/uz/supply-request` sifatida belgilangan, element yuborilganda `system` va `value` majburiy) | `identifier[request]` |
 | Talabnoma hujjati raqami | - | `DMED-REQ-2026-00412` (`system` `https://dhp.uz/fhir/core/sid/doc/uz/supply-group` sifatida belgilangan, element yuborilganda `system` va `value` majburiy) | `extension[groupIdentifier]` |
 | Status | [SupplyRequestStatusVS](https://dhp.uz/fhir/core/ValueSet-supply-request-status-vs.html) | `completed` | `status` |
-| So'ralgan dori vositasi | - | [DMEDMedication](#registering-a-medicine)ga havola | `item.reference` |
+| So'ralgan dori vositasi | - | [Medication](#registering-a-medicine)ga havola | `item.reference` |
 | So'ralgan miqdor | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `50` `unit-of-primary-package-cs#pac-0001-00002` (Ampula) | `quantity` |
 | Moliyalashtirish manbasi | [AcquisitionFundingSourceVS](ValueSet-acquisition-funding-source-vs.html) | `financing-source-cs#fnncl-0001-00004` (Byudjet) | `extension[fundingSource]` |
 | So'ralgan sana | - | `2026-10-28T09:15:00Z` | `authoredOn` |

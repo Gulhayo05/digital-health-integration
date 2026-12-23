@@ -1,5 +1,30 @@
-// DMED Sklad warehouse: the supporting warehouses and the stock records that the
-// profile files' own examples do not cover (receipt, transfer in, consumption).
+// DMED Sklad warehouse: the medicine, the supporting warehouses and the stock records that
+// the profile files' own examples do not cover (receipt, transfer in, consumption).
+
+Instance: example-dmed-medication-diclofenac
+InstanceOf: UZCoreMedication
+Title: "Example DMED Medication - Diclofenac 75 mg/3 ml"
+Description: "Diclofenac 75 mg/3 ml solution for injection in ampoules, as registered by the Pharmaceutical Committee."
+Usage: #example
+
+* status = #active
+
+* identifier[uzpharmBoxGroupID].value = "48213"
+* identifier[globalTradeItemID].value = "04780001234562"
+
+* code
+  * text = "ДИКЛОФЕНАК 75 мг/3 мл"
+  * coding = $atc#M01AB05 "diclofenac"
+
+* doseForm = $medication-doseform-cs#SOL123 "inyeksiya uchun eritma"
+
+* ingredient[0]
+  * item.concept.text = "Диклофенак натрия"
+  * strengthRatio
+    * numerator = 75 'mg' "mg"
+    * denominator = 3 'mL' "mL"
+
+* marketingAuthorizationHolder = Reference(Organization/example-organization)
 
 Instance: example-dmed-central-warehouse
 InstanceOf: UZCoreLocation

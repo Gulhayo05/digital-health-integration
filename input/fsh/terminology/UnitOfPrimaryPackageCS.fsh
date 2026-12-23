@@ -294,7 +294,7 @@ Description: "Primary package types (units of primary package) in the DMED syste
   * ^designation[=].value = "Пакет из комбинированного материала на основе алюминиевой фольги"
   * ^designation[+].language = #en
   * ^designation[=].value = "Package made of a combined material based on aluminum foil"
-* #pac-0001-00059 "Infuzion пакет"
+* #pac-0001-00059 "Infuzion paket"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Пакет инфузионный"
   * ^designation[+].language = #en
@@ -604,7 +604,7 @@ Description: "Primary package types (units of primary package) in the DMED syste
   * ^designation[=].value = "Банка алюминиевая"
   * ^designation[+].language = #en
   * ^designation[=].value = "Aluminum container"
-* #pac-0001-00121 "Alyuminiy контейнер"
+* #pac-0001-00121 "Alyuminiy konteyner"
   * ^designation[0].language = #ru
   * ^designation[=].value = "Контейнер алюминиевый"
   * ^designation[+].language = #en
