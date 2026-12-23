@@ -6,6 +6,7 @@ Description: "Integration profile for absolute post-operation balance snapshot (
 * ^status = #draft
 * ^experimental = true
 
+// CORE-RELEASE #234: slicing comes from UZ Core InventoryReport
 * identifier ^slicing.discriminator.type = #value
 * identifier ^slicing.discriminator.path = "system"
 * identifier ^slicing.rules = #open

@@ -81,6 +81,8 @@ Example: [example-dmed-inventory-report-snapshot](InventoryReport-example-dmed-i
 | Stock lot | - | reference to [DMEDInventoryItem](#recording-a-stock-lot) | `inventoryListing.item.item.reference` |
 | Balance after the operation | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `120` `unit-of-primary-package-cs#pac-0001-00002` (Ampoule) | `inventoryListing.item.quantity` |
 
+<!-- CORE-RELEASE #234 -->
+
 The profile fixes `countType` to `snapshot`: the quantity is always the balance on hand after the operation, never the amount moved. The amount moved is in the [SupplyDelivery](#transferring-stock) of a transfer or a return. The warehouse transaction identifier is the DMED transaction that produced the balance, in the [inventory report number](NamingSystem-uzb-inventory-report-number.html) naming system.
 
 ### Requesting stock for a department (SupplyRequest) {#requesting-stock}

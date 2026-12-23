@@ -83,6 +83,8 @@ Misol: [example-dmed-inventory-report-snapshot](InventoryReport-example-dmed-inv
 | Partiya | - | [DMEDInventoryItem](#recording-a-stock-lot)ga havola | `inventoryListing.item.item.reference` |
 | Operatsiyadan keyingi qoldiq | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `120` `unit-of-primary-package-cs#pac-0001-00002` (Ampula) | `inventoryListing.item.quantity` |
 
+<!-- CORE-RELEASE #234 -->
+
 Profil `countType`ni `snapshot` qilib belgilaydi: miqdor har doim ko'chirilgan miqdor emas, operatsiyadan keyingi qoldiq bo'ladi. Ko'chirilgan miqdor ko'chirish yoki qaytarishning [SupplyDelivery](#transferring-stock) resursida ko'rsatiladi. Ombor tranzaksiyasi identifikatori - qoldiqni hosil qilgan DMED tranzaksiyasi, [qoldiq hisoboti raqamlari](NamingSystem-uzb-inventory-report-number.html) nomlar tizimida.
 
 ### Bo'lim talabnomasi (SupplyRequest) {#requesting-stock}

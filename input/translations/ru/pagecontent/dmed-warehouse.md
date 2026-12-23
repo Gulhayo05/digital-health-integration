@@ -83,6 +83,8 @@ DMED Sklad ведёт учёт лекарственных средств кли�
 | Партия | - | ссылка на [DMEDInventoryItem](#recording-a-stock-lot) | `inventoryListing.item.item.reference` |
 | Остаток после операции | [UnitOfPackageVS](ValueSet-unit-of-package-vs.html) | `120` `unit-of-primary-package-cs#pac-0001-00002` (Ампула) | `inventoryListing.item.quantity` |
 
+<!-- CORE-RELEASE #234 -->
+
 Профиль фиксирует `countType` как `snapshot`: количество - это всегда остаток после операции, а не перемещённое количество. Перемещённое количество указывается в [SupplyDelivery](#transferring-stock) перемещения или возврата. Идентификатор складской транзакции - это транзакция DMED, которая привела к остатку, в системе имён [номеров отчётов об остатках](NamingSystem-uzb-inventory-report-number.html).
 
 ### Требование отделения (SupplyRequest) {#requesting-stock}

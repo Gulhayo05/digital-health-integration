@@ -400,6 +400,7 @@ Usage: #definition
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/blood-service-request"
 * uniqueId[=].preferred = true
 
+// CORE-RELEASE #234: remove once UZ Core releases uzb-inventory-report-number
 Instance: uzb-inventory-report-number
 InstanceOf: NamingSystem
 Description: "Warehouse transaction identifiers for inventory reports in Uzbekistan"
