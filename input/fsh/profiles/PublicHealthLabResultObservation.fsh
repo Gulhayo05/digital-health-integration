@@ -35,10 +35,9 @@ Description: "Result of the examination of one sample in a public health laborat
 * basedOn only Reference(PublicHealthLabServiceRequest)
 * specimen 1..1 MS
 * specimen only Reference(PublicHealthLabSpecimen)
-// comment will be deleted after Substance is implemented in the FHIR core
-// * focus MS
-// * focus only Reference(UZCoreSubstance)
-// * focus ^short = "Substance or product examined in the sample, such as drinking water or a food product"
+* focus 0..1 MS
+* focus only Reference(UZCoreSubstance)
+* focus ^short = "Food product the sample was taken from; not sent for water, air or soil samples"
 * effective[x] only dateTime
 * effective[x] MS
 * effective[x] ^short = "When the sample was taken"
@@ -47,7 +46,10 @@ Description: "Result of the examination of one sample in a public health laborat
 * performer 1..* MS
 * performer only Reference(UZCoreOrganization or UZCorePractitionerRole)
 * performer ^short = "Laboratory and laboratory technician"
-* value[x] ^short = "Not sent by the LIS SES; the PHR manager adds the alert level of the result"
+* value[x] only CodeableConcept
+* value[x] MS
+* value[x] from https://terminology.dhp.uz/fhir/core/ValueSet/alert-level-vs (required)
+* value[x] ^short = "Alert level of the whole result; not sent by the LIS SES, the PHR manager adds it"
 * component 1..* MS
 * component ^short = "One indicator measured in the sample"
 * component.code MS

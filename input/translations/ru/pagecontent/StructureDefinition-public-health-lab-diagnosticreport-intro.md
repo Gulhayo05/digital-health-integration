@@ -1,6 +1,6 @@
 > **Машинный перевод, требуется проверка человеком.** Эта страница автоматически переведена с английского языка с помощью искусственного интеллекта и пока не проверена редактором. При любых расхождениях приоритет имеет оригинальная англоязычная версия.
 
-Public Health Laboratory DiagnosticReport - это протокол исследования одной пробы в ЛИС СЭС: он ссылается на результат пробы, где каждый показатель - отдельный component, и содержит заключение санитарного врача, подтвердившего их. Профиль основан на [UZ Core DiagnosticReport](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-diagnostic-report.html). Протокол относится к объекту отбора проб, [UZ Core Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html), и связывает [акт отбора проб](StructureDefinition-public-health-lab-servicerequest.html) (если он передаётся), [пробу](StructureDefinition-public-health-lab-specimen.html) и её [результаты по показателям](StructureDefinition-public-health-lab-result-observation.html). Как четыре профиля связаны между собой, показано на странице [Public Health Laboratory](public-health-laboratory.html).
+Public Health Laboratory DiagnosticReport - это протокол одной лаборатории ЛИС СЭС по пробам одного акта отбора проб: он ссылается на результат каждой пробы, где каждый показатель - отдельный component, и содержит заключение санитарного врача, подтвердившего их. Профиль основан на [UZ Core DiagnosticReport](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-diagnostic-report.html). Протокол относится к объекту отбора проб, [UZ Core Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html), и связывает [акт отбора проб](StructureDefinition-public-health-lab-servicerequest.html) (если он передаётся), [пробы](StructureDefinition-public-health-lab-specimen.html) и их [результаты](StructureDefinition-public-health-lab-result-observation.html). Как четыре профиля связаны между собой, показано на странице [Public Health Laboratory](public-health-laboratory.html).
 
 ### Обязательные и поддерживаемые (Must Support) элементы данных
 
@@ -8,15 +8,17 @@ Public Health Laboratory DiagnosticReport - это протокол исслед
 
 #### Каждый Public Health Laboratory DiagnosticReport должен содержать
 
-Каждый протокол содержит номер протокола (`identifier`), `status`, категорию `LAB` и категорию вида исследования из [Public health research types](ValueSet-public-health-research-type-vs.html), тип протокола (`code`), объект отбора проб (`subject`), время подтверждения санитарным врачом (`issued`), лабораторию СЭС (`performer`), санитарного врача (`resultsInterpreter`), пробу (`specimen`) и результат пробы (`result`).
+Каждый протокол содержит номер протокола (`identifier`), `status`, категорию `LAB` и категорию вида исследования из [Public health research types](ValueSet-public-health-research-type-vs.html), тип протокола (`code`), объект отбора проб (`subject`), время подтверждения санитарным врачом (`issued`), лабораторию СЭС (`performer`), санитарного врача (`resultsInterpreter`), пробы (`specimen`) и по одному результату на пробу (`result`).
 
 #### Каждый Public Health Laboratory DiagnosticReport должен поддерживать
 
 - акт отбора проб, если он передаётся в DHP (`basedOn`);
 - статус: `final` после подтверждения санитарным врачом; подтверждённый результат в ЛИС СЭС не исправляется;
 - тип протокола из [Public health laboratory report types](ValueSet-public-health-lab-report-type-vs.html) с названием шаблона журнала ЛИС СЭС в `code.text`;
-- время отбора пробы (`effectiveDateTime`);
-- заключение санитарного врача (`conclusion`).
+- время отбора проб (`effectiveDateTime`);
+- заключение санитарного врача (`conclusion`);
+- условия исследования и документ, на котором основан метод (`note`);
+- печатную форму протокола в PDF (`presentedForm`).
 
 ### Сборка JSON, шаг за шагом
 
@@ -82,7 +84,8 @@ Public Health Laboratory DiagnosticReport - это протокол исслед
   "result": [
     { "reference": "Observation/example-public-health-lab-result-drinking-water" }
   ],
-  "conclusion": "Qoldiq xlor me'yordan past, O'z DSt 950:2011 ga mos emas. Nitrat me'yorda."
+  "conclusion": "Qoldiq xlor me'yordan past, O'z DSt 950:2011 ga mos emas. Nitrat me'yorda.",
+  "note": [ { "text": "Tekshirish sharoitlari: harorat 22 °C. Tekshirish usuli hujjatlari: GOST 18190-72, GOST 33045-2014." } ]
 }
 ```
 

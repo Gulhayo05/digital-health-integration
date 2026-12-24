@@ -1,3 +1,23 @@
+### Ishlab chiqilmoqda
+
+#### Qo'shildi
+
+[Location ga bog'langan sanitariya laboratoriyasi namunasi](Specimen-example-public-health-lab-specimen-location.html) - PHR menejeri manzil bo'yicha Location ni topganidan keyingi ichimlik suvi namunasining yangi misoli.
+
+Sanitariya laboratoriyasi uchun [oziq-ovqat mahsuloti misoli](Substance-example-public-health-substance-katyk.html): Substance ko'rinishidagi qatiq, uning [namunasi](Specimen-example-public-health-lab-specimen-food.html) va [natijasi](Observation-example-public-health-lab-result-food.html), namuna olish dalolatnomasisiz yuborilgan.
+
+#### O'zgartirildi
+
+[Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html) endi bayonnoma raqamiga mos ravishda har bir dalolatnoma va laboratoriya uchun bitta bayonnoma, har bir namuna uchun bitta natija sifatida tavsiflanadi.
+
+#### Buzuvchi o'zgarishlar
+
+[Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html): tekshirish sharoitlari va uslubni asoslovchi hujjat yuboriladigan `note` endi Must Support.
+
+[Public Health Laboratory Result Observation](StructureDefinition-public-health-lab-result-observation.html): `focus` faqat bitta havolani, namuna olingan oziq-ovqat mahsulotiga, [UZ Core Substance](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-substance.html) ga havolani qabul qiladi; oziq-ovqat namunasi uchun Substance ni ham yuboring. `value[x]` faqat [Alert level](https://dhp.uz/fhir/core/ValueSet-alert-level-vs.html) to'plamidagi kodni, ya'ni PHR menejeri qo'shadigan darajani qabul qiladi, yangi [misoldagi](Observation-example-public-health-lab-result-alert-level.html) kabi. SEX LIS avvalgidek `value[x]` ni yubormaydi va uning suv, havo va tuproq natijalari o'zgarmaydi.
+
+[Public Health Laboratory Specimen](StructureDefinition-public-health-lab-specimen.html): namuna olishda ishlatilgan o'lchov asbobi yuboriladigan `collection.device` endi Must Support, undagi havola esa [UZ Core Device](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-device.html) ga bo'lishi kerak. SEX LIS asbob nomini `concept.text` da yuboradi.
+
 ### Versiya 0.16.1
 
 #### O'zgartirildi

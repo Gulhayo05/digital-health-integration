@@ -42,6 +42,9 @@ Description: "Sample of water, air, soil or food taken by the SES at a sampling 
 * collection.collector only Reference(UZCorePractitionerRole)
 * collection.collected[x] 1..1 MS
 * collection.collected[x] only dateTime
+* collection.device MS
+* collection.device only CodeableReference(UZCoreDevice)
+* collection.device ^short = "Measuring instrument used to take the sample, such as an aspirator for air; the LIS SES sends its name in concept.text"
 * collection.quantity MS
 * note MS
 * note ^short = "Delivery and storage conditions, preservation, packaging, brand and batch"

@@ -1,6 +1,6 @@
 > **Машинный перевод, требуется проверка человеком.** Эта страница автоматически переведена с английского языка с помощью искусственного интеллекта и пока не проверена редактором. При любых расхождениях приоритет имеет оригинальная англоязычная версия.
 
-Public Health Laboratory Result Observation - это результат исследования одной пробы воды, воздуха, почвы или пищевых продуктов в санитарной лаборатории ЛИС СЭС. Каждый показатель, измеренный в пробе, например остаточный хлор или нитраты в питьевой воде, - отдельный `component` этого Observation. Профиль основан на [UZ Core Observation](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-observation.html). Результат относится к объекту отбора проб, [UZ Core Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html), ссылается на [акт отбора проб](StructureDefinition-public-health-lab-servicerequest.html) (если он передаётся) и [пробу](StructureDefinition-public-health-lab-specimen.html) и указывается в [протоколе](StructureDefinition-public-health-lab-diagnosticreport.html) этой пробы. Страница [Public Health Laboratory](public-health-laboratory.html) показывает, как связаны четыре профиля.
+Public Health Laboratory Result Observation - это результат исследования одной пробы воды, воздуха, почвы или пищевых продуктов в санитарной лаборатории ЛИС СЭС. Каждый показатель, измеренный в пробе, например остаточный хлор или нитраты в питьевой воде, - отдельный `component` этого Observation. Профиль основан на [UZ Core Observation](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-observation.html). Результат относится к объекту отбора проб, [UZ Core Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html), ссылается на [акт отбора проб](StructureDefinition-public-health-lab-servicerequest.html) (если он передаётся) и [пробу](StructureDefinition-public-health-lab-specimen.html) и указывается в [протоколе](StructureDefinition-public-health-lab-diagnosticreport.html). Страница [Public Health Laboratory](public-health-laboratory.html) показывает, как связаны четыре профиля.
 
 ### Обязательные и поддерживаемые (Must Support) элементы данных
 
@@ -13,6 +13,7 @@ Public Health Laboratory Result Observation - это результат иссл
 #### Каждый Public Health Laboratory Result Observation должен поддерживать
 
 - акт отбора проб, если он передаётся в DHP (`basedOn`);
+- пищевой продукт, из которого взята проба, [UZ Core Substance](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-substance.html) (`focus`); для воды, воздуха и почвы не передаётся;
 - статус: `final` после подтверждения санитарным врачом; подтверждённый результат в ЛИС СЭС не исправляется;
 - название исследования в `code.text`: отдельного поля для него в ЛИС СЭС нет, ЛИС СЭС формирует его из типа исследования и наименования пробы, например «Suvni tekshirish: Suv ta'minoti tarmog'i (iste'molchi krani)»;
 - время отбора пробы (`effectiveDateTime`) и лаборанта как второй `performer`;
@@ -22,7 +23,7 @@ Public Health Laboratory Result Observation - это результат иссл
   - соответствие норме (`interpretation`);
   - норму: `referenceRange.low` и `referenceRange.high`, а также стандарт из норматива ЛИС СЭС («Standartlar») в `referenceRange.text`.
 
-ЛИС СЭС не передаёт `value[x]` самого Observation: уровень оповещения по результату позже добавляет менеджер PHR. В FHIR R5 у component нет `method`, поэтому стандарт передаётся в `referenceRange.text`.
+ЛИС СЭС не передаёт `value[x]` самого Observation: уровень оповещения для всего результата позже добавляет менеджер PHR из набора [Alert level](https://dhp.uz/fhir/core/ValueSet-alert-level-vs.html): красный, оранжевый, жёлтый или синий. В FHIR R5 у component нет `method`, поэтому стандарт передаётся в `referenceRange.text`.
 
 ### Соответствие норме
 
@@ -163,6 +164,34 @@ Public Health Laboratory Result Observation - это результат иссл
 ```
 
 Органолептический показатель, например запах или цвет, передайте текстом в `component.valueString`. Если результат показателя отсутствует или недействителен, не передавайте его `value[x]` и укажите `component.dataAbsentReason` `not-performed`.
+
+#### Результат по пищевому продукту
+
+Для пробы пищевого продукта добавьте продукт в `focus`. Полный пример - [результат по пищевому продукту](Observation-example-public-health-lab-result-food.html):
+
+```json
+{
+  "focus": [ { "reference": "Substance/example-public-health-substance-katyk" } ],
+  "specimen": { "reference": "Specimen/example-public-health-lab-specimen-food" }
+}
+```
+
+#### Результат с уровнем оповещения
+
+Менеджер PHR просматривает отметки, присваивает всему результату один уровень и указывает Location, обновляя Observation, переданный ЛИС СЭС. Полный пример - [результат с уровнем оповещения](Observation-example-public-health-lab-result-alert-level.html):
+
+```json
+{
+  "subject": {
+    "reference": "Location/example-public-health-sampling-point",
+    "display": "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy"
+  },
+  "valueCodeableConcept": { "coding": [ {
+    "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/alert-level-cs",
+    "code": "alrtlv-0001-00003", "display": "III - Sariq"
+  } ] }
+}
+```
 
 #### Срез идентификатора {#identifier-slices}
 

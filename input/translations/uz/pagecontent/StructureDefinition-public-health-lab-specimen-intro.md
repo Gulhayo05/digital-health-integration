@@ -17,6 +17,7 @@ Har bir namunada namuna raqami (`identifier`), `status`, [Substance names](Value
 - holat: olinganda yoki qabul qilinganda `available`, rad etilganda `unavailable`;
 - `type.text` dagi SEX LIS namuna nomi;
 - namunani kim olgani (`collection.collector`) va qancha olingani (`collection.quantity`);
+- namuna olishda ishlatilgan o'lchov asbobi, masalan havo uchun aspirator, matn ko'rinishida (`collection.device`);
 - yetkazish va saqlash shartlari, konservatsiya, qadoqlash, marka va partiya (`note`).
 
 ### JSON ni bosqichma-bosqich qurish

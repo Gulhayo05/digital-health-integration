@@ -1,4 +1,4 @@
-Public Health Laboratory Result Observation is the result of the examination of one sample of water, air, soil or food in a public health laboratory of the LIS SES. Each indicator measured in the sample, such as residual chlorine or nitrates in drinking water, is a `component` of this Observation. It builds on [UZ Core Observation](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-observation.html). The result belongs to the sampling object, a [UZ Core Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html), points to the [sample](StructureDefinition-public-health-lab-specimen.html) and, if it is sent, the [sampling act](StructureDefinition-public-health-lab-servicerequest.html), and is listed in the [report](StructureDefinition-public-health-lab-diagnosticreport.html) of that sample. [Public Health Laboratory](public-health-laboratory.html) shows how the four profiles fit together.
+Public Health Laboratory Result Observation is the result of the examination of one sample of water, air, soil or food in a public health laboratory of the LIS SES. Each indicator measured in the sample, such as residual chlorine or nitrates in drinking water, is a `component` of this Observation. It builds on [UZ Core Observation](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-observation.html). The result belongs to the sampling object, a [UZ Core Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html), points to the [sample](StructureDefinition-public-health-lab-specimen.html) and, if it is sent, the [sampling act](StructureDefinition-public-health-lab-servicerequest.html), and is listed in the [report](StructureDefinition-public-health-lab-diagnosticreport.html). [Public Health Laboratory](public-health-laboratory.html) shows how the four profiles fit together.
 
 ### Mandatory and Must Support data elements
 
@@ -11,6 +11,7 @@ Each result has the LIS SES result ID (`identifier`), a `status`, the category `
 #### Each Public Health Laboratory Result Observation Must Support
 
 - the sampling act, if it is sent to DHP (`basedOn`);
+- the food product the sample was taken from, a [UZ Core Substance](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-substance.html) (`focus`); not sent for water, air or soil;
 - the status: `final` once the public health doctor confirms; a confirmed result is not corrected in the LIS SES;
 - the name of the examination in `code.text`: the LIS SES has no separate field for it and builds it from the inspection type and the sample name, such as "Suvni tekshirish: Suv ta'minoti tarmog'i (iste'molchi krani)";
 - when the sample was taken (`effectiveDateTime`) and the laboratory technician, as a second `performer`;
@@ -20,7 +21,7 @@ Each result has the LIS SES result ID (`identifier`), a `status`, the category `
   - compliance with the norm (`interpretation`);
   - the norm: `referenceRange.low` and `referenceRange.high`, and the standard from the LIS SES norm ("Standartlar") in `referenceRange.text`.
 
-The LIS SES does not send `value[x]` of the Observation itself: the PHR manager adds the alert level of the result later. An Observation component has no `method` in FHIR R5, so the standard goes in `referenceRange.text`.
+The LIS SES does not send `value[x]` of the Observation itself: the PHR manager later adds the alert level of the whole result from [Alert level](https://dhp.uz/fhir/core/ValueSet-alert-level-vs.html): red, orange, yellow or blue. An Observation component has no `method` in FHIR R5, so the standard goes in `referenceRange.text`.
 
 ### Compliance with the norm
 
@@ -161,6 +162,34 @@ Add the technician and, for each indicator, the norm, the standard and the inter
 ```
 
 For an organoleptic indicator such as smell or colour, send the text in `component.valueString`. When an indicator result is missing or invalid, leave out its `value[x]` and send `component.dataAbsentReason` `not-performed`.
+
+#### A food product result
+
+For a food sample, add the product in `focus`. The [food product result](Observation-example-public-health-lab-result-food.html) is the complete example:
+
+```json
+{
+  "focus": [ { "reference": "Substance/example-public-health-substance-katyk" } ],
+  "specimen": { "reference": "Specimen/example-public-health-lab-specimen-food" }
+}
+```
+
+#### A result with an alert level
+
+The PHR manager reviews the marks, sets one level for the whole result and links the Location, by updating the Observation that the LIS SES sent. The [result with an alert level](Observation-example-public-health-lab-result-alert-level.html) is the complete example:
+
+```json
+{
+  "subject": {
+    "reference": "Location/example-public-health-sampling-point",
+    "display": "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy"
+  },
+  "valueCodeableConcept": { "coding": [ {
+    "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/alert-level-cs",
+    "code": "alrtlv-0001-00003", "display": "III - Sariq"
+  } ] }
+}
+```
 
 #### The identifier slice {#identifier-slices}
 

@@ -1,3 +1,23 @@
+### In development
+
+#### Added
+
+[Food product example](Substance-example-public-health-substance-katyk.html) for public health laboratory testing: a katyk Substance with its [sample](Specimen-example-public-health-lab-specimen-food.html) and [result](Observation-example-public-health-lab-result-food.html), sent without a sampling act.
+
+[Public health laboratory sample linked to its Location](Specimen-example-public-health-lab-specimen-location.html) is a new example of the drinking water sample after the PHR manager found the Location for its address.
+
+#### Changed
+
+[Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html) is described as one report per sampling act and laboratory, with one result per sample, to match its report number.
+
+#### Breaking changes
+
+[Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html): `note`, for the examination conditions and the document the test method is based on, is now Must Support.
+
+[Public Health Laboratory Result Observation](StructureDefinition-public-health-lab-result-observation.html): `focus` accepts only one reference, to a [UZ Core Substance](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-substance.html), the food product the sample was taken from; for a food sample, send the Substance too. `value[x]` accepts only a code from [Alert level](https://dhp.uz/fhir/core/ValueSet-alert-level-vs.html), the level that the PHR manager adds, as in the new [example](Observation-example-public-health-lab-result-alert-level.html). The LIS SES still sends no `value[x]`, and its water, air and soil results do not change.
+
+[Public Health Laboratory Specimen](StructureDefinition-public-health-lab-specimen.html): `collection.device`, the measuring instrument used to take the sample, is now Must Support, and a reference in it must be to a [UZ Core Device](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-device.html). The LIS SES sends the instrument name in `concept.text`.
+
 ### Version 0.16.1
 
 #### Changed

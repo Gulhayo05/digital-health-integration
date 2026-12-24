@@ -1,4 +1,4 @@
-Public Health Laboratory DiagnosticReport is the examination report (protocol) of one sample in the LIS SES: it lists the sample result, with each indicator as a component, and carries the conclusion of the public health doctor who confirmed them. It builds on [UZ Core DiagnosticReport](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-diagnostic-report.html). The report belongs to the sampling object, a [UZ Core Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html), and links the [sampling act](StructureDefinition-public-health-lab-servicerequest.html) if it is sent, the [sample](StructureDefinition-public-health-lab-specimen.html) and its [indicator results](StructureDefinition-public-health-lab-result-observation.html). [Public Health Laboratory](public-health-laboratory.html) shows how the four profiles fit together.
+Public Health Laboratory DiagnosticReport is the report (protocol) of one laboratory of the LIS SES on the samples of one sampling act: it lists the result of each sample, with each indicator as a component, and carries the conclusion of the public health doctor who confirmed them. It builds on [UZ Core DiagnosticReport](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-diagnostic-report.html). The report belongs to the sampling object, a [UZ Core Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html), and links the [sampling act](StructureDefinition-public-health-lab-servicerequest.html) if it is sent, the [samples](StructureDefinition-public-health-lab-specimen.html) and their [results](StructureDefinition-public-health-lab-result-observation.html). [Public Health Laboratory](public-health-laboratory.html) shows how the four profiles fit together.
 
 ### Mandatory and Must Support data elements
 
@@ -6,15 +6,17 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each Public Health Laboratory DiagnosticReport Must Have
 
-Each report has the report number (`identifier`), a `status`, the category `LAB` and a research type category from [Public health research types](ValueSet-public-health-research-type-vs.html), the report type (`code`), the sampling object (`subject`), the time the public health doctor confirmed it (`issued`), the SES laboratory (`performer`), the public health doctor (`resultsInterpreter`), the sample (`specimen`) and the sample result (`result`).
+Each report has the report number (`identifier`), a `status`, the category `LAB` and a research type category from [Public health research types](ValueSet-public-health-research-type-vs.html), the report type (`code`), the sampling object (`subject`), the time the public health doctor confirmed it (`issued`), the SES laboratory (`performer`), the public health doctor (`resultsInterpreter`), the samples (`specimen`) and one result per sample (`result`).
 
 #### Each Public Health Laboratory DiagnosticReport Must Support
 
 - the sampling act, if it is sent to DHP (`basedOn`);
 - the status: `final` once the public health doctor confirms; a confirmed result is not corrected in the LIS SES;
 - the report type from [Public health laboratory report types](ValueSet-public-health-lab-report-type-vs.html), with the LIS SES journal template name in `code.text`;
-- when the sample was taken (`effectiveDateTime`);
-- the conclusion of the public health doctor (`conclusion`).
+- when the samples were taken (`effectiveDateTime`);
+- the conclusion of the public health doctor (`conclusion`);
+- the examination conditions and the document the test method is based on (`note`);
+- the printed report as a PDF (`presentedForm`).
 
 ### Building the JSON, step by step
 
@@ -80,7 +82,8 @@ Water, air, soil and food reports use the UZ Core [lab report types](https://dhp
   "result": [
     { "reference": "Observation/example-public-health-lab-result-drinking-water" }
   ],
-  "conclusion": "Qoldiq xlor me'yordan past, O'z DSt 950:2011 ga mos emas. Nitrat me'yorda."
+  "conclusion": "Qoldiq xlor me'yordan past, O'z DSt 950:2011 ga mos emas. Nitrat me'yorda.",
+  "note": [ { "text": "Tekshirish sharoitlari: harorat 22 °C. Tekshirish usuli hujjatlari: GOST 18190-72, GOST 33045-2014." } ]
 }
 ```
 

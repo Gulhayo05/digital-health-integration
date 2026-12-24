@@ -4,7 +4,7 @@ Ushbu sahifada sanitariya-epidemiologiya xizmatining laboratoriya axborot tizimi
 
 ### Umumiy ko'rinish {#overview}
 
-Sanitariya-laboratoriya tekshiruvi insonga emas, joyga tegishli. Har bir resurs `subject` da namuna olish obyektini - [UZ Core Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html), masalan suv ta'minoti tarmog'ining iste'molchi kranini ko'rsatadi; bemor yo'q. Obyekt uchun mas'ul tashkilot Location ning `managingOrganization` elementida ko'rsatiladi. SEX LIS faqat obyekt manzilini `subject.display` da yuboradi; keyin PHR menejeri Location va uning tashkilotini topadi yoki yaratadi va natija hamda namunaga havolani qo'shadi. Qo'llanma har bir bosqich uchun bittadan to'rtta profil qo'shadi. Manba qog'oz shakllar [11.0 Sanitariya-epidemiologiya xizmati](forms-volume-11-sanitary-epidemiology.html) sahifasida tasvirlangan.
+Sanitariya-laboratoriya tekshiruvi insonga emas, joyga tegishli. To'rtta profilning har biri `subject` da namuna olish obyektini - [UZ Core Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html), masalan suv ta'minoti tarmog'ining iste'molchi kranini ko'rsatadi; bemor yo'q. Obyekt uchun mas'ul tashkilot Location ning `managingOrganization` elementida ko'rsatiladi. SEX LIS faqat obyekt manzilini `subject.display` da yuboradi; keyin PHR menejeri Location va uning tashkilotini topadi yoki yaratadi va natija hamda namunaga havolani qo'shadi. Qo'llanma har bir bosqich uchun bittadan to'rtta profil qo'shadi; oziq-ovqat mahsuloti [UZ Core Substance](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-substance.html) sifatida yuboriladi. Manba qog'oz shakllar [11.0 Sanitariya-epidemiologiya xizmati](forms-volume-11-sanitary-epidemiology.html) sahifasida tasvirlangan.
 
 | Bosqich | Resurs | Profil |
 | :--- | :--- | :--- |
@@ -22,12 +22,14 @@ graph LR
     SP["Specimen<br/>namuna"]
     OBS["Observation<br/>namuna natijasi,<br/>ko'rsatkichlar component da"]
     DR["DiagnosticReport<br/>bayonnoma"]
+    SUB["Substance<br/>oziq-ovqat mahsuloti"]
     LOC["Location<br/>namuna olish obyekti"]
 
     SR -->|specimen| SP
     SP -->|request| SR
     OBS -->|basedOn| SR
     OBS -->|specimen| SP
+    OBS -->|focus| SUB
     DR -->|basedOn| SR
     DR -->|specimen| SP
     DR -->|result| OBS
@@ -73,13 +75,30 @@ Har bir namuna - [Public Health Laboratory Specimen](StructureDefinition-public-
 | Namunani kim olgan | - | sanitariya vrachi yordamchisi | `collection.collector` |
 | Qachon olingan | - | `2026-12-01T09:30:00+05:00` | `collection.collectedDateTime` |
 | Miqdori | - | `1 L` | `collection.quantity` |
+| O'lchov asbobi | matn | "Aspirator" (havo namunalari) | `collection.device.concept.text` |
 | Laboratoriyada ro'yxatga olish raqami | [NamingSystem](NamingSystem-sanitary-lab-accession-number-system.html), har bir laboratoriyaning o'z tizimi | tizim `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-accession/200935935/sanlab-0001-00001`, qiymat `26` | `accessionIdentifier`, laboratoriya `accessionIdentifier.assigner` da |
 | Laboratoriya qachon qabul qilgan | - | `2026-12-01T11:10:00+05:00` | `receivedTime` |
 | Yetkazish va saqlash sharoitlari | matn | "Steril shisha idishda, +4 °C da saqlangan holda yetkazildi." | `note` |
 
 Namuna nomi mos kelsa SNOMED CT moddasi, aks holda milliy [Substance name](CodeSystem-substance-names-cs.html) kodi bo'ladi.
 
-Misol: [ichimlik suvi namunasi](Specimen-example-public-health-lab-specimen.html).
+Misol: [ichimlik suvi namunasi](Specimen-example-public-health-lab-specimen.html) va PHR menejeri [Location ga bog'lagan o'sha namuna](Specimen-example-public-health-lab-specimen-location.html).
+
+#### Oziq-ovqat mahsulotlari {#food-product}
+
+Oziq-ovqat namunasi uchun mahsulotning o'zini ham [UZ Core Substance](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-substance.html) sifatida, namunadagi raqam va nom bilan yuboring. Namuna natijasi unga `focus` da havola qiladi. Suv, havo va tuproq namunalari uchun Substance yuborilmaydi.
+
+| Qayd etiladigan ma'lumot | Qiymatlar to'plami yoki tizim | Misol | Qayerda saqlanadi |
+| :--- | :--- | :--- | :--- |
+| Namuna raqami | [NamingSystem](https://dhp.uz/fhir/core/NamingSystem-uzb-sanitary-sample-number.html) | `262-1` | `identifier` |
+| Mahsulot nomi | [Substance names](ValueSet-substance-names-vs.html) | `substance-names-cs#sbnam-0008-00004` (Qatiq) | `code.concept`, SEX LIS dagi nomi `code.concept.text` da |
+| Mahsulot turi emas, aniq mahsulot | - | `true` | `instance` |
+| Ishlab chiqaruvchi | matn | "Musaffo sut" MChJ | `extension[manufacturingBatch]`, `assignedManufacturer.display` |
+| Ishlab chiqarilgan sana | - | `2026-12-01` | `extension[manufacturingBatch]`, `manufacturingDate` |
+
+SEX LIS da ishlab chiqaruvchi faqat matn ko'rinishida saqlanadi, shuning uchun uning nomini Organization yaratmasdan `display` da yuboring.
+
+Misol: [qatiq](Substance-example-public-health-substance-katyk.html), uning [namunasi](Specimen-example-public-health-lab-specimen-food.html) va [natijasi](Observation-example-public-health-lab-result-food.html).
 
 ### Namuna natijasini qayd etish {#results}
 
@@ -94,6 +113,7 @@ Bitta namunaning natijasi - [Public Health Laboratory Result Observation](Struct
 | Tekshiruv | - | "Suvni tekshirish: Suv ta'minoti tarmog'i (iste'molchi krani)" | `code.text` |
 | Namuna olish obyekti | - | "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" | `subject.display` |
 | Namuna olish dalolatnomasi va namuna | - | [namuna olish dalolatnomasi](#sampling-act) (agar u yuborilsa) va [namuna](#samples) ga havolalar | `basedOn`, `specimen` |
+| Oziq-ovqat mahsuloti | - | [mahsulot](#food-product) ga havola, faqat oziq-ovqat namunalari uchun | `focus` |
 | Namuna qachon olingan | - | `2026-12-01T09:30:00+05:00` | `effectiveDateTime` |
 | Natija qachon tasdiqlangan | - | `2026-12-02T16:00:00+05:00` | `issued` |
 | Laboratoriya va laborant | - | SEX laboratoriyasi va laborant | `performer` |
@@ -103,14 +123,15 @@ Bitta namunaning natijasi - [Public Health Laboratory Result Observation](Struct
 | Natija yo'q yoki yaroqsiz | [DataAbsentReasonVS](https://dhp.uz/fhir/core/ValueSet-data-absent-reason-vs.html) | `not-performed` | `component.dataAbsentReason` |
 | Me'yor | - | `0.3` dan `0.5 mg/L` gacha | `component.referenceRange.low`, `component.referenceRange.high` |
 | Standart | matn | "GOST 18190-72" | `component.referenceRange.text` |
+| Ogohlantirish darajasi, uni keyinroq PHR menejeri belgilaydi | [AlertLevelVS](https://dhp.uz/fhir/core/ValueSet-alert-level-vs.html) | `alert-level-cs#alrtlv-0001-00003` (III - Sariq) | `valueCodeableConcept` |
 
 [Public health laboratory indicator](CodeSystem-public-health-lab-indicator-cs.html) kod tizimida o'zbek, rus va ingliz tillaridagi 3 005 ta SEX LIS ko'rsatkichi bor. [Ko'rsatkichlar ConceptMap](ConceptMap-public-health-lab-indicator-to-standard.html) 326 ta ko'rsatkich uchun SNOMED CT moddasi yoki organizmini va 76 tasi uchun LOINC testini beradi; LOINC da namuna turi uchun test bo'lsa, u mahalliy kod yonida ikkinchi kodlash sifatida yuboriladi, masalan suvdagi nitrat `9480-5`. SEX LIS moslik holati [moslik holati ConceptMap](ConceptMap-public-health-lab-compliance-status-to-interpretation.html) bo'yicha `component.interpretation` ga o'tkaziladi. SEX LIS normativining standarti ("Standartlar") `component.referenceRange.text` da uzatiladi, chunki FHIR R5 da component da `method` yo'q.
 
-Misol: me'yordan past qoldiq xlor va me'yor doirasidagi nitratlar bilan [ichimlik suvi natijasi](Observation-example-public-health-lab-result-drinking-water.html).
+Misol: me'yordan past qoldiq xlor va me'yor doirasidagi nitratlar bilan [ichimlik suvi natijasi](Observation-example-public-health-lab-result-drinking-water.html) va [ogohlantirish darajasi qo'yilgan o'sha natija](Observation-example-public-health-lab-result-alert-level.html).
 
 ### Bayonnomani tasdiqlash {#report}
 
-Bitta namunaning bayonnomasi - namuna natijasini ko'rsatadigan va sanitariya vrachining xulosasini o'z ichiga olgan [Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html).
+Bitta laboratoriyaning bitta dalolatnoma namunalari bo'yicha bayonnomasi - barcha namunalar va ularning natijalarini ko'rsatadigan va sanitariya vrachining xulosasini o'z ichiga olgan [Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html).
 
 | Qayd etiladigan ma'lumot | Qiymatlar to'plami yoki tizim | Misol | Element |
 | :--- | :--- | :--- | :--- |
@@ -120,12 +141,14 @@ Bitta namunaning bayonnomasi - namuna natijasini ko'rsatadigan va sanitariya vra
 | Tadqiqot turi | [Public health research types](ValueSet-public-health-research-type-vs.html) | `SNOMED CT#11713004` (Water) | `category[researchType]` |
 | Bayonnoma turi | [Public health laboratory report types](ValueSet-public-health-lab-report-type-vs.html) | `lab-report-types-cs#lab-rep-132` (Ichimlik suvini tekshirish bo'yicha sonli bayonnoma) | `code`, jurnal shablonining nomi `code.text` da |
 | Namuna olish obyekti | - | "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" | `subject.display` |
-| Namuna olish dalolatnomasi, namuna va natija | - | [namuna olish dalolatnomasi](#sampling-act) (agar u yuborilsa), [namuna](#samples) va [natija](#results) ga havolalar | `basedOn`, `specimen`, `result` |
-| Namuna qachon olingan | - | `2026-12-01T09:30:00+05:00` | `effectiveDateTime` |
+| Namuna olish dalolatnomasi, namunalar va natijalar | - | [namuna olish dalolatnomasi](#sampling-act) (agar u yuborilsa), [namunalar](#samples) va ularning [natijalari](#results) ga havolalar, har bir namunaga bitta natija | `basedOn`, `specimen`, `result` |
+| Namunalar qachon olingan | - | `2026-12-01T09:30:00+05:00` | `effectiveDateTime` |
 | Vrach bayonnomani qachon tasdiqlagan | - | `2026-12-02T17:30:00+05:00` | `issued` |
 | Laboratoriya | - | SEX laboratoriyasi | `performer` |
 | Sanitariya vrachi | - | kommunal gigiena bo'yicha sanitariya vrachi | `resultsInterpreter` |
-| Xulosa | matn | "Namuna qoldiq xlor bo'yicha O'z DSt 950:2011 talablariga mos emas: qoldiq xlor me'yordan past. Nitratlar me'yor doirasida." | `conclusion` |
+| Xulosa | matn | "Qoldiq xlor me'yordan past, O'z DSt 950:2011 ga mos emas. Nitrat me'yorda." | `conclusion` |
+| Tekshirish sharoitlari, uslubni asoslovchi hujjat | matn | "Tekshirish sharoitlari: harorat 22 °C. Tekshirish usuli hujjatlari: GOST 18190-72, GOST 33045-2014." | `note` |
+| Bayonnomaning bosma shakli | - | PDF | `presentedForm` |
 
 Suv, havo, tuproq va oziq-ovqat uchun bayonnoma turlari UZ Core dan olinadi. Bayonnoma va uning natijalarini bitta tranzaksiya Bundle da yuboring, namuna olish dalolatnomasini yuborsangiz, uni ham `completed` holatida shu Bundle ga qo'shing. Sanitariya vrachi tasdiqlagan bayonnoma SEX LIS da tuzatilmaydi.
 

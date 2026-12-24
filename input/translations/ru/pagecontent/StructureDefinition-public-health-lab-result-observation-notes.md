@@ -36,6 +36,6 @@ If-Match: W/"2"
 
 ### Связанные разделы
 
-- [UZ Core Observation](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-observation.html) &middot; [UZ Core Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html)
+- [UZ Core Observation](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-observation.html) &middot; [UZ Core Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html) &middot; [UZ Core Substance](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-substance.html)
 - [Public Health Laboratory ServiceRequest](StructureDefinition-public-health-lab-servicerequest.html) &middot; [Public Health Laboratory Specimen](StructureDefinition-public-health-lab-specimen.html) &middot; [Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html)
-- [Public health laboratory indicator](ValueSet-public-health-lab-indicator-vs.html) &middot; [Public health research types](ValueSet-public-health-research-type-vs.html) &middot; [Статус соответствия в интерпретацию](ConceptMap-public-health-lab-compliance-status-to-interpretation.html) &middot; [Номер результата санитарной лаборатории](NamingSystem-sanitary-lab-result-number-system.html)
+- [Public health laboratory indicator](ValueSet-public-health-lab-indicator-vs.html) &middot; [Public health research types](ValueSet-public-health-research-type-vs.html) &middot; [Уровень оповещения](https://dhp.uz/fhir/core/ValueSet-alert-level-vs.html) &middot; [Статус соответствия в интерпретацию](ConceptMap-public-health-lab-compliance-status-to-interpretation.html) &middot; [Номер результата санитарной лаборатории](NamingSystem-sanitary-lab-result-number-system.html)

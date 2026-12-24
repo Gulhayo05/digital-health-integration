@@ -34,6 +34,6 @@ Use the version received from the server in `If-Match` when updating. See the [C
 
 ### Related
 
-- [UZ Core Observation](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-observation.html) &middot; [UZ Core Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html)
+- [UZ Core Observation](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-observation.html) &middot; [UZ Core Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html) &middot; [UZ Core Substance](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-substance.html)
 - [Public Health Laboratory ServiceRequest](StructureDefinition-public-health-lab-servicerequest.html) &middot; [Public Health Laboratory Specimen](StructureDefinition-public-health-lab-specimen.html) &middot; [Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html)
-- [Public health laboratory indicator](ValueSet-public-health-lab-indicator-vs.html) &middot; [Public health research types](ValueSet-public-health-research-type-vs.html) &middot; [Compliance status to interpretation](ConceptMap-public-health-lab-compliance-status-to-interpretation.html) &middot; [Public health laboratory result number](NamingSystem-sanitary-lab-result-number-system.html)
+- [Public health laboratory indicator](ValueSet-public-health-lab-indicator-vs.html) &middot; [Public health research types](ValueSet-public-health-research-type-vs.html) &middot; [Alert level](https://dhp.uz/fhir/core/ValueSet-alert-level-vs.html) &middot; [Compliance status to interpretation](ConceptMap-public-health-lab-compliance-status-to-interpretation.html) &middot; [Public health laboratory result number](NamingSystem-sanitary-lab-result-number-system.html)

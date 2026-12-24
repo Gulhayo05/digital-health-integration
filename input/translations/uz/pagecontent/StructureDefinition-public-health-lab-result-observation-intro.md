@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-Public Health Laboratory Result Observation - SEX LIS ning sanitariya laboratoriyasida suv, havo, tuproq yoki oziq-ovqat mahsulotining bitta namunasini tekshirish natijasi. Namunada o'lchangan har bir ko'rsatkich, masalan ichimlik suvidagi qoldiq xlor yoki nitratlar, shu Observation ning alohida `component` i. Profil [UZ Core Observation](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-observation.html) asosida qurilgan. Natija namuna olish obyektiga, [UZ Core Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html) ga tegishli, [namuna olish dalolatnomasi](StructureDefinition-public-health-lab-servicerequest.html) (agar u yuborilsa) va [namuna](StructureDefinition-public-health-lab-specimen.html) ga havola qiladi hamda shu namunaning [bayonnomasi](StructureDefinition-public-health-lab-diagnosticreport.html) da ko'rsatiladi. [Public Health Laboratory](public-health-laboratory.html) sahifasi to'rtta profil qanday bog'langanini ko'rsatadi.
+Public Health Laboratory Result Observation - SEX LIS ning sanitariya laboratoriyasida suv, havo, tuproq yoki oziq-ovqat mahsulotining bitta namunasini tekshirish natijasi. Namunada o'lchangan har bir ko'rsatkich, masalan ichimlik suvidagi qoldiq xlor yoki nitratlar, shu Observation ning alohida `component` i. Profil [UZ Core Observation](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-observation.html) asosida qurilgan. Natija namuna olish obyektiga, [UZ Core Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html) ga tegishli, [namuna olish dalolatnomasi](StructureDefinition-public-health-lab-servicerequest.html) (agar u yuborilsa) va [namuna](StructureDefinition-public-health-lab-specimen.html) ga havola qiladi hamda [bayonnoma](StructureDefinition-public-health-lab-diagnosticreport.html) da ko'rsatiladi. [Public Health Laboratory](public-health-laboratory.html) sahifasi to'rtta profil qanday bog'langanini ko'rsatadi.
 
 ### Majburiy va Must Support ma'lumot elementlari
 
@@ -13,6 +13,7 @@ Har bir natijada SEX LIS dagi natija ID si (`identifier`), `status`, `laboratory
 #### Har bir Public Health Laboratory Result Observation quyidagilarni qo'llab-quvvatlashi shart
 
 - namuna olish dalolatnomasi, agar u DHP ga yuborilsa (`basedOn`);
+- namuna olingan oziq-ovqat mahsuloti, [UZ Core Substance](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-substance.html) (`focus`); suv, havo va tuproq uchun yuborilmaydi;
 - holat: sanitariya vrachi tasdiqlagandan keyin `final`; tasdiqlangan natija SEX LIS da tuzatilmaydi;
 - tekshiruv nomi `code.text` da: SEX LIS da buning uchun alohida maydon yo'q, SEX LIS uni tekshiruv turi va namuna nomidan tuzadi, masalan "Suvni tekshirish: Suv ta'minoti tarmog'i (iste'molchi krani)";
 - namuna olingan vaqt (`effectiveDateTime`) va laborant, ikkinchi `performer` sifatida;
@@ -22,7 +23,7 @@ Har bir natijada SEX LIS dagi natija ID si (`identifier`), `status`, `laboratory
   - me'yorga moslik (`interpretation`);
   - me'yor: `referenceRange.low` va `referenceRange.high`, hamda SEX LIS normativining standarti ("Standartlar") `referenceRange.text` da.
 
-SEX LIS Observation ning o'zining `value[x]` ini yubormaydi: natijaning ogohlantirish darajasini keyinroq PHR menejeri qo'shadi. FHIR R5 da component da `method` yo'q, shuning uchun standart `referenceRange.text` ga yoziladi.
+SEX LIS Observation ning o'zining `value[x]` ini yubormaydi: butun natijaning ogohlantirish darajasini keyinroq PHR menejeri [Alert level](https://dhp.uz/fhir/core/ValueSet-alert-level-vs.html) to'plamidan qo'shadi: qizil, to'q sariq, sariq yoki ko'k. FHIR R5 da component da `method` yo'q, shuning uchun standart `referenceRange.text` ga yoziladi.
 
 ### Me'yorga moslik
 
@@ -163,6 +164,34 @@ Laborantni va har bir ko'rsatkich uchun me'yor, standart va interpretatsiyani qo
 ```
 
 Hid yoki rang kabi organoleptik ko'rsatkichni `component.valueString` da matn sifatida yuboring. Ko'rsatkich natijasi yo'q yoki yaroqsiz bo'lsa, uning `value[x]` ini yubormang va `component.dataAbsentReason` `not-performed` ni yuboring.
+
+#### Oziq-ovqat mahsuloti natijasi
+
+Oziq-ovqat namunasi uchun mahsulotni `focus` ga qo'shing. To'liq misol - [oziq-ovqat mahsuloti natijasi](Observation-example-public-health-lab-result-food.html):
+
+```json
+{
+  "focus": [ { "reference": "Substance/example-public-health-substance-katyk" } ],
+  "specimen": { "reference": "Specimen/example-public-health-lab-specimen-food" }
+}
+```
+
+#### Ogohlantirish darajasi bor natija
+
+PHR menejeri belgilarni ko'rib chiqadi, butun natijaga bitta daraja beradi va Location ni bog'laydi; buning uchun u SEX LIS yuborgan Observation ni yangilaydi. To'liq misol - [ogohlantirish darajasi bor natija](Observation-example-public-health-lab-result-alert-level.html):
+
+```json
+{
+  "subject": {
+    "reference": "Location/example-public-health-sampling-point",
+    "display": "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy"
+  },
+  "valueCodeableConcept": { "coding": [ {
+    "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/alert-level-cs",
+    "code": "alrtlv-0001-00003", "display": "III - Sariq"
+  } ] }
+}
+```
 
 #### Identifikator slaysi {#identifier-slices}
 

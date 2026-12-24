@@ -1,3 +1,23 @@
+### В разработке
+
+#### Добавлено
+
+[Пример пищевого продукта](Substance-example-public-health-substance-katyk.html) для санитарной лаборатории: катык как Substance, его [проба](Specimen-example-public-health-lab-specimen-food.html) и [результат](Observation-example-public-health-lab-result-food.html), переданные без акта отбора проб.
+
+[Проба санитарной лаборатории со ссылкой на Location](Specimen-example-public-health-lab-specimen-location.html) - новый пример пробы питьевой воды после того, как менеджер PHR нашёл Location по её адресу.
+
+#### Изменено
+
+[Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html) описан как один протокол на акт отбора проб и лабораторию, с одним результатом на пробу, в соответствии с номером протокола.
+
+#### Несовместимые изменения
+
+[Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html): `note`, где передаются условия исследования и документ, на котором основан метод, теперь Must Support.
+
+[Public Health Laboratory Result Observation](StructureDefinition-public-health-lab-result-observation.html): `focus` принимает только одну ссылку, на [UZ Core Substance](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-substance.html) - пищевой продукт, из которого взята проба; для пробы пищевого продукта передавайте и Substance. `value[x]` принимает только код из [Alert level](https://dhp.uz/fhir/core/ValueSet-alert-level-vs.html) - уровень, который добавляет менеджер PHR, как в новом [примере](Observation-example-public-health-lab-result-alert-level.html). ЛИС СЭС по-прежнему не передаёт `value[x]`, и её результаты по воде, воздуху и почве не меняются.
+
+[Public Health Laboratory Specimen](StructureDefinition-public-health-lab-specimen.html): `collection.device`, средство измерения, использованное при отборе пробы, теперь Must Support, а ссылка в нём должна вести на [UZ Core Device](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-device.html). ЛИС СЭС передаёт название средства измерения в `concept.text`.
+
 ### Версия 0.16.1
 
 #### Изменено

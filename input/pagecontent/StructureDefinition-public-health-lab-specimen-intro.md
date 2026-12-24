@@ -15,6 +15,7 @@ Each sample has the sample number (`identifier`), a `status`, the sample name (`
 - the status: `available` when taken or received, `unavailable` when rejected;
 - the LIS SES sample name in `type.text`;
 - who took the sample (`collection.collector`) and how much (`collection.quantity`);
+- the measuring instrument used to take it, such as an aspirator for air, as text (`collection.device`);
 - delivery and storage conditions, preservation, packaging, brand and batch (`note`).
 
 ### Building the JSON, step by step

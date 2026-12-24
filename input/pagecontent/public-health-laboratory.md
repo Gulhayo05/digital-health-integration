@@ -2,7 +2,7 @@ This page describes how the laboratory information system of the sanitary-epidem
 
 ### Overview {#overview}
 
-Public health laboratory testing is about a place, not a person. Every resource names the sampling object, a [UZ Core Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html) such as a consumer tap of the water supply network, as its `subject`; there is no Patient. The organization responsible for the object is the Location's `managingOrganization`. The LIS SES sends only the object address, in `subject.display`; the PHR manager then finds or creates the Location and its organization and adds the reference to the result and the sample. This guide adds four profiles, one for each step. The paper forms behind these steps are described in [11.0 Sanitary-Epidemiology](forms-volume-11-sanitary-epidemiology.html).
+Public health laboratory testing is about a place, not a person. Each of the four profiles names the sampling object, a [UZ Core Location](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-location.html) such as a consumer tap of the water supply network, as its `subject`; there is no Patient. The organization responsible for the object is the Location's `managingOrganization`. The LIS SES sends only the object address, in `subject.display`; the PHR manager then finds or creates the Location and its organization and adds the reference to the result and the sample. This guide adds four profiles, one for each step; a food product is a [UZ Core Substance](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-substance.html). The paper forms behind these steps are described in [11.0 Sanitary-Epidemiology](forms-volume-11-sanitary-epidemiology.html).
 
 | Step | Resource | Profile |
 | :--- | :--- | :--- |
@@ -20,12 +20,14 @@ graph LR
     SP["Specimen<br/>sample"]
     OBS["Observation<br/>sample result,<br/>indicators in component"]
     DR["DiagnosticReport<br/>report"]
+    SUB["Substance<br/>food product"]
     LOC["Location<br/>sampling object"]
 
     SR -->|specimen| SP
     SP -->|request| SR
     OBS -->|basedOn| SR
     OBS -->|specimen| SP
+    OBS -->|focus| SUB
     DR -->|basedOn| SR
     DR -->|specimen| SP
     DR -->|result| OBS
@@ -71,13 +73,30 @@ Each sample is a [Public Health Laboratory Specimen](StructureDefinition-public-
 | Who took the sample | - | public health doctor assistant | `collection.collector` |
 | When it was taken | - | `2026-12-01T09:30:00+05:00` | `collection.collectedDateTime` |
 | Quantity | - | `1 L` | `collection.quantity` |
+| Measuring instrument | text | "Aspirator" (air samples) | `collection.device.concept.text` |
 | Laboratory registration number | [NamingSystem](NamingSystem-sanitary-lab-accession-number-system.html), one system per laboratory | system `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-accession/200935935/sanlab-0001-00001`, value `26` | `accessionIdentifier`, with the laboratory in `accessionIdentifier.assigner` |
 | When the laboratory received it | - | `2026-12-01T11:10:00+05:00` | `receivedTime` |
 | Delivery and storage conditions | text | "Steril shisha idishda, +4 °C da saqlangan holda yetkazildi." | `note` |
 
 The sample name is a SNOMED CT substance where one fits, otherwise a national [Substance name](CodeSystem-substance-names-cs.html) code.
 
-Example: [drinking water sample](Specimen-example-public-health-lab-specimen.html).
+Example: [drinking water sample](Specimen-example-public-health-lab-specimen.html), and the [same sample linked to its Location](Specimen-example-public-health-lab-specimen-location.html) by the PHR manager.
+
+#### Food products {#food-product}
+
+For a food sample, also send the product as a [UZ Core Substance](https://dhp.uz/fhir/core/en/StructureDefinition-uz-core-substance.html), with the same sample number and name as the sample. The sample result points to it in `focus`. Water, air and soil samples have no Substance.
+
+| Information to record | Value set or system | Example | Stored in |
+| :--- | :--- | :--- | :--- |
+| Sample number | [NamingSystem](https://dhp.uz/fhir/core/NamingSystem-uzb-sanitary-sample-number.html) | `262-1` | `identifier` |
+| Product name | [Substance names](ValueSet-substance-names-vs.html) | `substance-names-cs#sbnam-0008-00004` (Katyk) | `code.concept`, with the LIS SES name in `code.concept.text` |
+| A specific product, not a kind of product | - | `true` | `instance` |
+| Manufacturer | text | "Musaffo sut" MChJ | `extension[manufacturingBatch]`, `assignedManufacturer.display` |
+| Manufacturing date | - | `2026-12-01` | `extension[manufacturingBatch]`, `manufacturingDate` |
+
+The LIS SES has the manufacturer only as text, so send its name in `display` without creating an Organization.
+
+Example: [katyk](Substance-example-public-health-substance-katyk.html), its [sample](Specimen-example-public-health-lab-specimen-food.html) and [result](Observation-example-public-health-lab-result-food.html).
 
 ### Recording the sample result {#results}
 
@@ -92,6 +111,7 @@ The result of one sample is a [Public Health Laboratory Result Observation](Stru
 | Examination | - | "Suvni tekshirish: Suv ta'minoti tarmog'i (iste'molchi krani)" | `code.text` |
 | Sampling object | - | "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" | `subject.display` |
 | Sampling act and sample | - | references to the [sampling act](#sampling-act), if it is sent, and the [sample](#samples) | `basedOn`, `specimen` |
+| Food product | - | reference to the [product](#food-product), for food samples only | `focus` |
 | When the sample was taken | - | `2026-12-01T09:30:00+05:00` | `effectiveDateTime` |
 | When the result was confirmed | - | `2026-12-02T16:00:00+05:00` | `issued` |
 | Laboratory and technician | - | SES laboratory and laboratory technician | `performer` |
@@ -101,14 +121,15 @@ The result of one sample is a [Public Health Laboratory Result Observation](Stru
 | Missing or invalid result | [DataAbsentReasonVS](https://dhp.uz/fhir/core/ValueSet-data-absent-reason-vs.html) | `not-performed` | `component.dataAbsentReason` |
 | Norm | - | `0.3` to `0.5 mg/L` | `component.referenceRange.low`, `component.referenceRange.high` |
 | Standard | text | "GOST 18190-72" | `component.referenceRange.text` |
+| Alert level, set later by the PHR manager | [AlertLevelVS](https://dhp.uz/fhir/core/ValueSet-alert-level-vs.html) | `alert-level-cs#alrtlv-0001-00003` (III - Yellow) | `valueCodeableConcept` |
 
 The [Public health laboratory indicator](CodeSystem-public-health-lab-indicator-cs.html) code system holds the 3,005 LIS SES indicators in Uzbek, Russian and English. The [indicator ConceptMap](ConceptMap-public-health-lab-indicator-to-standard.html) gives the SNOMED CT substance or organism for 326 indicators and the LOINC test for 76; where LOINC has the test for the sample type, send it as a second coding next to the local code, such as nitrate in water `9480-5`. The LIS SES compliance status is converted to `component.interpretation` with the [compliance status ConceptMap](ConceptMap-public-health-lab-compliance-status-to-interpretation.html). The standard from the LIS SES norm ("Standartlar") goes in `component.referenceRange.text`, since a component has no `method` in FHIR R5.
 
-Example: [drinking water result](Observation-example-public-health-lab-result-drinking-water.html) with residual chlorine below the norm and nitrates within it.
+Example: [drinking water result](Observation-example-public-health-lab-result-drinking-water.html) with residual chlorine below the norm and nitrates within it, and the [same result with an alert level](Observation-example-public-health-lab-result-alert-level.html).
 
 ### Confirming the report {#report}
 
-The report of one sample is a [Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html) that lists the sample result and carries the public health doctor's conclusion.
+The report of one laboratory on the samples of one sampling act is a [Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html) that lists every sample and its result and carries the public health doctor's conclusion.
 
 | Information to record | Value set or system | Example | Stored in |
 | :--- | :--- | :--- | :--- |
@@ -118,12 +139,14 @@ The report of one sample is a [Public Health Laboratory DiagnosticReport](Struct
 | Research type | [Public health research types](ValueSet-public-health-research-type-vs.html) | `SNOMED CT#11713004` (Water) | `category[researchType]` |
 | Report type | [Public health laboratory report types](ValueSet-public-health-lab-report-type-vs.html) | `lab-report-types-cs#lab-rep-132` (Numerical Protocol for Drinking Water Testing) | `code`, with the journal template name in `code.text` |
 | Sampling object | - | "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" | `subject.display` |
-| Sampling act, sample and result | - | references to the [sampling act](#sampling-act), if it is sent, the [sample](#samples) and the [result](#results) | `basedOn`, `specimen`, `result` |
-| When the sample was taken | - | `2026-12-01T09:30:00+05:00` | `effectiveDateTime` |
+| Sampling act, samples and results | - | references to the [sampling act](#sampling-act), if it is sent, the [samples](#samples) and their [results](#results), one result per sample | `basedOn`, `specimen`, `result` |
+| When the samples were taken | - | `2026-12-01T09:30:00+05:00` | `effectiveDateTime` |
 | When the doctor confirmed the report | - | `2026-12-02T17:30:00+05:00` | `issued` |
 | Laboratory | - | SES laboratory | `performer` |
 | Public health doctor | - | public health doctor for communal hygiene | `resultsInterpreter` |
-| Conclusion | text | "Namuna qoldiq xlor bo'yicha O'z DSt 950:2011 talablariga mos emas: qoldiq xlor me'yordan past. Nitratlar me'yor doirasida." | `conclusion` |
+| Conclusion | text | "Qoldiq xlor me'yordan past, O'z DSt 950:2011 ga mos emas. Nitrat me'yorda." | `conclusion` |
+| Examination conditions, basis of the test method | text | "Tekshirish sharoitlari: harorat 22 °C. Tekshirish usuli hujjatlari: GOST 18190-72, GOST 33045-2014." | `note` |
+| Printed report | - | PDF | `presentedForm` |
 
 Report types for water, air, soil and food come from UZ Core. Send the report and its results together in a transaction Bundle, with the sampling act set to `completed` if you send it. A report the public health doctor has confirmed is not corrected in the LIS SES.
 

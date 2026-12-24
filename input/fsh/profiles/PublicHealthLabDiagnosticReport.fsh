@@ -2,7 +2,7 @@ Profile: PublicHealthLabDiagnosticReport
 Parent: UZCoreDiagnosticReport
 Id: public-health-lab-diagnosticreport
 Title: "Public Health Laboratory DiagnosticReport"
-Description: "Examination report of one sample in the LIS SES: the sample result with its indicators and the conclusion of the public health doctor."
+Description: "Report of one laboratory of the LIS SES on the samples of one sampling act: the result of each sample with its indicators and the conclusion of the public health doctor."
 * ^status = #draft
 * ^experimental = true
 
@@ -37,7 +37,7 @@ Description: "Examination report of one sample in the LIS SES: the sample result
 * subject.display MS
 * effective[x] only dateTime
 * effective[x] MS
-* effective[x] ^short = "When the sample was taken"
+* effective[x] ^short = "When the samples were taken"
 * issued 1..1 MS
 * issued ^short = "When the public health doctor confirmed the report"
 * performer 1..* MS
@@ -47,9 +47,12 @@ Description: "Examination report of one sample in the LIS SES: the sample result
 * resultsInterpreter only Reference(UZCorePractitionerRole)
 * resultsInterpreter ^short = "Public health doctor who confirmed the results"
 * specimen 1..* MS
+* specimen ^short = "Every sample of the act that the laboratory examined"
 * specimen only Reference(PublicHealthLabSpecimen)
 * result 1..* MS
 * result only Reference(PublicHealthLabResultObservation)
-* result ^short = "Result of the sample, with each indicator as a component"
+* result ^short = "One result per sample, with each indicator as a component"
 * conclusion MS
 * conclusion ^short = "Conclusion of the public health doctor"
+* note MS
+* note ^short = "Examination conditions and the document the test method is based on"

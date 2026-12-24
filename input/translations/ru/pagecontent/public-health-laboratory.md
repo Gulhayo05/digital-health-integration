@@ -4,7 +4,7 @@
 
 ### Обзор {#overview}
 
-Санитарно-лабораторное исследование относится к месту, а не к человеку. Каждый ресурс указывает в `subject` объект отбора проб - [UZ Core Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html), например потребительский кран водопроводной сети; пациента нет. Организация, ответственная за объект, указывается в `managingOrganization` ресурса Location. ЛИС СЭС передаёт только адрес объекта в `subject.display`; менеджер PHR затем находит или создаёт Location и его организацию и добавляет ссылку в результат и пробу. Руководство добавляет четыре профиля, по одному на каждый шаг. Исходные бумажные формы описаны на странице [11.0 Санитарно-эпидемиологическая служба](forms-volume-11-sanitary-epidemiology.html).
+Санитарно-лабораторное исследование относится к месту, а не к человеку. Каждый из четырёх профилей указывает в `subject` объект отбора проб - [UZ Core Location](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-location.html), например потребительский кран водопроводной сети; пациента нет. Организация, ответственная за объект, указывается в `managingOrganization` ресурса Location. ЛИС СЭС передаёт только адрес объекта в `subject.display`; менеджер PHR затем находит или создаёт Location и его организацию и добавляет ссылку в результат и пробу. Руководство добавляет четыре профиля, по одному на каждый шаг; пищевой продукт передаётся как [UZ Core Substance](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-substance.html). Исходные бумажные формы описаны на странице [11.0 Санитарно-эпидемиологическая служба](forms-volume-11-sanitary-epidemiology.html).
 
 | Шаг | Ресурс | Профиль |
 | :--- | :--- | :--- |
@@ -22,12 +22,14 @@ graph LR
     SP["Specimen<br/>проба"]
     OBS["Observation<br/>результат пробы,<br/>показатели в component"]
     DR["DiagnosticReport<br/>протокол"]
+    SUB["Substance<br/>пищевой продукт"]
     LOC["Location<br/>объект отбора проб"]
 
     SR -->|specimen| SP
     SP -->|request| SR
     OBS -->|basedOn| SR
     OBS -->|specimen| SP
+    OBS -->|focus| SUB
     DR -->|basedOn| SR
     DR -->|specimen| SP
     DR -->|result| OBS
@@ -73,13 +75,30 @@ graph LR
 | Кто отобрал пробу | - | помощник санитарного врача | `collection.collector` |
 | Когда отобрана | - | `2026-12-01T09:30:00+05:00` | `collection.collectedDateTime` |
 | Количество | - | `1 L` | `collection.quantity` |
+| Средство измерения | текст | "Aspirator" (пробы воздуха) | `collection.device.concept.text` |
 | Регистрационный номер в лаборатории | [NamingSystem](NamingSystem-sanitary-lab-accession-number-system.html), своя система у каждой лаборатории | система `https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-accession/200935935/sanlab-0001-00001`, значение `26` | `accessionIdentifier`, лаборатория - в `accessionIdentifier.assigner` |
 | Когда лаборатория приняла пробу | - | `2026-12-01T11:10:00+05:00` | `receivedTime` |
 | Условия доставки и хранения | текст | "Steril shisha idishda, +4 °C da saqlangan holda yetkazildi." | `note` |
 
 Наименование пробы - это вещество SNOMED CT, если оно подходит, иначе национальный код [Substance name](CodeSystem-substance-names-cs.html).
 
-Пример: [проба питьевой воды](Specimen-example-public-health-lab-specimen.html).
+Пример: [проба питьевой воды](Specimen-example-public-health-lab-specimen.html) и [та же проба со ссылкой на Location](Specimen-example-public-health-lab-specimen-location.html), которую добавил менеджер PHR.
+
+#### Пищевые продукты {#food-product}
+
+Для пробы пищевого продукта передавайте также сам продукт как [UZ Core Substance](https://dhp.uz/fhir/core/ru/StructureDefinition-uz-core-substance.html) с тем же номером и наименованием, что у пробы. Результат пробы ссылается на него в `focus`. Для проб воды, воздуха и почвы Substance не передаётся.
+
+| Записываемая информация | Набор значений или система | Пример | Где хранится |
+| :--- | :--- | :--- | :--- |
+| Номер пробы | [NamingSystem](https://dhp.uz/fhir/core/NamingSystem-uzb-sanitary-sample-number.html) | `262-1` | `identifier` |
+| Наименование продукта | [Substance names](ValueSet-substance-names-vs.html) | `substance-names-cs#sbnam-0008-00004` (Катык) | `code.concept`, название в ЛИС СЭС - в `code.concept.text` |
+| Конкретный продукт, а не вид продукта | - | `true` | `instance` |
+| Производитель | текст | "Musaffo sut" MChJ | `extension[manufacturingBatch]`, `assignedManufacturer.display` |
+| Дата изготовления | - | `2026-12-01` | `extension[manufacturingBatch]`, `manufacturingDate` |
+
+Производитель в ЛИС СЭС хранится только текстом, поэтому передавайте его название в `display`, не создавая Organization.
+
+Пример: [катык](Substance-example-public-health-substance-katyk.html), его [проба](Specimen-example-public-health-lab-specimen-food.html) и [результат](Observation-example-public-health-lab-result-food.html).
 
 ### Запись результата пробы {#results}
 
@@ -94,6 +113,7 @@ graph LR
 | Исследование | - | "Suvni tekshirish: Suv ta'minoti tarmog'i (iste'molchi krani)" | `code.text` |
 | Объект отбора проб | - | "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" | `subject.display` |
 | Акт отбора проб и проба | - | ссылки на [акт отбора проб](#sampling-act), если он передаётся, и [пробу](#samples) | `basedOn`, `specimen` |
+| Пищевой продукт | - | ссылка на [продукт](#food-product), только для проб пищевых продуктов | `focus` |
 | Когда отобрана проба | - | `2026-12-01T09:30:00+05:00` | `effectiveDateTime` |
 | Когда результат подтверждён | - | `2026-12-02T16:00:00+05:00` | `issued` |
 | Лаборатория и лаборант | - | лаборатория СЭС и лаборант | `performer` |
@@ -103,14 +123,15 @@ graph LR
 | Результат отсутствует или недействителен | [DataAbsentReasonVS](https://dhp.uz/fhir/core/ValueSet-data-absent-reason-vs.html) | `not-performed` | `component.dataAbsentReason` |
 | Норма | - | от `0.3` до `0.5 mg/L` | `component.referenceRange.low`, `component.referenceRange.high` |
 | Стандарт | текст | "GOST 18190-72" | `component.referenceRange.text` |
+| Уровень оповещения, его позже указывает менеджер PHR | [AlertLevelVS](https://dhp.uz/fhir/core/ValueSet-alert-level-vs.html) | `alert-level-cs#alrtlv-0001-00003` (III - Жёлтый) | `valueCodeableConcept` |
 
 Кодовая система [Public health laboratory indicator](CodeSystem-public-health-lab-indicator-cs.html) содержит 3 005 показателей ЛИС СЭС на узбекском, русском и английском языках. [ConceptMap показателей](ConceptMap-public-health-lab-indicator-to-standard.html) даёт вещество или организм SNOMED CT для 326 показателей и тест LOINC для 76; если в LOINC есть тест для вида пробы, его передают второй кодировкой рядом с локальным кодом, например нитрат в воде `9480-5`. Статус соответствия из ЛИС СЭС преобразуется в `component.interpretation` по [ConceptMap статуса соответствия](ConceptMap-public-health-lab-compliance-status-to-interpretation.html). Стандарт из норматива ЛИС СЭС ("Standartlar") передаётся в `component.referenceRange.text`, так как в FHIR R5 у component нет `method`.
 
-Пример: [результат по питьевой воде](Observation-example-public-health-lab-result-drinking-water.html) с остаточным хлором ниже нормы и нитратами в пределах нормы.
+Пример: [результат по питьевой воде](Observation-example-public-health-lab-result-drinking-water.html) с остаточным хлором ниже нормы и нитратами в пределах нормы и [тот же результат с уровнем оповещения](Observation-example-public-health-lab-result-alert-level.html).
 
 ### Подтверждение протокола {#report}
 
-Протокол исследования одной пробы - это [Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html), который ссылается на результат пробы и содержит заключение санитарного врача.
+Протокол одной лаборатории по пробам одного акта отбора проб - это [Public Health Laboratory DiagnosticReport](StructureDefinition-public-health-lab-diagnosticreport.html), который ссылается на все пробы и их результаты и содержит заключение санитарного врача.
 
 | Информация | Набор значений или система | Пример | Элемент |
 | :--- | :--- | :--- | :--- |
@@ -120,12 +141,14 @@ graph LR
 | Вид исследования | [Public health research types](ValueSet-public-health-research-type-vs.html) | `SNOMED CT#11713004` (Water) | `category[researchType]` |
 | Тип протокола | [Public health laboratory report types](ValueSet-public-health-lab-report-type-vs.html) | `lab-report-types-cs#lab-rep-132` (Числовой протокол проверки питьевой воды) | `code`, название шаблона журнала - в `code.text` |
 | Объект отбора проб | - | "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy" | `subject.display` |
-| Акт отбора проб, проба и результат | - | ссылки на [акт отбора проб](#sampling-act), если он передаётся, [пробу](#samples) и [результат](#results) | `basedOn`, `specimen`, `result` |
-| Когда отобрана проба | - | `2026-12-01T09:30:00+05:00` | `effectiveDateTime` |
+| Акт отбора проб, пробы и результаты | - | ссылки на [акт отбора проб](#sampling-act), если он передаётся, [пробы](#samples) и их [результаты](#results), по одному на пробу | `basedOn`, `specimen`, `result` |
+| Когда отобраны пробы | - | `2026-12-01T09:30:00+05:00` | `effectiveDateTime` |
 | Когда врач подтвердил протокол | - | `2026-12-02T17:30:00+05:00` | `issued` |
 | Лаборатория | - | лаборатория СЭС | `performer` |
 | Санитарный врач | - | санитарный врач по коммунальной гигиене | `resultsInterpreter` |
-| Заключение | текст | "Namuna qoldiq xlor bo'yicha O'z DSt 950:2011 talablariga mos emas: qoldiq xlor me'yordan past. Nitratlar me'yor doirasida." | `conclusion` |
+| Заключение | текст | "Qoldiq xlor me'yordan past, O'z DSt 950:2011 ga mos emas. Nitrat me'yorda." | `conclusion` |
+| Условия исследования, документ-основание метода | текст | "Tekshirish sharoitlari: harorat 22 °C. Tekshirish usuli hujjatlari: GOST 18190-72, GOST 33045-2014." | `note` |
+| Печатная форма протокола | - | PDF | `presentedForm` |
 
 Типы протоколов для воды, воздуха, почвы и пищевых продуктов берутся из UZ Core. Передавайте протокол и его результаты вместе в транзакционном Bundle, а если передаёте акт отбора проб, включите и его со статусом `completed`. Протокол, подтверждённый санитарным врачом, в ЛИС СЭС не исправляется.
 

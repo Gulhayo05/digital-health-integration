@@ -1,6 +1,6 @@
 > **Mashina tarjimasi, inson tomonidan tekshirilishi zarur.** Ushbu sahifa ingliz tilidan sun'iy intellekt yordamida avtomatik tarjima qilingan va hali muharrir tomonidan tekshirilmagan. Har qanday nomuvofiqlikda asl inglizcha versiya ustuvor hisoblanadi.
 
-Public Health Laboratory DiagnosticReport - SEX LIS dagi bitta namunani tekshirish bayonnomasi: u namuna natijasiga havola qiladi, unda har bir ko'rsatkich alohida component, va ularni tasdiqlagan sanitariya vrachining xulosasini o'z ichiga oladi. Profil [UZ Core DiagnosticReport](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-diagnostic-report.html) asosida tuzilgan. Bayonnoma namuna olish obyektiga, [UZ Core Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html), tegishli va [namuna olish dalolatnomasi](StructureDefinition-public-health-lab-servicerequest.html) (agar u yuborilsa), [namuna](StructureDefinition-public-health-lab-specimen.html) hamda uning [ko'rsatkichlar natijalari](StructureDefinition-public-health-lab-result-observation.html)ni bog'laydi. To'rtta profil qanday bog'lanishi [Public Health Laboratory](public-health-laboratory.html) sahifasida ko'rsatilgan.
+Public Health Laboratory DiagnosticReport - SEX LIS dagi bitta laboratoriyaning bitta dalolatnoma namunalari bo'yicha bayonnomasi: u har bir namuna natijasiga havola qiladi, unda har bir ko'rsatkich alohida component, va ularni tasdiqlagan sanitariya vrachining xulosasini o'z ichiga oladi. Profil [UZ Core DiagnosticReport](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-diagnostic-report.html) asosida tuzilgan. Bayonnoma namuna olish obyektiga, [UZ Core Location](https://dhp.uz/fhir/core/uz/StructureDefinition-uz-core-location.html), tegishli va [namuna olish dalolatnomasi](StructureDefinition-public-health-lab-servicerequest.html) (agar u yuborilsa), [namunalar](StructureDefinition-public-health-lab-specimen.html) hamda ularning [natijalari](StructureDefinition-public-health-lab-result-observation.html)ni bog'laydi. To'rtta profil qanday bog'lanishi [Public Health Laboratory](public-health-laboratory.html) sahifasida ko'rsatilgan.
 
 ### Majburiy va Must Support ma'lumot elementlari
 
@@ -8,15 +8,17 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir Public Health Laboratory DiagnosticReport quyidagilarga ega bo'lishi shart
 
-Har bir bayonnomada bayonnoma raqami (`identifier`), `status`, `LAB` kategoriyasi va [Public health research types](ValueSet-public-health-research-type-vs.html) dan tadqiqot turi kategoriyasi, bayonnoma turi (`code`), namuna olish obyekti (`subject`), sanitariya vrachi tasdiqlagan vaqt (`issued`), SEX laboratoriyasi (`performer`), sanitariya vrachi (`resultsInterpreter`), namuna (`specimen`) va namuna natijasi (`result`) bo'ladi.
+Har bir bayonnomada bayonnoma raqami (`identifier`), `status`, `LAB` kategoriyasi va [Public health research types](ValueSet-public-health-research-type-vs.html) dan tadqiqot turi kategoriyasi, bayonnoma turi (`code`), namuna olish obyekti (`subject`), sanitariya vrachi tasdiqlagan vaqt (`issued`), SEX laboratoriyasi (`performer`), sanitariya vrachi (`resultsInterpreter`), namunalar (`specimen`) va har bir namuna uchun bitta natija (`result`) bo'ladi.
 
 #### Har bir Public Health Laboratory DiagnosticReport quyidagilarni qo'llab-quvvatlashi shart
 
 - namuna olish dalolatnomasi, agar u DHP ga yuborilsa (`basedOn`);
 - holat: sanitariya vrachi tasdiqlagandan keyin `final`; tasdiqlangan natija SEX LIS da tuzatilmaydi;
 - [Public health laboratory report types](ValueSet-public-health-lab-report-type-vs.html) dan bayonnoma turi, SEX LIS jurnal shabloni nomi `code.text` da;
-- namuna olingan vaqt (`effectiveDateTime`);
-- sanitariya vrachining xulosasi (`conclusion`).
+- namunalar olingan vaqt (`effectiveDateTime`);
+- sanitariya vrachining xulosasi (`conclusion`);
+- tekshirish sharoitlari va uslubni asoslovchi hujjat (`note`);
+- bayonnomaning PDF dagi bosma shakli (`presentedForm`).
 
 ### JSON ni bosqichma-bosqich qurish
 
@@ -82,7 +84,8 @@ Suv, havo, tuproq va oziq-ovqat bayonnomalari UZ Core [laboratoriya hisobotlari 
   "result": [
     { "reference": "Observation/example-public-health-lab-result-drinking-water" }
   ],
-  "conclusion": "Qoldiq xlor me'yordan past, O'z DSt 950:2011 ga mos emas. Nitrat me'yorda."
+  "conclusion": "Qoldiq xlor me'yordan past, O'z DSt 950:2011 ga mos emas. Nitrat me'yorda.",
+  "note": [ { "text": "Tekshirish sharoitlari: harorat 22 °C. Tekshirish usuli hujjatlari: GOST 18190-72, GOST 33045-2014." } ]
 }
 ```
 

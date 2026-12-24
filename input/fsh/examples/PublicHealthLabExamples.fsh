@@ -151,22 +151,6 @@ Usage: #example
 * collection.quantity = 1 'L' "litre"
 * note.text = "Steril shisha idishda, +4 °C da saqlangan holda yetkazildi."
 
-// ---------------- Examined substance
-// comment will be deleted after Substance is implemented in the FHIR core
-// Instance: example-public-health-substance-drinking-water
-// InstanceOf: UZCoreSubstance
-// Title: "Example UZ Core Substance - Drinking Water"
-// Description: "Drinking water from the consumer tap examined in sample 247-1."
-// Usage: #example
-// * language = #uz
-// * identifier[sanitarySample].system = $sanitary-sample-number
-// * identifier[sanitarySample].value = "247-1"
-// * instance = true
-// * status = #active
-// * category[substanceCategory] = http://terminology.hl7.org/CodeSystem/substance-category#food "Dietary Substance"
-// * code.concept = $sct#11713004 "Water"
-// * code.concept.text = "Ichimlik suvi"
-
 // ---------------- Sample result
 
 Instance: example-public-health-lab-result-drinking-water
@@ -184,7 +168,6 @@ Usage: #example
 * subject.display = "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy"
 * basedOn = Reference(ServiceRequest/example-public-health-lab-servicerequest)
 * specimen = Reference(Specimen/example-public-health-lab-specimen)
-// * focus = Reference(Substance/example-public-health-substance-drinking-water)
 * effectiveDateTime = "2026-12-01T09:30:00+05:00"
 * issued = "2026-12-02T16:00:00+05:00"
 * performer[0] = Reference(Organization/example-public-health-ses-laboratory)
@@ -198,7 +181,66 @@ Usage: #example
 * component[=].referenceRange.text = "GOST 18190-72"
 * component[+].code = PublicHealthLabIndicatorCS#sanind-0001-00001 "Nitrat"
 * component[=].code.coding[+] = $loinc#9480-5 "Nitrate [Mass/volume] in Water"
-* component[=].code.text = "Nitrat"
+* component[=].valueQuantity = 12.4 'mg/L' "mg/l"
+* component[=].interpretation = $v3-ObservationInterpretation#N "Normal"
+* component[=].referenceRange.high = 45 'mg/L' "mg/l"
+* component[=].referenceRange.text = "GOST 33045-2014"
+
+// ---------------- The same sample and result after the PHR manager reviewed them
+
+Instance: example-public-health-lab-specimen-location
+InstanceOf: PublicHealthLabSpecimen
+Title: "Example Public Health Laboratory Specimen - Linked to Location"
+Description: "The drinking water sample 247-1 after the PHR manager linked it to the sampling Location. In DHP this is an update of the Specimen that the LIS SES sent, not a second one."
+Usage: #example
+* language = #uz
+* identifier[sampleNumber].system = $sanitary-sample-number
+* identifier[sampleNumber].value = "247-1"
+* accessionIdentifier.system = "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-accession/200935935/sanlab-0001-00001"
+* accessionIdentifier.value = "26"
+* accessionIdentifier.assigner = Reference(Organization/example-public-health-ses-laboratory)
+* status = #available
+* type = SubstanceNamesCS#sbnam-0031-00001 "Suv ta'minoti tarmog'i (iste'molchi krani)"
+* type.text = "Suv ta'minoti tarmog'i (iste'molchi krani)"
+* subject = Reference(Location/example-public-health-sampling-point)
+* subject.display = "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy"
+* receivedTime = "2026-12-01T11:10:00+05:00"
+* request = Reference(ServiceRequest/example-public-health-lab-servicerequest)
+* collection.collector = Reference(PractitionerRole/example-public-health-sampler-role)
+* collection.collectedDateTime = "2026-12-01T09:30:00+05:00"
+* collection.quantity = 1 'L' "litre"
+* note.text = "Steril shisha idishda, +4 °C da saqlangan holda yetkazildi."
+
+Instance: example-public-health-lab-result-alert-level
+InstanceOf: PublicHealthLabResultObservation
+Title: "Example Public Health Laboratory Result Observation - Alert Level"
+Description: "The drinking water result 247-26-01 after the PHR manager set its alert level to yellow and linked it to the sampling Location. In DHP this is an update of the Observation that the LIS SES sent, not a second one."
+Usage: #example
+* language = #uz
+* identifier[resultNumber].system = $sanitary-lab-result-number
+* identifier[resultNumber].value = "247-26-01"
+* status = #final
+* category[dhpCategory] = $observation-category#laboratory
+* category[researchType] = $sct#11713004 "Water"
+* code.text = "Suvni tekshirish: Suv ta'minoti tarmog'i (iste'molchi krani)"
+* subject = Reference(Location/example-public-health-sampling-point)
+* subject.display = "Toshkent shahar, Chilonzor tumani, 9-mavze, 12-uy"
+* basedOn = Reference(ServiceRequest/example-public-health-lab-servicerequest)
+* specimen = Reference(Specimen/example-public-health-lab-specimen-location)
+* effectiveDateTime = "2026-12-01T09:30:00+05:00"
+* issued = "2026-12-02T16:00:00+05:00"
+* performer[0] = Reference(Organization/example-public-health-ses-laboratory)
+* performer[+] = Reference(PractitionerRole/example-public-health-lab-technician-role)
+* valueCodeableConcept = https://terminology.dhp.uz/fhir/core/CodeSystem/alert-level-cs#alrtlv-0001-00003 "III - Sariq"
+* component[0].code = PublicHealthLabIndicatorCS#sanind-0001-00413 "Qoldiq xlor"
+* component[=].code.text = "Qoldiq xlor"
+* component[=].valueQuantity = 0.2 'mg/L' "mg/l"
+* component[=].interpretation = $v3-ObservationInterpretation#L "Past"
+* component[=].referenceRange.low = 0.3 'mg/L' "mg/l"
+* component[=].referenceRange.high = 0.5 'mg/L' "mg/l"
+* component[=].referenceRange.text = "GOST 18190-72"
+* component[+].code = PublicHealthLabIndicatorCS#sanind-0001-00001 "Nitrat"
+* component[=].code.coding[+] = $loinc#9480-5 "Nitrate [Mass/volume] in Water"
 * component[=].valueQuantity = 12.4 'mg/L' "mg/l"
 * component[=].interpretation = $v3-ObservationInterpretation#N "Normal"
 * component[=].referenceRange.high = 45 'mg/L' "mg/l"
@@ -228,6 +270,7 @@ Usage: #example
 * specimen = Reference(Specimen/example-public-health-lab-specimen)
 * result = Reference(Observation/example-public-health-lab-result-drinking-water)
 * conclusion = "Qoldiq xlor me'yordan past, O'z DSt 950:2011 ga mos emas. Nitrat me'yorda."
+* note.text = "Tekshirish sharoitlari: harorat 22 °C. Tekshirish usuli hujjatlari: GOST 18190-72, GOST 33045-2014."
 
 // ---------------- Rejected sampling act
 
@@ -273,3 +316,67 @@ Usage: #example
 * collection.collector = Reference(PractitionerRole/example-public-health-sampler-role)
 * collection.collectedDateTime = "2026-12-01T10:15:00+05:00"
 * note.text = "Steril bo'lmagan idish."
+
+// ---------------- Food product sample, sent without a sampling act
+
+Instance: example-public-health-lab-specimen-food
+InstanceOf: PublicHealthLabSpecimen
+Title: "Example Public Health Laboratory Specimen - Food Product"
+Description: "Katyk (fermented milk) sample taken at a shop. The LIS SES keeps the sampling act, so the sample has no request."
+Usage: #example
+* language = #uz
+* identifier[sampleNumber].system = $sanitary-sample-number
+* identifier[sampleNumber].value = "262-1"
+* accessionIdentifier.system = "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-lab-accession/200935935/sanlab-0001-00001"
+* accessionIdentifier.value = "31"
+* accessionIdentifier.assigner = Reference(Organization/example-public-health-ses-laboratory)
+* status = #available
+* type = SubstanceNamesCS#sbnam-0008-00004 "Qatiq"
+* type.text = "Qatiq"
+* subject.display = "Toshkent shahar, Yunusobod tumani, 4-mavze, 15-uy, oziq-ovqat do'koni"
+* receivedTime = "2026-12-03T11:40:00+05:00"
+* collection.collector = Reference(PractitionerRole/example-public-health-sampler-role)
+* collection.collectedDateTime = "2026-12-03T10:00:00+05:00"
+* collection.quantity = 0.5 'kg' "kg"
+* note.text = "Iste'mol o'ramida, +4 °C da saqlangan holda yetkazildi."
+
+Instance: example-public-health-substance-katyk
+InstanceOf: UZCoreSubstance
+Title: "Example UZ Core Substance - Katyk"
+Description: "Food product that sample 262-1 was taken from, with its manufacturer as text and its manufacturing date."
+Usage: #example
+* language = #uz
+* extension[manufacturingBatch].extension[manufacturingDate].valueDateTime = "2026-12-01"
+* extension[manufacturingBatch].extension[assignedManufacturer].valueReference.display = "\"Musaffo sut\" MChJ"
+* identifier[sanitarySample].system = $sanitary-sample-number
+* identifier[sanitarySample].value = "262-1"
+* instance = true
+* status = #active
+* category[substanceCategory] = http://terminology.hl7.org/CodeSystem/substance-category#food
+* code.concept = SubstanceNamesCS#sbnam-0008-00004 "Qatiq"
+* code.concept.text = "Qatiq"
+
+Instance: example-public-health-lab-result-food
+InstanceOf: PublicHealthLabResultObservation
+Title: "Example Public Health Laboratory Result Observation - Food Product"
+Description: "Katyk sample result with lead within the norm. The result points to the product in focus and has no sampling act."
+Usage: #example
+* language = #uz
+* identifier[resultNumber].system = $sanitary-lab-result-number
+* identifier[resultNumber].value = "262-31-01"
+* status = #final
+* category[dhpCategory] = $observation-category#laboratory
+* category[researchType] = $sct#255620007 "Food"
+* code.text = "Oziq-ovqat mahsulotlar tekshirish: Qatiq"
+* subject.display = "Toshkent shahar, Yunusobod tumani, 4-mavze, 15-uy, oziq-ovqat do'koni"
+* focus = Reference(Substance/example-public-health-substance-katyk)
+* specimen = Reference(Specimen/example-public-health-lab-specimen-food)
+* effectiveDateTime = "2026-12-03T10:00:00+05:00"
+* issued = "2026-12-04T15:30:00+05:00"
+* performer[0] = Reference(Organization/example-public-health-ses-laboratory)
+* performer[+] = Reference(PractitionerRole/example-public-health-lab-technician-role)
+* component[0].code = PublicHealthLabIndicatorCS#sanind-0001-00069 "Qoʻrgʻoshin"
+* component[=].valueQuantity = 0.02 'mg/kg' "mg/kg"
+* component[=].interpretation = $v3-ObservationInterpretation#N "Normal"
+* component[=].referenceRange.high = 0.1 'mg/kg' "mg/kg"
+* component[=].referenceRange.text = "GOST 30178-96"
