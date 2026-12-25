@@ -18,8 +18,8 @@ Title: "Example UZ Core Condition - Confirmed Intestinal Infection"
 Description: "Synthetic confirmed case received from DMED after the form 058 was confirmed with the final diagnosis."
 Usage: #example
 * language = #uz
-* clinicalStatus = http://terminology.hl7.org/CodeSystem/condition-clinical#active
-* verificationStatus = http://terminology.hl7.org/CodeSystem/condition-ver-status#confirmed
+* clinicalStatus = $condition-clinical#active
+* verificationStatus = $condition-ver-status#confirmed
 * code.coding = $icd10#A04.9 "Bacterial intestinal infection, unspecified"
 * subject = Reference(Patient/example-public-health-patient)
 * recordedDate = "2026-11-12"
@@ -35,6 +35,7 @@ Usage: #example
 * code = https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs#evidence-request "Dalil yig'ish so'rovi"
 * description = "Oshxonada ichak infeksiyasi: ovqat va suv namunalarini olish, xodimlarni tekshirish"
 * authoredOn = "2026-11-18"
+* requester = Reference(PractitionerRole/example-practitionerrole)
 * lastModified = "2026-11-25"
 * input[basis][0].type = https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs#evidence-basis "Dalil yig'ish so'rovining asosi"
 * input[basis][=].valueReference = Reference(Condition/example-public-health-case)
@@ -43,15 +44,16 @@ Usage: #example
 Instance: example-public-health-evidence-request-entered-in-error
 InstanceOf: PublicHealthEvidenceRequestTask
 Title: "Example Public Health Evidence Request Task - Created In Error"
-Description: "Evidence collection request cancelled because it duplicated another request; the request is kept with its status."
+Description: "Evidence collection request marked as created in error because it duplicated another request; the request is kept with its status."
 Usage: #example
 * language = #uz
 * status = #entered-in-error
-* statusReason.text = "Xato yaratilgan: takroriy so'rov"
+* statusReason.concept.text = "Xato yaratilgan: takroriy so'rov"
 * intent = #order
 * code = https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs#evidence-request "Dalil yig'ish so'rovi"
 * description = "Oshxonada ichak infeksiyasi bo'yicha takroriy so'rov"
 * authoredOn = "2026-11-18"
+* requester = Reference(PractitionerRole/example-practitionerrole)
 * lastModified = "2026-11-19"
 * input[basis][0].type = https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs#evidence-basis "Dalil yig'ish so'rovining asosi"
 * input[basis][=].valueReference = Reference(Condition/example-public-health-case)

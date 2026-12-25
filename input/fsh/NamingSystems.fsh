@@ -73,13 +73,14 @@ Usage: #definition
 * name = "UzbekistanMedicalRecordNumberSystem"
 * status = #active
 * kind = #identifier
-* date = "2026-12-08"
+* date = "2026-12-23"
 * responsible = "Uzinfocom"
-* description = "This system identifies an inpatient stay. The DMED mapping uses the value of hospitalization.id. Each value must identify a single stay across the DHP, including across sending systems and organizations. Inpatient Forms 003, 027, 066, 066-1, 096 and 097 send it in Encounter.identifier, and Form 027 also in the hospitalization ServiceRequest.identifier, so documents about one stay carry the same value. The printed card number can be shared by different stays and is excluded from this system."
+* description = "This system identifies an inpatient stay. The value is the hospitalization identifier as the medical information system stores it, with no prefix; the DMED mapping uses the value of hospitalization.id. An identifier is unique only within the medical information system that assigned it, so this URI is the root of one system per medical information system, such as https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number/dmed for DMED. Identifiers are sent in the system of the medical information system that assigned them, not in this root. Inpatient Forms 003, 027, 066, 066-1, 096 and 097 send it in Encounter.identifier, and Form 027 also in the hospitalization ServiceRequest.identifier, so documents about one stay carry the same value. The printed card number can be shared by different stays and is excluded from this system."
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
 * uniqueId[0].type = #uri
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number"
 * uniqueId[=].preferred = true
+* uniqueId[=].comment = "This is the root URI. In practice, append the code of the medical information system: https://dhp.uz/fhir/core/sid/doc/uz/medical-record-number/{mis}"
 
 Instance: medical-case-number-system
 InstanceOf: NamingSystem
@@ -435,25 +436,6 @@ Usage: #definition
 * uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sampling-act"
 * uniqueId[=].preferred = true
 
-// CORE-RELEASE #227: remove once UZ Core releases uzb-sanitary-sample-number
-Instance: sanitary-sample-number-system
-InstanceOf: NamingSystem
-Description: "Identifier system for public health laboratory sample numbers in Uzbekistan"
-Usage: #definition
-* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/sanitary-sample-number-system"
-* name = "UzbekistanSanitarySampleNumber"
-* status = #active
-* kind = #identifier
-* publisher = "Uzinfocom"
-* responsible = "Ministry of Health of the Republic of Uzbekistan"
-* date = "2026-12-03"
-* description = "Naming system for the sample numbers that the LIS SES gives to the samples listed in a sampling act. The number is the value of the sample's QR code: the act ID, a hyphen and the sample's sequence number within the act, so 247-1 is the first sample of act 247. Because act IDs are unique nationwide, so are sample numbers. UZ Core defines the same system as uzb-sanitary-sample-number for Substance.identifier; this NamingSystem is removed once this guide depends on a UZ Core release that has it."
-* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
-* usage = "Used in Specimen.identifier of the Public Health Laboratory Specimen"
-* uniqueId[0].type = #uri
-* uniqueId[=].value = "https://dhp.uz/fhir/core/sid/doc/uz/sanitary-sample"
-* uniqueId[=].preferred = true
-
 Instance: sanitary-lab-accession-number-system
 InstanceOf: NamingSystem
 Description: "Identifier system for public health laboratory accession numbers in Uzbekistan"
@@ -539,4 +521,58 @@ Description: "Identifier of a medication order within a DMED treatment course. E
 * jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
 * uniqueId[0].type = #uri
 * uniqueId[=].value = $dmed-treatment-course-order-id
+* uniqueId[=].preferred = true
+
+Instance: jihozmed-inventory-number-system
+InstanceOf: NamingSystem
+Description: "Identifier system for device inventory numbers assigned by the JihozMed system"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/jihozmed-inventory-number-system"
+* name = "UzbekistanJihozMedInventoryNumber"
+* status = #active
+* kind = #identifier
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* date = "2026-11-20"
+* description = "Inventory number that the JihozMed medical equipment accounting system assigns to each device card."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Device.identifier[jihozmed] of the Medical Equipment Device profile"
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $jihozmed-inventory-number
+* uniqueId[=].preferred = true
+
+Instance: jihozmed-card-uuid-system
+InstanceOf: NamingSystem
+Description: "Identifier system for device card UUIDs assigned by the JihozMed system"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/jihozmed-card-uuid-system"
+* name = "UzbekistanJihozMedCardUUID"
+* status = #active
+* kind = #identifier
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* date = "2026-12-18"
+* description = "UUID that the JihozMed medical equipment accounting system assigns to each device card. It does not change when the inventory number changes."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Device.identifier[jihozmedUuid] of the Medical Equipment Device profile"
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $jihozmed-card-uuid
+* uniqueId[=].preferred = true
+
+Instance: uzasbo-inventory-number-system
+InstanceOf: NamingSystem
+Description: "Identifier system for device inventory numbers registered in the UzASBO accounting system"
+Usage: #definition
+* url = "https://terminology.dhp.uz/fhir/integrations/NamingSystem/uzasbo-inventory-number-system"
+* name = "UzbekistanUzASBOInventoryNumber"
+* status = #active
+* kind = #identifier
+* publisher = "Uzinfocom"
+* responsible = "Ministry of Health of the Republic of Uzbekistan"
+* date = "2026-11-20"
+* description = "Inventory number under which a device is registered in the UzASBO accounting system."
+* jurisdiction = urn:iso:std:iso:3166#UZ "Uzbekistan"
+* usage = "Used in Device.identifier[uzasbo] of the Medical Equipment Device profile"
+* uniqueId[0].type = #uri
+* uniqueId[=].value = $uzasbo-inventory-number
 * uniqueId[=].preferred = true

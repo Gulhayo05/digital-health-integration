@@ -2,15 +2,16 @@ Public Health Evidence Request Task records a request to collect evidence that a
 
 ### Mandatory and Must Support data elements
 
-Must Support means the system must populate the element when the data is available and process it when received; it does not make every element mandatory. See [Must Support](https://dhp.uz/fhir/core/en/must-support.html).
+The elements below must always be present (mandatory) or must be supported when the data is available ([Must Support](https://dhp.uz/fhir/core/en/must-support.html)) - not all are required, but your system must populate each Must Support element when it has the data and process it on receipt. This is the human-readable summary; the [formal views](#profile) below give the exact cardinalities, types, and terminology bindings.
 
-#### Each Task Must Have
+#### Each Public Health Evidence Request Task Must Have
 
-Each request requires a status, the intent `order`, the evidence collection request code, the title and description, the date the request was created, and at least one basis: a confirmed case or a specimen test result. A cancelled request or a request created in error must state the reason.
+Each request requires a status, the intent `order`, the evidence collection request code, the title and description (both in `description`), the date the request was created, and at least one basis: a confirmed case or a specimen test result. For cases, the panel offers only confirmed ones; the profile itself does not check this. A cancelled request or a request created in error must state the reason.
 
-#### Each Task Must Support
+#### Each Public Health Evidence Request Task Must Support
 
 - status (requested / completed / cancelled / entered-in-error)
+- Ministry of Health employee who created the request
 - date the request was completed or cancelled
 - reason the request was cancelled (no longer needed / created in error)
 - comment added when the request is marked as completed
@@ -39,8 +40,11 @@ A new request, created from a confirmed case, has the status `requested`:
       }
     ]
   },
-  "description": "Oshxonada ichak infeksiyasi: ovqat va suv namunalarini olish",
+  "description": "Oshxonada ichak infeksiyasi: ovqat va suv namunalarini olish, xodimlarni tekshirish",
   "authoredOn": "2026-11-18",
+  "requester": {
+    "reference": "PractitionerRole/example-practitionerrole"
+  },
   "input": [
     {
       "type": {
@@ -60,15 +64,107 @@ A new request, created from a confirmed case, has the status `requested`:
 }
 ```
 
-When the request turns out to be a duplicate or to have a wrong basis, the employee cancels it as created in error; the reason is required. A request that is no longer needed gets the status `cancelled` with its reason:
+When the evidence has been collected, the employee marks the request as completed: the date goes into `lastModified` and the comment into `note`:
 
 ```json
 {
+  "resourceType": "Task",
+  "meta": {
+    "profile": [
+      "https://dhp.uz/fhir/integrations/StructureDefinition/public-health-evidence-request-task"
+    ]
+  },
+  "language": "uz",
+  "status": "completed",
+  "intent": "order",
+  "code": {
+    "coding": [
+      {
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+        "code": "evidence-request",
+        "display": "Dalil yig'ish so'rovi"
+      }
+    ]
+  },
+  "description": "Oshxonada ichak infeksiyasi: ovqat va suv namunalarini olish, xodimlarni tekshirish",
+  "authoredOn": "2026-11-18",
+  "requester": {
+    "reference": "PractitionerRole/example-practitionerrole"
+  },
+  "lastModified": "2026-11-25",
+  "input": [
+    {
+      "type": {
+        "coding": [
+          {
+            "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+            "code": "evidence-basis",
+            "display": "Dalil yig'ish so'rovining asosi"
+          }
+        ]
+      },
+      "valueReference": {
+        "reference": "Condition/example-public-health-case"
+      }
+    }
+  ],
+  "note": [
+    {
+      "text": "Namunalar olindi, natijalar LIS SESda"
+    }
+  ]
+}
+```
+
+When the request turns out to be a duplicate or to have a wrong basis, the employee cancels it as created in error; the reason is required and goes into `statusReason.concept`, because `statusReason` is a CodeableReference. A request that is no longer needed gets the status `cancelled` with its reason:
+
+```json
+{
+  "resourceType": "Task",
+  "meta": {
+    "profile": [
+      "https://dhp.uz/fhir/integrations/StructureDefinition/public-health-evidence-request-task"
+    ]
+  },
+  "language": "uz",
   "status": "entered-in-error",
-  "lastModified": "2026-11-19",
   "statusReason": {
-    "text": "Xato yaratilgan: takroriy so'rov"
-  }
+    "concept": {
+      "text": "Xato yaratilgan: takroriy so'rov"
+    }
+  },
+  "intent": "order",
+  "code": {
+    "coding": [
+      {
+        "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-codes-cs",
+        "code": "evidence-request",
+        "display": "Dalil yig'ish so'rovi"
+      }
+    ]
+  },
+  "description": "Oshxonada ichak infeksiyasi bo'yicha takroriy so'rov",
+  "authoredOn": "2026-11-18",
+  "requester": {
+    "reference": "PractitionerRole/example-practitionerrole"
+  },
+  "lastModified": "2026-11-19",
+  "input": [
+    {
+      "type": {
+        "coding": [
+          {
+            "system": "https://terminology.dhp.uz/fhir/core/CodeSystem/task-input-type-cs",
+            "code": "evidence-basis",
+            "display": "Dalil yig'ish so'rovining asosi"
+          }
+        ]
+      },
+      "valueReference": {
+        "reference": "Condition/example-public-health-case"
+      }
+    }
+  ]
 }
 ```
 

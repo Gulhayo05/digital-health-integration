@@ -11,7 +11,6 @@ Description: "Evidence collection request that a Ministry of Health employee cre
 * ^experimental = true
 * ^status = #draft
 * ^date = "2026-12-11"
-* ^publisher = "Uzinfocom"
 
 * authoredOn 1..1
 * authoredOn ^short = "Date the request was created; shown in the list of requests"
