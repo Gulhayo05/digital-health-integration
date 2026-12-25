@@ -8,7 +8,7 @@ Quyidagi elementlar har doim mavjud bo'lishi (majburiy) yoki ma'lumot mavjud bo'
 
 #### Har bir Public Health Evidence Request Task quyidagilarga ega bo'lishi shart
 
-Har bir so'rovda holat, `order` niyati, dalil yig'ish so'rovi kodi, mavzu va tavsif (ikkalasi `description` da), so'rov yaratilgan sana va kamida bitta asos bo'ladi: tasdiqlangan holat yoki namuna tadqiqoti natijasi. Holatlar bo'yicha panel faqat tasdiqlanganlarini taklif qiladi; profilning o'zi buni tekshirmaydi. Bekor qilingan va xato yaratilgan so'rovda sabab ko'rsatilishi shart.
+Har bir so'rovda holat, `order` niyati, dalil yig'ish so'rovi kodi, mavzu va tavsif (ikkalasi `description` da), so'rov yaratilgan sana va kamida bitta asos bo'ladi: tasdiqlangan holat yoki namuna tadqiqoti natijasi. Holatlar bo'yicha panel faqat tasdiqlanganlarini taklif qiladi; profilning o'zi buni tekshirmaydi. Bekor qilingan so'rovda «endi kerak emas», xato yaratilgan so'rovda «xato yaratilgan» sababi ko'rsatilishi shart.
 
 #### Har bir Public Health Evidence Request Task quyidagilarni qo'llab-quvvatlashi shart
 
@@ -45,7 +45,7 @@ Tasdiqlangan holat bo'yicha yaratilgan yangi so'rov `requested` holatida bo'ladi
   "description": "Oshxonada ichak infeksiyasi: ovqat va suv namunalarini olish, xodimlarni tekshirish",
   "authoredOn": "2026-11-18",
   "requester": {
-    "reference": "PractitionerRole/example-practitionerrole"
+    "reference": "PractitionerRole/example-public-health-ministry-employee-role"
   },
   "input": [
     {
@@ -91,7 +91,7 @@ Dalillar yig'ilgach, xodim so'rovni bajarildi deb belgilaydi: sana `lastModified
   "description": "Oshxonada ichak infeksiyasi: ovqat va suv namunalarini olish, xodimlarni tekshirish",
   "authoredOn": "2026-11-18",
   "requester": {
-    "reference": "PractitionerRole/example-practitionerrole"
+    "reference": "PractitionerRole/example-public-health-ministry-employee-role"
   },
   "lastModified": "2026-11-25",
   "input": [
@@ -118,7 +118,7 @@ Dalillar yig'ilgach, xodim so'rovni bajarildi deb belgilaydi: sana `lastModified
 }
 ```
 
-So'rov takroriy yoki noto'g'ri asos bilan yaratilgan bo'lsa, xodim uni xato yaratilgan deb bekor qiladi; sabab majburiy va `statusReason.concept` ga yoziladi, chunki `statusReason` CodeableReference turiga ega. Endi kerak bo'lmagan so'rov sabab bilan `cancelled` holatini oladi:
+So'rov takroriy yoki noto'g'ri asos bilan yaratilgan bo'lsa, xodim uni xato yaratilgan deb bekor qiladi; sabab majburiy va `statusReason.concept` ga kod bilan yoziladi, chunki `statusReason` CodeableReference turiga ega. `entered-in-error` holati uchun SNOMED CT `723510000` kodi ishlatiladi. Endi kerak bo'lmagan so'rov `cancelled` holatini va [Public health evidence request status reason](CodeSystem-public-health-evidence-request-status-reason-cs.html) ma'lumotnomasidagi `evrsn-0001-00001` kodini oladi:
 
 ```json
 {
@@ -132,7 +132,13 @@ So'rov takroriy yoki noto'g'ri asos bilan yaratilgan bo'lsa, xodim uni xato yara
   "status": "entered-in-error",
   "statusReason": {
     "concept": {
-      "text": "Xato yaratilgan: takroriy so'rov"
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "723510000",
+          "display": "Entered in error"
+        }
+      ]
     }
   },
   "intent": "order",
@@ -148,7 +154,7 @@ So'rov takroriy yoki noto'g'ri asos bilan yaratilgan bo'lsa, xodim uni xato yara
   "description": "Oshxonada ichak infeksiyasi bo'yicha takroriy so'rov",
   "authoredOn": "2026-11-18",
   "requester": {
-    "reference": "PractitionerRole/example-practitionerrole"
+    "reference": "PractitionerRole/example-public-health-ministry-employee-role"
   },
   "lastModified": "2026-11-19",
   "input": [
@@ -170,6 +176,6 @@ So'rov takroriy yoki noto'g'ri asos bilan yaratilgan bo'lsa, xodim uni xato yara
 }
 ```
 
-To'liq misollar: [bajarilgan so'rov](Task-example-public-health-evidence-request.html), [xato yaratilgan so'rov](Task-example-public-health-evidence-request-entered-in-error.html).
+To'liq misollar: [bajarilgan so'rov](Task-example-public-health-evidence-request.html), [xato yaratilgan so'rov](Task-example-public-health-evidence-request-entered-in-error.html), [suv namunasi natijasi bo'yicha yangi so'rov](Task-example-public-health-evidence-request-water-sample.html).
 
 So'rovlarni o'qish va yangilash — [Quick Start](#quick-start) bo'limida.

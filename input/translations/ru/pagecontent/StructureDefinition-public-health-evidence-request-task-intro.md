@@ -8,7 +8,7 @@ Public Health Evidence Request Task фиксирует запрос на сбо�
 
 #### Каждый Public Health Evidence Request Task должен содержать
 
-Каждый запрос содержит статус, намерение `order`, код запроса на сбор доказательств, тему и описание (оба в `description`), дату создания запроса и хотя бы одно основание: подтверждённый случай или результат исследования пробы. Что касается случаев, панель предлагает только подтверждённые; сам профиль это не проверяет. Отменённый запрос и запрос, созданный ошибочно, должны содержать причину.
+Каждый запрос содержит статус, намерение `order`, код запроса на сбор доказательств, тему и описание (оба в `description`), дату создания запроса и хотя бы одно основание: подтверждённый случай или результат исследования пробы. Что касается случаев, панель предлагает только подтверждённые; сам профиль это не проверяет. Отменённый запрос должен содержать причину «больше не нужен», а запрос, созданный ошибочно, - причину «создан ошибочно».
 
 #### Каждый Public Health Evidence Request Task должен поддерживать
 
@@ -45,7 +45,7 @@ Public Health Evidence Request Task фиксирует запрос на сбо�
   "description": "Oshxonada ichak infeksiyasi: ovqat va suv namunalarini olish, xodimlarni tekshirish",
   "authoredOn": "2026-11-18",
   "requester": {
-    "reference": "PractitionerRole/example-practitionerrole"
+    "reference": "PractitionerRole/example-public-health-ministry-employee-role"
   },
   "input": [
     {
@@ -91,7 +91,7 @@ Public Health Evidence Request Task фиксирует запрос на сбо�
   "description": "Oshxonada ichak infeksiyasi: ovqat va suv namunalarini olish, xodimlarni tekshirish",
   "authoredOn": "2026-11-18",
   "requester": {
-    "reference": "PractitionerRole/example-practitionerrole"
+    "reference": "PractitionerRole/example-public-health-ministry-employee-role"
   },
   "lastModified": "2026-11-25",
   "input": [
@@ -118,7 +118,7 @@ Public Health Evidence Request Task фиксирует запрос на сбо�
 }
 ```
 
-Если запрос оказался дубликатом или создан с неверным основанием, сотрудник отменяет его как созданный ошибочно; причина обязательна и передаётся в `statusReason.concept`, так как `statusReason` имеет тип CodeableReference. Запрос, который больше не нужен, получает статус `cancelled` с причиной:
+Если запрос оказался дубликатом или создан с неверным основанием, сотрудник отменяет его как созданный ошибочно; причина обязательна и передаётся кодом в `statusReason.concept`, так как `statusReason` имеет тип CodeableReference. Для статуса `entered-in-error` используется код SNOMED CT `723510000`. Запрос, который больше не нужен, получает статус `cancelled` и код `evrsn-0001-00001` из справочника [Public health evidence request status reason](CodeSystem-public-health-evidence-request-status-reason-cs.html):
 
 ```json
 {
@@ -132,7 +132,13 @@ Public Health Evidence Request Task фиксирует запрос на сбо�
   "status": "entered-in-error",
   "statusReason": {
     "concept": {
-      "text": "Xato yaratilgan: takroriy so'rov"
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "723510000",
+          "display": "Entered in error"
+        }
+      ]
     }
   },
   "intent": "order",
@@ -148,7 +154,7 @@ Public Health Evidence Request Task фиксирует запрос на сбо�
   "description": "Oshxonada ichak infeksiyasi bo'yicha takroriy so'rov",
   "authoredOn": "2026-11-18",
   "requester": {
-    "reference": "PractitionerRole/example-practitionerrole"
+    "reference": "PractitionerRole/example-public-health-ministry-employee-role"
   },
   "lastModified": "2026-11-19",
   "input": [
@@ -170,6 +176,6 @@ Public Health Evidence Request Task фиксирует запрос на сбо�
 }
 ```
 
-Полные примеры: [выполненный запрос](Task-example-public-health-evidence-request.html), [запрос, созданный ошибочно](Task-example-public-health-evidence-request-entered-in-error.html).
+Полные примеры: [выполненный запрос](Task-example-public-health-evidence-request.html), [запрос, созданный ошибочно](Task-example-public-health-evidence-request-entered-in-error.html), [новый запрос по результату исследования пробы воды](Task-example-public-health-evidence-request-water-sample.html).
 
 Чтение и обновление запросов — в разделе [Quick Start](#quick-start).

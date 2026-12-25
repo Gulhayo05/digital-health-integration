@@ -2,7 +2,7 @@
 
 #### Added
 
-[Public Health Evidence Request Task](StructureDefinition-public-health-evidence-request-task.html) records an evidence collection request that a Ministry of Health employee creates in the PHR administration panel from confirmed cases or specimen test results, with [completed](Task-example-public-health-evidence-request.html) and [created in error](Task-example-public-health-evidence-request-entered-in-error.html) examples. A cancelled request or a request created in error must state the reason.
+[Public Health Evidence Request Task](StructureDefinition-public-health-evidence-request-task.html) records an evidence collection request that a Ministry of Health employee creates in the PHR administration panel from confirmed cases or specimen test results, with [completed](Task-example-public-health-evidence-request.html), [created in error](Task-example-public-health-evidence-request-entered-in-error.html) and [water sample](Task-example-public-health-evidence-request-water-sample.html) examples. A request has one of [four statuses](ValueSet-public-health-evidence-request-status-vs.html), and a cancelled request or a request created in error must state a [coded reason](ValueSet-public-health-evidence-request-status-reason-vs.html).
 
 #### Changed
 

@@ -6,7 +6,7 @@ The elements below must always be present (mandatory) or must be supported when 
 
 #### Each Public Health Evidence Request Task Must Have
 
-Each request requires a status, the intent `order`, the evidence collection request code, the title and description (both in `description`), the date the request was created, and at least one basis: a confirmed case or a specimen test result. For cases, the panel offers only confirmed ones; the profile itself does not check this. A cancelled request or a request created in error must state the reason.
+Each request requires a status, the intent `order`, the evidence collection request code, the title and description (both in `description`), the date the request was created, and at least one basis: a confirmed case or a specimen test result. For cases, the panel offers only confirmed ones; the profile itself does not check this. A cancelled request must state the reason "no longer needed", and a request created in error the reason "entered in error".
 
 #### Each Public Health Evidence Request Task Must Support
 
@@ -43,7 +43,7 @@ A new request, created from a confirmed case, has the status `requested`:
   "description": "Oshxonada ichak infeksiyasi: ovqat va suv namunalarini olish, xodimlarni tekshirish",
   "authoredOn": "2026-11-18",
   "requester": {
-    "reference": "PractitionerRole/example-practitionerrole"
+    "reference": "PractitionerRole/example-public-health-ministry-employee-role"
   },
   "input": [
     {
@@ -89,7 +89,7 @@ When the evidence has been collected, the employee marks the request as complete
   "description": "Oshxonada ichak infeksiyasi: ovqat va suv namunalarini olish, xodimlarni tekshirish",
   "authoredOn": "2026-11-18",
   "requester": {
-    "reference": "PractitionerRole/example-practitionerrole"
+    "reference": "PractitionerRole/example-public-health-ministry-employee-role"
   },
   "lastModified": "2026-11-25",
   "input": [
@@ -116,7 +116,7 @@ When the evidence has been collected, the employee marks the request as complete
 }
 ```
 
-When the request turns out to be a duplicate or to have a wrong basis, the employee cancels it as created in error; the reason is required and goes into `statusReason.concept`, because `statusReason` is a CodeableReference. A request that is no longer needed gets the status `cancelled` with its reason:
+When the request turns out to be a duplicate or to have a wrong basis, the employee cancels it as created in error; the reason is required and goes into `statusReason.concept` as a code, because `statusReason` is a CodeableReference. The status `entered-in-error` takes the SNOMED CT code `723510000`. A request that is no longer needed gets the status `cancelled` and the code `evrsn-0001-00001` from [Public health evidence request status reason](CodeSystem-public-health-evidence-request-status-reason-cs.html):
 
 ```json
 {
@@ -130,7 +130,13 @@ When the request turns out to be a duplicate or to have a wrong basis, the emplo
   "status": "entered-in-error",
   "statusReason": {
     "concept": {
-      "text": "Xato yaratilgan: takroriy so'rov"
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "723510000",
+          "display": "Entered in error"
+        }
+      ]
     }
   },
   "intent": "order",
@@ -146,7 +152,7 @@ When the request turns out to be a duplicate or to have a wrong basis, the emplo
   "description": "Oshxonada ichak infeksiyasi bo'yicha takroriy so'rov",
   "authoredOn": "2026-11-18",
   "requester": {
-    "reference": "PractitionerRole/example-practitionerrole"
+    "reference": "PractitionerRole/example-public-health-ministry-employee-role"
   },
   "lastModified": "2026-11-19",
   "input": [
@@ -168,6 +174,6 @@ When the request turns out to be a duplicate or to have a wrong basis, the emplo
 }
 ```
 
-Full examples: [completed request](Task-example-public-health-evidence-request.html), [request created in error](Task-example-public-health-evidence-request-entered-in-error.html).
+Full examples: [completed request](Task-example-public-health-evidence-request.html), [request created in error](Task-example-public-health-evidence-request-entered-in-error.html), [new request based on a water sample result](Task-example-public-health-evidence-request-water-sample.html).
 
 See the [Quick Start](#quick-start) for reading and updating requests.
